@@ -97,7 +97,6 @@ class Invader {
     // Moves the Invader down the screen by one row
     // Modifies: y
     void move() {
-      erase();
       y++;
     }
 
@@ -312,12 +311,12 @@ class Player {
 
 
 // Constants:
-const int FRAME_DELAY = 100;
+const int FRAME_DELAY = 25;
 const int DID_NOT_HIT_INVADER = -1;
-const int INVADER_MOVE = 45;
+const int INVADER_MOVE = 50;
 const int WIDTH = 32;
 const int MAX_X = 31;
-const int JITTER_DEADZONE = 16;
+const int JITTER_DEADZONE = 50;
 
 class Game {
   public:
