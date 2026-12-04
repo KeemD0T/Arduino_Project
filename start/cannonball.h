@@ -1,6 +1,9 @@
-#include <gamma.h>
-#include <RGBmatrixPanel.h>
-#include <Adafruit_GFX.h>
+// #include <gamma.h>
+// #include <RGBmatrixPanel.h>
+// #include <Adafruit_GFX.h>
+#pragma once
+#include "config.h"
+#include "color.h"
 
 class Cannonball {
   public:

@@ -1,7 +1,9 @@
+#pragma once
 #include "cannonball.h"
 #include "invader.h"
 #include "player.h"
-
+#include "config.h"
+#include "helpers.h"
 
 class Game {
   public:
@@ -361,3 +363,7 @@ class Game {
 
     }
 };
+
+
+// a global variable that represents the game Space Invaders
+Game game;

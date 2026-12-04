@@ -1,6 +1,8 @@
-#include <gamma.h>
-#include <RGBmatrixPanel.h>
-#include <Adafruit_GFX.h>
+// #include <gamma.h>
+// #include <RGBmatrixPanel.h>
+// #include <Adafruit_GFX.h>
+#pragma once 
+#include "config.h"
 
 class Player {
   public:
