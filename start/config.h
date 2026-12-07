@@ -4,13 +4,30 @@
 #include <Adafruit_GFX.h>
 
 
+// // define the wiring of the LED screen
+// const uint8_t CLK  = 8;
+// const uint8_t LAT = A3;
+// const uint8_t OE = 9;
+// const uint8_t A = A0;
+// const uint8_t B = A1;
+// const uint8_t C = A2;
+
 // define the wiring of the LED screen
-const uint8_t CLK  = 8;
-const uint8_t LAT = A3;
-const uint8_t OE = 9;
-const uint8_t A = A0;
-const uint8_t B = A1;
-const uint8_t C = A2;
+#define CLK 11 // USE THIS ON ARDUINO MEGA
+#define OE   9
+#define LAT 10
+#define A   A0
+#define B   A1
+#define C   A2
+#define D   A3
+
+// // define the wiring of the inputs
+// const int POTENTIOMETER_PIN_NUMBER = 5;
+// const int BUTTON_PIN_NUMBER = 5;
+
+// define the wiring of the inputs
+const int POTENTIOMETER_PIN_NUMBER = 5;
+const int BUTTON_PIN_NUMBER = 5;
 
 
 // player constants:
@@ -24,9 +41,9 @@ const int WIDTH = 32;
 const int MAX_X = 31;
 const int JITTER_DEADZONE = 50;
 
-// define the wiring of the inputs
-const int POTENTIOMETER_PIN_NUMBER = 5;
-const int BUTTON_PIN_NUMBER = 10;
+// // define the wiring of the inputs
+// const int POTENTIOMETER_PIN_NUMBER = 5;
+// const int BUTTON_PIN_NUMBER = 10;
 
 // global constant for the number of Invaders in the game
 const int NUM_ENEMIES = 16;
