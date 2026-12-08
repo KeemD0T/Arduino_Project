@@ -55,9 +55,6 @@ class Game {
       if (button_pressed) {
         was_button_pressed = true;
       }
-      // } else {
-      //   was_button_pressed_last = false;
-      // }
 
       // updating the frame
       if (time >= stop_time + FRAME_DELAY) {
@@ -163,6 +160,7 @@ class Game {
     int level;
     unsigned long time;
     unsigned long stop_time;
+    unsigned long start_time;
     int frame;
     Player player;
     Cannonball ball;

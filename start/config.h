@@ -2,40 +2,69 @@
 #include <gamma.h>
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
-
+#include "menu.h"
+#include "invadersgame.h"
+#include "flappygame.h"
+#include "dinosaurgame.h"
 
 // define the wiring of the LED screen
-const uint8_t CLK  = 8;
-const uint8_t LAT = A3;
-const uint8_t OE = 9;
-const uint8_t A = A0;
-const uint8_t B = A1;
-const uint8_t C = A2;
-
+  const uint8_t CLK  = 8;
+  const uint8_t LAT = A3;
+  const uint8_t OE = 9;
+  const uint8_t A = A0;
+  const uint8_t B = A1;
+  const uint8_t C = A2;
 
 // player constants:
-const int PLAYER_HEIGHT = 15;
+  const int PLAYER_HEIGHT = 15;
 
-// Constants:
-const int FRAME_DELAY = 25;
-const int DID_NOT_HIT_INVADER = -1;
-const int INVADER_MOVE = 50;
-const int WIDTH = 32;
-const int MAX_X = 31;
-const int JITTER_DEADZONE = 50;
+// Constants: Space Invaders
+  const int FRAME_DELAY = 25;
+  const int DID_NOT_HIT_INVADER = -1;
+  const int INVADER_MOVE = 50;
+  const int WIDTH = 32;
+  const int MAX_X = 31;
+  const int JITTER_DEADZONE = 50;
+
+// Constants: Icon
+  const int ROWS_ICON = 16;
+  const int COLS_ICON = 10;
+  const int MAX_FRAME_ICON_ANI = 4;
+  const int MAX_FRAME_ICON = MAX_FRAME_ICON_ANI + 1;
+  const int IDOL_FRAME = MAX_FRAME_ICON;
+
+// Constants: Gamebase
+  const int MIN_SCORE = 0;
+  const int ANIMATION_TIME = 3000;
+  const int ANIMATION_FRAMES = ANIMATION_TIME / FRAME_DELAY;
+
+// Constants: Engine
+  const int NUM_GAMES = 3;
+  const int NUM_MENUS = 1;
+  const int NUM_MODES = NUM_GAMES + NUM_MENUS;
+  const int MAIN_MENU_INDEX = 4;
+  const int DEFAULT_START_FRAME = -1;
+
+// Constants: Helper
+const int STANDARD_DELAY = 3000;
+const int STANDARD_SIZE = 1;
+const int NUM_COLORS_RAINBOW = 6;
+const Color RAINBOW[NUM_COLORS_RAINBOW] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
+const int STANDARD_FRAMETIME = 100;
+const int STANDARD_FRAME_NUM = 30;
+
+// Mode Instances
+  Engine engine;
 
 // define the wiring of the inputs
-const int POTENTIOMETER_PIN_NUMBER = 5;
-const int BUTTON_PIN_NUMBER = 10;
+  const int POTENTIOMETER_PIN_NUMBER = 5;
+  const int BUTTON_PIN_NUMBER = 10;
 
 // global constant for the number of Invaders in the game
-const int NUM_ENEMIES = 16;
-
-
-
+  const int NUM_ENEMIES = 16;
 
 // declares avaialbility of a global variable that represents the LED screen
-extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+  extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 
 
