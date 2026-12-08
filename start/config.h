@@ -21,13 +21,6 @@
 #define C   A2
 #define D   A3
 
-// // define the wiring of the inputs
-// const int POTENTIOMETER_PIN_NUMBER = 5;
-// const int BUTTON_PIN_NUMBER = 5;
-
-// define the wiring of the inputs
-const int POTENTIOMETER_PIN_NUMBER = 5;
-const int BUTTON_PIN_NUMBER = 5;
 
 
 // player constants:
@@ -44,6 +37,11 @@ const int JITTER_DEADZONE = 50;
 // // define the wiring of the inputs
 // const int POTENTIOMETER_PIN_NUMBER = 5;
 // const int BUTTON_PIN_NUMBER = 10;
+
+// define the wiring of the inputs
+const int POTENTIOMETER_PIN_NUMBER = 5;
+const int BUTTON_PIN_NUMBER = 12;
+
 
 // global constant for the number of Invaders in the game
 const int NUM_ENEMIES = 16;

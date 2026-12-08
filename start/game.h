@@ -51,6 +51,7 @@ class Game {
       // get current time
       time = millis();
 
+
       // updating was_button_pressed
       if (button_pressed) {
         was_button_pressed = true;
