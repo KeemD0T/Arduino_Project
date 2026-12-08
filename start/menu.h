@@ -8,7 +8,9 @@ class Menu : public Mode {
       : Mode(MAIN_MENU_INDEX, NUM_GAMES),
         selected(false) {}
       
-    void moves() override {}
+    void erase_moves() override {}
+
+    void print_moves() override {}
 
     void prints() override {}
 

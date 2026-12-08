@@ -88,8 +88,9 @@ class Engine {
       int new_space_local = stick.moves_to(potentiometer_value);
 
         if (new_space_local != modes[index]->get_stick_position()) {
+          modes[index]->erase_moves();
           modes[index]->set_stick_position(new_space_local);
-          modes[index]->moves();
+          modes[index]->print_moves();
         }
 
       if (modes[index]->lock()) {

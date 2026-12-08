@@ -42,7 +42,9 @@ class GameBase : public Mode {
 
     virtual void acts() = 0;
 
-    virtual void moves() = 0;
+    virtual void print_moves() = 0;
+
+    virtual void erase_moves() = 0;
 
     virtual void prints() const = 0;
 
@@ -131,7 +133,6 @@ class GameBase : public Mode {
 
   protected:
     Icon icon;
-    
     int score;
     int max_lives;
     int level;

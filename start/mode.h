@@ -42,7 +42,9 @@ class Mode {
 
     virtual void prints() = 0;
 
-    virtual void moves() = 0;
+    virtual void erase_moves() = 0;
+
+    virtual void print_moves() = 0;
 
     virtual void attacks() = 0;
 
@@ -69,6 +71,5 @@ class Mode {
     int exit_index;
     int move_spaces;
     int stick_position;
-    bool 
   
 };
