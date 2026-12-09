@@ -58,6 +58,9 @@
   const int MAIN_MENU_INDEX = 3;
   const int DEFAULT_START_FRAME = -1;
 
+//declares global rgb matrix panel
+RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+
 // Constants: Helper
 const int STANDARD_DELAY = 3000;
 const int STANDARD_SIZE = 1;
@@ -77,6 +80,7 @@ const int STANDARD_FRAME_NUM = 30;
     modes[1] = &flappy_game;
     modes[2] = &dinosaur_game;
     modes[3] = &main_menu;
+    
   Icon invaders_icon(LIGHT_PURPLE, PURPLE);
     for (int frame = 0; frame < 5; frame++) {
 
@@ -148,8 +152,7 @@ const int BUTTON_PIN_NUMBER = 12;
 // declares avaialbility of a global variable that represents the LED screen
 //extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
-//declares global rgb matrix panel
-RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+
 
 
 
