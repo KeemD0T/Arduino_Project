@@ -24,7 +24,7 @@ class Color {
 // color constants
 const Color BLACK(0, 0, 0);
 const Color RED(4, 0, 0);
-const Color DARK_RED(, 0, 0);
+const Color DARK_RED(2, 0, 0);
 const Color ORANGE(6, 1, 0);
 const Color YELLOW(4, 4, 0);
 const Color GREEN(0, 4, 0);
