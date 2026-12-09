@@ -35,3 +35,4 @@ const Color LIGHT_PURPLE(2, 0, 4);
 const Color WHITE(4, 4, 4);
 const Color LIME(2, 4, 0);
 const Color AQUA(0, 4, 4);
+const Color RAINBOW[NUM_COLORS_RAINBOW] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};

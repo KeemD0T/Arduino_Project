@@ -97,3 +97,11 @@ void print_game_score_animation(int score_in) {
   delay(STANDARD_DELAY);
   fill_screen(BLACK);
 }
+
+
+Mode* modes[NUM_MODES] = {nullptr};
+  modes[0] = &invaders_game;
+  modes[1] = &flappy_game;
+  modes[2] = &dinosaur_game;
+  modes[3] = &main_menu;
+  
