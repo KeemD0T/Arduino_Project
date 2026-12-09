@@ -31,6 +31,12 @@ class Invader {
       strength = strength_arg;
     }
 
+    void reset() {
+      x = 0;
+      y = 0;
+      strength = 0;
+    }
+
     // getters
     int get_x() const {
       return x;

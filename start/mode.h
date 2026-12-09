@@ -1,0 +1,75 @@
+#pragma once
+
+class Mode {
+  public:
+    Mode(int index_in, int dividers_in)
+      : index(index_in), 
+        exit_index(MAIN_MENU_INDEX),
+        dividers(dividers_in),
+        sitck_position(0) {}
+
+    int get_index() const {
+      return index;
+    }
+
+    int get_exit_index() const {
+      return exit_index;
+    }
+
+    void set_exit_index(int exit_index_in) {
+      exit_index = exit_index_in;
+    }
+
+    int get_dividers() const {
+      return dividers;
+    }
+
+    void set_stick_position(int stick_position_in) {
+      stick_position = stick_position_in;
+    }
+
+    void get_stick_position() const {
+      return stick_position;
+    }
+
+    virtual bool lock() {}
+
+    virtual bool unlock() {}
+
+    virtual void act() = 0;
+
+    virtual void tick(int frame_in) = 0;
+
+    virtual void erase() = 0;
+
+    virtual void draw() = 0;
+
+    virtual bool transition() {
+      return false;
+    }
+
+    virtual bool next(int frame_in) {
+      return true;
+    }
+
+    virtual bool finish() {
+      return false;
+    }
+
+    virtual bool end(int frame_in) {
+      return true;
+    }
+
+    virtual void setup() {}
+
+    virtual void reset() = 0;
+
+
+  protected:
+  // 0 -> invaders, 1 -> flappy, 2 -> dinosaur, 3 -> menu
+    int index;
+    int exit_index;
+    int dividers;
+    int stick_position;
+  
+};
