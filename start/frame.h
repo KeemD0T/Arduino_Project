@@ -27,7 +27,7 @@ class Frame {
     void draw(int slot_in) {
       for (int row = 0; row < ROWS_ICON; row++) {
         for (int col = 0; col < COLS_ICON; col++) {
-          matrix.drawPixel(row, col + slot_in * (COLS_ICON + 1), frame[row][col]);
+          matrix.drawPixel(row, col + slot_in * (COLS_ICON + 1), frame[row][col].to_333());
         }
       } 
     }
