@@ -4,7 +4,7 @@
 class Icon {
   public:
     Icon() {
-      fill_basic(BLACK, GRAY);
+      fill_basic(GRAY, BLACK);
       frame_num = IDOL_FRAME;
     }
 
@@ -58,7 +58,7 @@ class Icon {
       frame_num = ++frame_num % MAX_FRAME_ICON_ANI;
     }
 
-    void stop_animation() {
+    void stop_animation(int slot_in) {
       frame_num = IDOL_FRAME;
       frames[frame_num].draw(slot_in);
     }

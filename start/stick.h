@@ -4,39 +4,43 @@
 class Stick {
   public:
     Stick() 
-      : spaces(0),
-        last_space(0),
-        last_value(0) {}
+      : dividers(0),
+        space(0),
+        value(0) {}
 
     int moves_to(int value_in) {
       int new_space = 0;
 
-      if (abs(value_in - last_value) > JITTER_DEADZONE) {
+      if (abs(value_in - value) > JITTER_DEADZONE) {
         if (value_in < 0) {
           new_space = 0;
         }
         else if (value_in >= 1000) {
-          new_space = spaces - 1;
+          new_space = dividers;
         }
         else {
-          new_space = value_in * spaces / 1000;
+          new_space = value_in * (dividers + 1) / 1000;
         }
       }
       else {
-        new_space = last_space;
+        new_space = space;
       }
 
-      last_value = value_in;
+      value = value_in;
       return new_space;
 
     }
 
-    void set_spaces(int spaces_in) {
-      last_space *= spaces_in / spaces;
-      spaces = spaces_in;
+    void set_dividers(int dividers_in) {
+      space = 0;
+      dividers = dividers_in;
     }
 
   private:
-    int spaces;
-    int last_value;
+    // num of "walls", num of spaces - 1
+    int dividers; 
+    // 0 - dividers
+    int space;
+    // potentiometer value
+    int value;
 };

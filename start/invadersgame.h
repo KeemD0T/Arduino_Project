@@ -1,14 +1,289 @@
 #pragma once
+#include "config.h"
 #include "gamebase.h"
 #include "invadersplayer.h"
+#include "cannonball.h"
 
 class InvadersGame : public GameBase {
+  InvadersGame :
+    Mode(0, 31),
+    GameBase(3, invaders_icon), 
+    invaders_player() {}
 
+    bool lock() override {
+      return ball.has_been_fired();
+    }
 
+    bool unlock() override {
+      if (ball.has_been_stopped()) {
+        ball.reset();
+        return true;
+      }
+      else {
+        return false;
+      }
+    }
 
+    void act() override {
+      ball.fire();
+    }
+
+    void tick(int frame_in) override {
+
+      if (invader_got_hit() != DID_NOT_HIT_INVADER) {
+        int target = invader_got_hit();
+        add_score(10);
+        enemies[target].hit();
+        ball.has_hit();
+        enemies[target].draw();
+      }
+
+      if (ball.has_been_fired()) {
+        ball.erase();
+        ball.move();
+        ball.draw();
+      }
+
+      if (player_got_hit()) {
+         player.becomes_hit();
+      }
+
+      // invaders move
+      if (frame_in % INVADER_MOVE == 0) {
+        invaders_move();
+      }
+    }
+
+    void erase() override {
+      player.erase();
+    }
+
+    void draw() override {
+      player.draw();
+    }
+
+    bool transition() override {
+      if (player.got_hit()) {
+        lose_score(50);
+        lose_life();
+        return true;
+      }
+
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        if (enemies[i].get_strength() != 0 ) {
+          return false;
+        }
+      }
+
+      add_score(200 * level);
+
+      if (score >= 500 || player.get_color() != WHITE) {
+        if (score < 1000) {
+          player.set_color(ORANGE);
+        }
+        else if (score < 1500) {
+          player.set_color(YELLOW);
+        }
+        else if (score < 2000) {
+          player.set_color(GREEN);
+        }
+        else if (score < 2500) {
+          player.set_color(BLUE);
+        }
+        else if (score < 3000) {
+          player.set_color(PURPLE);
+        }
+        else {
+          player.set_color(WHITE);
+        }
+      }
+
+      level_up();
+      return true;
+
+    }
+
+    void setup() override {
+      player.reset();
+      ball.reset();
+      
+       // setting up the invaders
+      if (level == 1) {
+        // row 1
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i].initialize(4 * i,0,1);
+        }
+
+        // row 2
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,0);
+        }
+      }
+      else if (level == 2) {
+        // row 1
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i].initialize(4 * i,0,1 + i % 2);
+        }
+
+        // row 2
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,2 - i % 2);
+        }
+      }
+      else if (level == 3) {
+        // row 1
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i].initialize(4 * i,0,1 + i % 5);
+        }
+
+        // row 2
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,1 + (i + 3) % 5);
+        }
+      }
+      else if (level == 4) {
+        // row 1
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i].initialize(4 * i,0,5 - i % 2);
+        }
+
+        // row 2
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,2 + i % 2);
+        }
+      }
+      else {
+        // row 1
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i].initialize(4 * i,0,random(1,8));
+        }
+
+        // row 2
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,random(1,8));
+        }
+      }
+
+      // print the invaders
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        enemies[i].draw();
+      }
+
+      player.draw();
+      
+    }
+
+    void reset() override {
+      player.reset();
+      ball.reset();
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        enemies[i].reset();
+      }
+      lives = max_lives;
+      level = 0;
+    }
 
   private:
-    InvadersPlayer invaders_player;
+    InvadersPlayer player;
+    CannonBall ball;
+    Invader enemies[NUM_ENEMIES];
 
+    bool row1_is_gone() {
+      for (int i = NUM_ENEMIES / 2; i < NUM_ENEMIES; i++) {
+        if (enemies[i].get_strength() != 0) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // invaders move
+    void invaders_move() {
+      if (!row1_is_gone()) {
+        for (int i = NUM_ENEMIES / 2; i < NUM_ENEMIES; i++) {
+          enemies[i].erase();
+          enemies[i].move();
+          enemies[i].draw();
+        }
+      }
+      else {
+        for (int i = 0; i < NUM_ENEMIES / 2; i++) {
+          enemies[i].erase();
+          enemies[i].move();
+          enemies[i].draw();
+        }
+      }
+    }
+
+    bool player_got_hit() {
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        if (invader_hit_player(i)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // checking if invader hit player
+    bool invader_hit_player(int index) {
+      if (enemies[index].get_strength() == 0) {
+        return false;
+      }
+      else {
+        if (enemies[index].get_y() == 12) {
+          return true;
+        }
+        else if ((enemies[index].get_y() == 11) 
+                && ((player.get_x() == enemies[index].get_x()) 
+                || (player.get_x() == enemies[index].get_x() + 3))) {
+          return true;
+        }
+        else {
+          return false;
+        }
+      }
+    }
+
+    // finding which invader was hit
+    int invader_got_hit() {
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        if (ball_hit_invader(i)) {
+          return i;
+        }
+      }
+      return DID_NOT_HIT_INVADER;
+    }
+
+    // checking if ball hit invader
+    bool ball_hit_invader(int index) {
+      if (enemies[index].get_strength() == 0) {
+        return false;
+      }
+      else {
+        int invader_x = enemies[index].get_x();
+        int invader_y = enemies[index].get_y();
+
+        int ball_x = ball.get_x();
+        int ball_y = ball.get_y();
+
+        if ((invader_x == ball_x) && (invader_y + 3 == ball_y)) {
+          return true;
+        }
+
+        if ((invader_x + 1 == ball_x) && (invader_y + 2 == ball_y)) {
+          return true;
+        }
+
+        if ((invader_x + 2 == ball_x) && (invader_y + 2 == ball_y)) {
+          return true;
+        }
+
+        if ((invader_x + 3 == ball_x) && (invader_y + 3 == ball_y)) {
+          return true;
+        }
+
+        return false;
+      }
+    }
 
 };

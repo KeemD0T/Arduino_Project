@@ -4,36 +4,38 @@
 
 class Menu : public Mode {
   public:
-    Menu()
-      : Mode(MAIN_MENU_INDEX, NUM_GAMES),
-        selected(false) {}
+    Menu() :
+      Mode(MAIN_MENU_INDEX, NUM_GAMES - 1),
+      selected(false) {}
       
-    void erase_moves() override {}
+    void erase() override {
+      modes[stick_position]->get_icon().stop_animation();
+    }
 
-    void print_moves() override {}
+    void draw() override {
+      modes[stick_position]->get_icon().load_animation();
+    }
 
-    void prints() override {}
+    void tick(int frame_in) override {
+      if (frame_in % 5 == 0) {
+         modes[stick_position]->get_icon().play_animation();
+      }
+    }
 
-    void attacks() override {}
-
-    bool transitions() override {}
-
-    bool finishes() override {
+    bool finish() override {
       return selected;
     }
 
-    bool setsup() override {
+    bool reset() override {
       selected = false;
-      selected_index = 0;
-      exit_index = 0;
+      fill_screen(BLACK);
     }
 
-    void acts() override {
+    void act() override {
       selected = true;
-      exit_index = selected_index;
+      exit_index = stick_position;
     }
 
   private:
     bool selected;
-    int selected_index;
 };

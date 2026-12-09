@@ -5,9 +5,9 @@
 #include "config.h"
 #include "color.h"
 
-class Cannonball {
+class CannonBall {
   public:
-    Cannonball() {
+    CannonBall() {
       x = 0;
       y = 0;
       fired = false;
@@ -28,34 +28,38 @@ class Cannonball {
     int get_y() const {
       return y;
     }
+
+    bool has_been_stopped() const {
+      return y == -1 || hit;
+    }
+
     bool has_been_fired() const {
       return fired;
     }
+
+    void hits() {
+      hit = true;
+    }
     
     // sets private data members
-    void fire(int x_arg, int y_arg) {
-      x = x_arg;
-      y = y_arg;
+    void fire(int x_in) {
+      x = x_in;
+      y = PLAYER_HEIGHT - 2;
       fired = true;
     }
     
     // moves the Cannonball and detects if it goes off the screen
     // Modifies: y, fired
-    void move() {
-      if (y < 0) {
-        fired = false;
-      }
-      
-      if (fired) {
-        y--;
-      }
-
+    void move() {  
+      y--;
     }
     
     // resets private data members to initial values
-    void hit() {
+    void reset() {
       x = 0;
       y = 0;
+      fired = false;
+      hit = false;
     }
     
     // draws the Cannonball, if it is fired
@@ -74,4 +78,5 @@ class Cannonball {
     int x;
     int y;
     bool fired;
+    bool hit;
 };

@@ -2,16 +2,10 @@
 
 class Mode {
   public:
-    Mode() 
-      : index(0), 
-        exit_index(MAIN_MENU_INDEX), 
-        move_spaces(0),
-        sitck_position(0) {}
-
-    Mode(int index_in, int move_spaces_in)
+    Mode(int index_in, int dividers_in)
       : index(index_in), 
         exit_index(MAIN_MENU_INDEX),
-        move_spaces(move_spaces_in),
+        dividers(dividers_in),
         sitck_position(0) {}
 
     int get_index() const {
@@ -22,8 +16,12 @@ class Mode {
       return exit_index;
     }
 
-    int get_move_spaces() const {
-      return move_spaces;
+    void set_exit_index(int exit_index_in) {
+      exit_index = exit_index_in;
+    }
+
+    int get_dividers() const {
+      return dividers;
     }
 
     void set_stick_position(int stick_position_in) {
@@ -34,42 +32,44 @@ class Mode {
       return stick_position;
     }
 
-    virtual bool lock() = 0;
+    virtual bool lock() {}
 
-    virtual bool unlock() = 0;
+    virtual bool unlock() {}
 
-    virtual void acts() = 0;
+    virtual void act() = 0;
 
-    virtual void prints() = 0;
+    virtual void tick(int frame_in) = 0;
 
-    virtual void erase_moves() = 0;
+    virtual void erase() = 0;
 
-    virtual void print_moves() = 0;
+    virtual void draw() = 0;
 
-    virtual void attacks() = 0;
-
-    virtual bool transitions() const = 0;
+    virtual bool transition() {
+      return false;
+    }
 
     virtual bool next(int frame_in) {
       return true;
     }
 
-    virtual bool finishes() const = 0;
+    virtual bool finish() {
+      return false;
+    }
 
     virtual bool end(int frame_in) {
       return true;
     }
 
-    virtual void setsup() = 0;
+    virtual void setup() {}
 
-    virtual void resets() = 0;
+    virtual void reset() = 0;
 
 
   protected:
   // 0 -> invaders, 1 -> flappy, 2 -> dinosaur, 3 -> menu
     int index;
     int exit_index;
-    int move_spaces;
+    int dividers;
     int stick_position;
   
 };

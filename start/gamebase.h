@@ -6,16 +6,15 @@
 
 class GameBase : public Mode {
   public:
-
-    GameBase(int live_in) {
-      score = 0;
-      lives = live_in;
-      max_lives = live_in;
-      level = 0;
-      exit_index = MAIN_MENU_INDEX;
-    }
-
-    int get_score() {
+    GameBase(int live_in, Icon icon_in) :
+      score(0), 
+      lives(live_in),
+      max_lives(live_in),
+      level(0),
+      exit_index(MAIN_MENU_INDEX),
+      icon(icon_in) {}
+   
+    int get_score() const {
       return score;
     }
 
@@ -31,26 +30,22 @@ class GameBase : public Mode {
         score = 0;
       }
     }
+    
+    void lose_life() {
+      lives--;
+    }
+
+    void level_up() {
+      level++;
+    }
 
     void erase_score() {
       score = 0;
     }
 
-    Icon get_icon() {
+    Icon get_icon() const {
       return icon;
     }
-
-    virtual void acts() = 0;
-
-    virtual void print_moves() = 0;
-
-    virtual void erase_moves() = 0;
-
-    virtual void prints() const = 0;
-
-    virtual void attacks() = 0;
-
-    virtual bool transitions() const = 0;
 
     bool next(int frame_in) override {
   
@@ -59,7 +54,7 @@ class GameBase : public Mode {
         reset_cursor();
 
         message("Level", BLUE);
-        message(GameBase::level, WHITE);
+        message(level, WHITE);
       }
       else if (frame_in < ANIMATION_FRAMES) {
         // waiting
@@ -82,7 +77,7 @@ class GameBase : public Mode {
 
     }
 
-    bool finishes() const override {
+    bool finish() override {
       return lives == 0;
     }
 
@@ -117,7 +112,7 @@ class GameBase : public Mode {
         reset_cursor();
         message("     !", RAINBOW[(frame_in - ANIMATION_FRAMES + 5) % NUM_COLORS_RAINBOW]);
 
-        message((frame_in - ANIMATION_FRAMES) * Gamebase::score / ANIMATION_FRAMES, WHITE);
+        message((frame_in - ANIMATION_FRAMES) * score / ANIMATION_FRAMES, WHITE);
 
       }
       else if ( frame_in < 3 * ANIMATION_FRAMES ) {
@@ -134,6 +129,7 @@ class GameBase : public Mode {
   protected:
     Icon icon;
     int score;
+    int lives;
     int max_lives;
     int level;
     

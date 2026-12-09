@@ -18,12 +18,7 @@ class Engine {
         time(0),
           last_time(0),
         frame(0),
-          start_frame(0) {
-            modes[0] = &invaders_game;
-            modes[1] = &flappy_game;
-            modes[2] = &dinosaur_game;
-            modes[3] = &main_menu;
-          }
+          start_frame(0) {}
 
     void update(int potentiometer_value, bool button_pressed) {
 
@@ -40,25 +35,31 @@ class Engine {
         last_time = time;
         frame++;
         
-      // check if next or end
-      if (modes[index]->transitions()) {
+        // check if next or end
+      if (modes[index]->transition()) {
         if (start_frame == DEFAULT_START_FRAME) {
           start_frame = frame;
         }
         if (modes[index]->next(frame - start_frame)) {
-          modes[index]->setsup();
+          modes[index]->setup();
+          modes[index]->draw();
+          frame = 0;
           start_frame = DEFAULT_START_FRAME;
         }
       }
-      else if (modes[index]->finishes()) {
+      else if (modes[index]->finish()) {
         if (start_frame == DEFAULT_START_FRAME) {
           start_frame = frame;
         }
         if (modes[index]->end(frame - start_frame)) {
-          modes[index]->resets();
+          modes[index]->reset();
           button.becomes_unlocked();
+          if (modes[index]->) {
+
+          }
           index = modes[index]->get_exit_index();
-          move.set_spaces(modes[index]->get_move_spaces());
+          move.set_dividers(modes[index]->get_dividers());
+          frame = 0;
           start_frame = DEFAULT_START_FRAME;
           last_time = 0;
         }
@@ -73,7 +74,7 @@ class Engine {
           if (button.is_active()) {
             button.becomes_inactive();
             if (button.is_unlocked()) {
-              modes[index]->acts();
+              modes[index]->act();
             }
           }
         }
@@ -88,29 +89,30 @@ class Engine {
       int new_space_local = stick.moves_to(potentiometer_value);
 
         if (new_space_local != modes[index]->get_stick_position()) {
-          modes[index]->erase_moves();
+          modes[index]->erase();
           modes[index]->set_stick_position(new_space_local);
-          modes[index]->print_moves();
+          modes[index]->draw();
         }
 
-      if (modes[index]->lock()) {
-        button.becomes_locked();
+      modes[index]->tick(frame);
+
+      if (button.is_unlocked()) {
+        if (modes[index]->lock()) {
+          button.becomes_locked();
+        }
       }
-      
-      if (modes[index]->unlock()) {
-        button.becomes_unlocked();
+      else {
+        if (modes[index]->unlock()) {
+          button.becomes_unlocked();
+        }
       }
 
+        }
+      }
     }
 
   private:
     int index;
-    bool 
-    Mode* modes[NUM_MODES] = {nullptr};
-    InvadersGame invaders_game;
-    FlappyGame flappy_game;
-    DinosaurGame dinosaur_game;
-    Menu main_menu;
     int time;
     int last_time;
     int frame;
