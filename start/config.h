@@ -50,7 +50,10 @@ const int NUM_ENEMIES = 16;
 
 
 // declares avaialbility of a global variable that represents the LED screen
-extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+//extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+
+//declares global rgb matrix panel
+RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 
 

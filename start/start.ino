@@ -6,11 +6,7 @@
 #include "game.h"
 
 
-
-
-
-
-// // a global variable that represents the LED screen
+// a global variable that represents the LED screen
 // RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 // the following functions are for printing messages
