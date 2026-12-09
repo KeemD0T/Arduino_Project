@@ -3,6 +3,7 @@
 // #include <Adafruit_GFX.h>
 #pragma once 
 #include "config.h"
+#include "color.h"
 
 class Player {
   public:

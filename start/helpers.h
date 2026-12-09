@@ -34,3 +34,15 @@ void game_over() {
   matrix.setTextSize(1);
   matrix.print("Game Over");
 }
+
+// displays the final score ("Score" on the top row, the number below it)
+// stays on the screen until something else is drawn
+void print_score(int score) {
+  matrix.setCursor(0,0);
+  matrix.fillScreen(BLACK.to_333());
+  matrix.setTextColor(WHITE.to_333());
+  matrix.setTextSize(1);
+  matrix.print("Score");
+  matrix.setCursor(0,8);
+  matrix.print(score);
+}

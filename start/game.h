@@ -23,8 +23,6 @@ class Game {
       was_button_pressed_last = false;
       move_score = 0;
       ball_active = false;
-
-      enemies[NUM_ENEMIES];
     }
     
     // sets up a new game of Space Invaders
@@ -145,6 +143,7 @@ class Game {
             player.set_x(MAX_X);
           }
           player.draw();
+          last_pot_val = potentiometer_value;
         }
 
 
