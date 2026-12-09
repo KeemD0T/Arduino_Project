@@ -58,9 +58,6 @@ void setup() {
 void loop() {
   int potentiometer_value = analogRead(POTENTIOMETER_PIN_NUMBER);
   bool button_pressed = (digitalRead(BUTTON_PIN_NUMBER) == HIGH);
-
-  Serial.println(matrix.width());
-
   game.update(potentiometer_value, button_pressed);
 }
 
