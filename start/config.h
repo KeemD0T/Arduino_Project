@@ -53,7 +53,7 @@ const int NUM_ENEMIES = 16;
 //extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 //declares global rgb matrix panel
-RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 
 
