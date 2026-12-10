@@ -23,12 +23,12 @@
 #define D   A3
 
 //declares RGBmatrixPanel for new Screen class to use
-RGBmatrixPanel wideScreen(A, B, C, CLK, LAT, OE, false, 64);
+RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false, 64);
 
 // declares new square screen to be used in place of prev matrix
 // wrapper for Adafruit_GFX
 // contains needed passthrough functions for RGBmatrixPanel
-Screen matrix(wideScreen);
+// Screen matrix(wideScreen);
 
 // player constants:
 const int PLAYER_HEIGHT = 15;
