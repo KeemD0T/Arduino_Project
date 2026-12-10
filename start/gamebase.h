@@ -51,7 +51,7 @@ class GameBase : public Mode {
     bool next(int frame_in) override {
   
       if (frame_in == 0) {  
-        matrix.fillScreen(BLACK);
+        matrix.fillScreen(BLACK.to_333());
         reset_cursor();
 
         matrix.setTextColor(BLUE.to_333());
@@ -63,7 +63,7 @@ class GameBase : public Mode {
         // waiting
       }
       else if (frame_in == ANIMATION_FRAMES) {
-        matrix.fillScreen(BLACK);
+        matrix.fillScreen(BLACK.to_333());
         reset_cursor();
 
         matrix.setTextColor(GREEN.to_333());
@@ -88,7 +88,7 @@ class GameBase : public Mode {
 
     bool end(int frame_in) override {
       if (frame_in == 0) {
-        matrix.fillScreen(BLACK);
+        matrix.fillScreen(BLACK.to_333());
         reset_cursor(); 
         matrix.setTextColor(RED.to_333());
         matrix.setTextSize(STANDARD_SIZE);
@@ -99,7 +99,7 @@ class GameBase : public Mode {
         // waiting
       }
       else if (frame_in <= 2 * ANIMATION_FRAMES) {
-        matrix.fillScreen(BLACK);
+        matrix.fillScreen(BLACK.to_333());
         matrix.setTextSize(STANDARD_SIZE);
 
         reset_cursor();
