@@ -8,14 +8,17 @@
 
 class Screen : public Adafruit_GFX {
   public:
-    Screen(RGBmatrixPanel &widePanel) : Adafruit_GFX(32, 32), panel(widePanel) {}
+    Screen(RGBmatrixPanel &widePanel) : Adafruit_GFX(32, 32), panel(widePanel) {
+      // panel.fillScreen(panel.Color333(3,0,0));
+      // delay(1000); // FIXME
+    }
 
     void begin() {
       panel.begin();
     }
 
     uint16_t Color333(uint8_t red, uint8_t green, uint8_t blue) {
-      panel.Color333(red, green, blue);
+      return panel.Color333(red, green, blue);
     }
 
     void drawPixel(int16_t x, int16_t y, uint16_t color) override {

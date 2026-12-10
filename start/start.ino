@@ -47,7 +47,15 @@ void setup() {
   Serial.begin(9600);
   pinMode(BUTTON_PIN_NUMBER, INPUT);
   matrix.begin();
+
+
+  matrix.fillScreen(matrix.Color333(3,3,3));
+    
+  delay(10000); // FIXME
   game.setupGame();
+
+
+
 }
 
 // see https://www.arduino.cc/reference/en/language/structure/sketch/loop/
