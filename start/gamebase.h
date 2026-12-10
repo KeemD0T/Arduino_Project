@@ -44,14 +44,6 @@ class GameBase : public Mode {
       score = 0;
     }
 
-    Icon get_icon() override {
-      return icon;
-    }
-
-    void set_icon(Icon icon_in) override {
-      return icon_in;
-    }
-
     bool next(int frame_in) override {
   
       if (frame_in == 0) {  
@@ -145,8 +137,9 @@ class GameBase : public Mode {
 
     }
 
-  protected:
     Icon icon;
+
+  protected:
     int score;
     int lives;
     int max_lives;

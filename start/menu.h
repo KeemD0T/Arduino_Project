@@ -10,16 +10,40 @@ class Menu : public Mode {
       selected(false) {}
       
     void erase() override {
-      modes[stick_position]->get_icon().stop_animation();
+      if (stick_position == 0) {
+        invaders_game.icon.stop_animation();
+      }
+      else if (stick_position == 1) {
+        flappy_game.icon.stop_animation();
+      }
+      else {
+        dinosaur_game.icon.stop_animation();
+      }
     }
 
     void draw() override {
-      modes[stick_position]->get_icon().load_animation();
+      if (stick_position == 0) {
+        invaders_game.icon.load_animation();
+      }
+      else if (stick_position == 1) {
+        flappy_game.icon.load_animation();
+      }
+      else {
+        dinosaur_game.icon.load_animation();
+      }
     }
 
     void tick(int frame_in) override {
       if (frame_in % 5 == 0) {
-         modes[stick_position]->get_icon().play_animation();
+        if (stick_position == 0) {
+          invaders_game.icon.play_animation();
+        }
+        else if (stick_position == 1) {
+          flappy_game.icon.play_animation();
+        }
+        else {
+          dinosaur_game.icon.play_animation();
+        }
       }
     }
 
@@ -41,5 +65,4 @@ class Menu : public Mode {
     bool selected;
 };
 
-Menu main_menu;  
-modes[3] = &main_menu;
+Menu main_menu; 

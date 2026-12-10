@@ -72,15 +72,15 @@ void setup() {
 
   }
 
-  modes[0]->set_icon(invaders_icon);
+  invaders_game.icon = invaders_icon;
 
   Icon flappy_icon(AQUA, BLUE);
 
-  modes[1]->set_icon(flappy_icon);
+  flappy_game.icon = flappy_icon;
 
   Icon dinosaur_icon(GREEN, DARK_GREEN);
 
-  modes[2]->set_icon(dinosaur_icon);
+  dinosaur_game.icon = dinosaur_icon;
   
 }
 
