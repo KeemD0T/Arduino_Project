@@ -7,13 +7,13 @@
 
 class GameBase : public Mode {
   public:
-    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in, Icon icon_in) :
+    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in) :
       Mode(index_in, exit_index_in, dividers_in),
       score(0), 
       lives(live_in),
       max_lives(live_in),
       level(0),
-      icon(icon_in) {}
+      icon() {}
    
     int get_score() const {
       return score;
@@ -46,6 +46,10 @@ class GameBase : public Mode {
 
     Icon get_icon() const {
       return icon;
+    }
+
+    void set_icon(Icon icon_in) {
+      return icon_in;
     }
 
     bool next(int frame_in) override {

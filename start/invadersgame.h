@@ -6,7 +6,7 @@
 
 class InvadersGame : public GameBase {
   InvadersGame :
-    GameBase(3, 0, MAIN_MENU_INDEX, 31, invaders_icon), 
+    GameBase(3, 0, MAIN_MENU_INDEX, 31), 
     invaders_player() {}
 
     bool lock() override {

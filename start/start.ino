@@ -23,6 +23,13 @@ void setup() {
   pinMode(BUTTON_PIN_NUMBER, INPUT);
   matrix.begin();
 
+  // Mode Instances
+  Engine engine;
+  InvadersGame invaders_game;
+  FlappyGame flappy_game;
+  DinosaurGame dinosaur_game;
+  Menu main_menu;  
+
   Mode* modes[NUM_MODES] = {nullptr};
   InvadersGame modes[0] = &invaders_game;
   FlappyGame modes[1] = &flappy_game;
@@ -79,15 +86,15 @@ void setup() {
 
   }
 
-Icon flappy_icon(AQUA, BLUE);
-Icon dinosaur_icon(GREEN, DARK_GREEN);
+  modes[0].set_icon(invaders_icon);
 
-// Mode Instances
-  Engine engine;
-  InvadersGame invaders_game;
-  FlappyGame flappy_game;
-  DinosaurGame dinosaur_game;
-  Menu main_menu;  
+  Icon flappy_icon(AQUA, BLUE);
+
+  modes[1].set_icon(flappy_icon);
+
+  Icon dinosaur_icon(GREEN, DARK_GREEN);
+
+  modes[2].set_icon(dinosaur_icon);
   
 }
 
