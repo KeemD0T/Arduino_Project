@@ -18,7 +18,7 @@ class Screen : public Adafruit_GFX {
       panel.Color333(red, green, blue);
     }
 
-    void drawPixel(uint8_t x, uint8_t y, uint16_t color) override {
+    void drawPixel(int16_t x, int16_t y, uint16_t color) override {
       if (!((x > 31 || x < 0) || (y > 31 || y < 0))) {
         if (y > 15) {
           panel.drawPixel(x + 32, y - 16, color);
