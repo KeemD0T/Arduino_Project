@@ -10,6 +10,14 @@ class Screen : public Adafruit_GFX {
   public:
     Screen(RGBmatrixPanel &display) : Adafruit_GFX(32, 32), panel(display) {}
 
+    void begin() override {
+      panel.begin();
+    }
+
+    void Color333(uint8_t red, uint8_t green, uint8_t blue) override {
+      panel.Color333(red, green, blue);
+    }
+
     void drawPixel(uint8_t x, uint8_t y, uint16_t color) override {
       if (!((x > 31 || x < 0) || (y > 31 || y < 0))) {
         if (y > 15) {
@@ -18,6 +26,10 @@ class Screen : public Adafruit_GFX {
           panel.drawPixel(x, y, color);
         }
       }
+    }
+
+    void fillScreen(uint16_t color) override {
+      panel.fillScreen(color);
     }
 
   private:
