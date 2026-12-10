@@ -40,3 +40,6 @@ class Menu : public Mode {
   private:
     bool selected;
 };
+
+Menu main_menu;  
+modes[3] = &main_menu;

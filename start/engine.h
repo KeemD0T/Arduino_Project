@@ -3,25 +3,10 @@
 #include "gamebase.h"
 #include "mode.h"
 #include "color.h"
-#include "invadersgame.h"
-#include "flappygame.h"
-#include "dinosaurgame.h"
 #include "button.h"
 #include "stick.h"
-
-  InvadersGame invaders_game;
-  FlappyGame flappy_game;
-  DinosaurGame dinosaur_game;
-
-  Mode* modes[NUM_MODES] = {nullptr};
-  modes[0] = &invaders_game;
-  modes[1] = &flappy_game;
-  modes[2] = &dinosaur_game;
-
-  #include "menu.h"
-
-  Menu main_menu;  
-  modes[3] = &main_menu;
+#include "library.h"
+#include "menu.h"
 
 class Engine {
 
