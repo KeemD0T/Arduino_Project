@@ -36,13 +36,13 @@ class Mode {
 
     virtual bool unlock() {}
 
-    virtual void act() = 0;
+    virtual void act() {}
 
-    virtual void tick(int frame_in) = 0;
+    virtual void tick(int frame_in) {}
 
-    virtual void erase() = 0;
+    virtual void erase() {}
 
-    virtual void draw() = 0;
+    virtual void draw() {}
 
     virtual bool transition() {
       return false;
@@ -62,7 +62,7 @@ class Mode {
 
     virtual void setup() {}
 
-    virtual void reset() = 0;
+    virtual void reset() {}
 
 
   protected:
