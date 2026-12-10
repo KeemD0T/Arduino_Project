@@ -17,6 +17,7 @@ class CannonBall {
     void reset() {
       erase();
       fired = false;
+      hit = false;
       x = 0;
       y = 0;
     }
@@ -54,13 +55,13 @@ class CannonBall {
       y--;
     }
     
-    // resets private data members to initial values
-    void reset() {
-      x = 0;
-      y = 0;
-      fired = false;
-      hit = false;
-    }
+    // // resets private data members to initial values
+    // void reset() {
+    //   x = 0;
+    //   y = 0;
+    //   fired = false;
+    //   hit = false;
+    // }
     
     // draws the Cannonball, if it is fired
     void draw() {
