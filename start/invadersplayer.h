@@ -3,13 +3,13 @@
 class InvadersPlayer{
    public:
     InvadersPlayer() :
-      position(0), 
+      x(0), 
       color(RED),
       hit(false) {}
     
     // getters
-    int get_position() const {
-      return position;
+    int get_x() const {
+      return x;
     }
 
     // setter
@@ -52,7 +52,7 @@ class InvadersPlayer{
     }
 
   private:
-    int position;
+    int x;
     bool hit;
     Color color;
 
