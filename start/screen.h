@@ -33,6 +33,6 @@ class Screen : public Adafruit_GFX {
     }
 
   private:
-    RGBmatrixPanel panel;
+    RGBmatrixPanel &panel;
 };
 
