@@ -11,13 +11,13 @@ class Menu : public Mode {
       
     void erase() override {
       if (stick_position == 0) {
-        invaders_game.icon.stop_animation();
+        invaders_game.icon.stop_animation(0);
       }
       else if (stick_position == 1) {
-        flappy_game.icon.stop_animation();
+        flappy_game.icon.stop_animation(1);
       }
       else {
-        dinosaur_game.icon.stop_animation();
+        dinosaur_game.icon.stop_animation(2);
       }
     }
 
@@ -36,13 +36,13 @@ class Menu : public Mode {
     void tick(int frame_in) override {
       if (frame_in % 5 == 0) {
         if (stick_position == 0) {
-          invaders_game.icon.play_animation();
+          invaders_game.icon.play_animation(0);
         }
         else if (stick_position == 1) {
-          flappy_game.icon.play_animation();
+          flappy_game.icon.play_animation(1);
         }
         else {
-          dinosaur_game.icon.play_animation();
+          dinosaur_game.icon.play_animation(2);
         }
       }
     }
