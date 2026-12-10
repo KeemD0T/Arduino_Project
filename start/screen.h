@@ -14,7 +14,7 @@ class Screen : public Adafruit_GFX {
       panel.begin();
     }
 
-    void Color333(uint8_t red, uint8_t green, uint8_t blue) {
+    uint16_t Color333(uint8_t red, uint8_t green, uint8_t blue) {
       panel.Color333(red, green, blue);
     }
 
