@@ -2,9 +2,8 @@
 #include "gamebase.h"
 
 class DinosaurGame : public GameBase {
-  FlappyGame :
-    Mode(1, 0),
-    GameBase(1, dinosaur_icon), 
+  DinosaurGame() :
+    GameBase(1, 2, MAIN_MENU_INDEX, 0),
     dinosaur_player() {}
 
   private:

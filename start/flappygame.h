@@ -3,9 +3,8 @@
 #include "flappyplayer.h"
 
 class FlappyGame : public GameBase {
-  FlappyGame :
-    Mode(1, 0),
-    GameBase(1, flappy_icon), 
+  FlappyGame() :
+    GameBase(1, 1, MAIN_MENU_INDEX, 0),
     flappy_player() {}
 
   private:

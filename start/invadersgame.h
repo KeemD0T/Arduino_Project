@@ -5,7 +5,7 @@
 #include "cannonball.h"
 
 class InvadersGame : public GameBase {
-  InvadersGame :
+  InvadersGame() :
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
     invaders_player() {}
 
