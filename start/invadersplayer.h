@@ -21,7 +21,7 @@ class InvadersPlayer{
       color = color_in;
     }
 
-    bool get_color() {
+    Color get_color() {
       return color;
     }
 
