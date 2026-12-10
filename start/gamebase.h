@@ -6,12 +6,12 @@
 
 class GameBase : public Mode {
   public:
-    GameBase(int live_in, Icon icon_in) :
+    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in, Icon icon_in) :
+      Mode(index_in, exit_index_in, dividers_in),
       score(0), 
       lives(live_in),
       max_lives(live_in),
       level(0),
-      exit_index(MAIN_MENU_INDEX),
       icon(icon_in) {}
    
     int get_score() const {
