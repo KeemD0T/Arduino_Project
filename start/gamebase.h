@@ -48,7 +48,6 @@ class GameBase : public Mode {
 
     bool exit_transition_ended(int frame_in) override {
       if (frame_in == 0) {
-        matrix.fillScreen(BLACK.to_333());
         reset_cursor(); 
         matrix.setTextColor(RED.to_333());
         matrix.setTextSize(STANDARD_SIZE);
@@ -90,7 +89,6 @@ class GameBase : public Mode {
         //waiting
       }
       else {
-        matrix.fillScreen(BLACK.to_333());
         return true;
       }
 

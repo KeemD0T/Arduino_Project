@@ -5,4 +5,22 @@ class FlappyIcon : public Icon {
   public:
     FlappyIcon() :
       Icon() {}
+
+  void active() override {
+    draw_with_rgb(AQUA, YELLOW, GREEN);
+  }
+  
+  void inactive() override {
+    draw_with_rgb(BLUE, ORANGE, BLACK);
+  }
+
+  private:
+    void draw_with_rgb(Color backgroup_in, Color body_in, Color eyes_in) {
+      for (int row = 0; row < 16; row++) {
+        for (int col = 17; col < 32; col ++) {
+          matrix.drawPixel(row, col, backgroup_in.to_333());
+        }
+      }
+    }
+  
 };

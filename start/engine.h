@@ -50,6 +50,8 @@ class Engine {
         }
 
         if (begin_transition_ended) {
+          matrix.fillScreen(BLACK.to_333());
+
           if (index == 0) {
             invaders_game.end_begin();
             invaders_game.draw();
@@ -86,6 +88,8 @@ class Engine {
 
 
         if (exit_transition_ended) {
+          matrix.fillScreen(BLACK.to_333());
+
           if (index == 0) {
             invaders_game.end_exit();
             index = invaders_game.get_exit_index();
@@ -225,6 +229,7 @@ class Engine {
       if (start_begin || started_this_frame) {
         loading_begin = true;
         started_this_frame = false;
+        matrix.fillScreen(BLACK.to_333());
         return;
       }
 
@@ -243,6 +248,7 @@ class Engine {
       if (start_exit) {
         loading_exit = true;
         started_this_frame = true;
+        matrix.fillScreen(BLACK.to_333());
         return;
       }
 

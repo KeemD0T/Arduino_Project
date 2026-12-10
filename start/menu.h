@@ -34,7 +34,6 @@ class Menu : public Mode {
 
     void end_exit() override {
       selected = false;
-      matrix.fillScreen(BLACK.to_333());
     }
 
     void act() override {
