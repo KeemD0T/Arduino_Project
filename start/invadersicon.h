@@ -8,73 +8,71 @@ class InvadersIcon : public Icon {
   
     void inactive() override {
       for (int row = 0; row < 16; row++) {
-        for (int col = 0; col < 11; col ++) {
+        for (int col = 0; col < 17; col ++) {
           matrix.drawPixel(row, col, PURPLE.to_333());
         }
       }
 
-      for (int col = 2; col < 8; col++) {
+      for (int col = 5; col < 11; col++) {
         matrix.drawPixel(2, col, RED.to_333());
       }
 
       for (int row = 3; row < 10; row++) {
-        for (int col = 1; col < 9; col++) {
+        for (int col = 4; col < 12; col++) {
           matrix.drawPixel(row, col, RED.to_333());
         }
       }
 
       for (int row = 10; row < 13; row++) {
-        for (int col = 1; col < 4; col++) {
+        for (int col = 4; col < 7; col++) {
           matrix.drawPixel(row, col, RED.to_333());
         }
-        for (int col = 7; col < 10; col++) {
+        for (int col = 10; col < 13; col++) {
           matrix.drawPixel(row, col, RED.to_333());
         }
       }
 
-      for (int col = 2; col < 4; col++) {
-        matrix.drawPixel(4, col, BLUE.to_333());
+      for (int col = 5; col < 7; col++) {
+        matrix.drawPixel(4, col, AQUA.to_333());
       }
-      for (int col = 6; col < 8; col++) {
-        matrix.drawPixel(4, col, BLUE.to_333());
+      for (int col = 9; col < 11; col++) {
+        matrix.drawPixel(4, col, AQUA.to_333());
       }
 
     }
 
     void active() override {
-      for (int row = 0; row < 16; row++) {
-        for (int col = 0; col < 11; col ++) {
+     for (int row = 0; row < 16; row++) {
+        for (int col = 0; col < 17; col ++) {
           matrix.drawPixel(row, col, DARK_PURPLE.to_333());
         }
       }
 
-
-      for (int col = 2; col < 8; col++) {
+      for (int col = 5; col < 11; col++) {
         matrix.drawPixel(2, col, DARK_RED.to_333());
       }
 
       for (int row = 3; row < 10; row++) {
-        for (int col = 1; col < 9; col++) {
+        for (int col = 4; col < 12; col++) {
           matrix.drawPixel(row, col, DARK_RED.to_333());
         }
       }
 
       for (int row = 10; row < 13; row++) {
-        for (int col = 1; col < 4; col++) {
+        for (int col = 4; col < 7; col++) {
           matrix.drawPixel(row, col, DARK_RED.to_333());
         }
-        for (int col = 7; col < 10; col++) {
+        for (int col = 10; col < 13; col++) {
           matrix.drawPixel(row, col, DARK_RED.to_333());
         }
       }
 
-      for (int col = 2; col < 4; col++) {
+      for (int col = 5; col < 7; col++) {
         matrix.drawPixel(4, col, BLUE.to_333());
       }
-      for (int col = 6; col < 8; col++) {
+      for (int col = 9; col < 11; col++) {
         matrix.drawPixel(4, col, BLUE.to_333());
       }
-
     }
 
 };

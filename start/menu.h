@@ -28,8 +28,6 @@ class Menu : public Mode {
       }
     }
 
-    void tick(int frame_in) override {}
-
     bool start_exit() override {
       return selected;
     }
