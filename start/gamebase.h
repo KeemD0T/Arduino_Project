@@ -3,6 +3,7 @@
 #include "mode.h"
 #include "color.h"
 #include "config.h"
+#include "helpers.h"
 
 class GameBase : public Mode {
   public:
