@@ -53,23 +53,18 @@ RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
   const int MIN_SCORE = 0;
   const int ANIMATION_TIME = 3000;
   const int ANIMATION_FRAMES = ANIMATION_TIME / FRAME_DELAY;
+  const int RAINBOW_SPEED = 10;
 
 // Constants: Engine
-  const int NUM_GAMES = 3;
+  const int NUM_GAMES = 2;
   const int NUM_MENUS = 1;
   const int NUM_MODES = NUM_GAMES + NUM_MENUS;
-  const int MAIN_MENU_INDEX = 3;
+  const int MAIN_MENU_INDEX = 2;
   const int DEFAULT_START_FRAME = -1;
 
-
-
 // Constants: Helper
-const int STANDARD_DELAY = 3000;
 const int STANDARD_SIZE = 1;
 const int NUM_COLORS_RAINBOW = 6;
-
-const int STANDARD_FRAMETIME = 100;
-const int STANDARD_FRAME_NUM = 30;
 
 
 // // define the wiring of the inputs

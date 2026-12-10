@@ -7,8 +7,7 @@ class Mode {
       : index(index_in), 
         exit_index(exit_index_in),
         dividers(dividers_in),
-        stick_position(0),
-        loading(false) {}
+        stick_position(0) {}
 
     int get_index() const {
       return index;
@@ -34,9 +33,13 @@ class Mode {
       return stick_position;
     }
 
-    virtual bool lock() {}
+    virtual bool lock() {
+      return false;
+    }
 
-    virtual bool unlock() {}
+    virtual bool unlock() {
+      return false;
+    }
 
     virtual void act() {}
 
@@ -46,26 +49,26 @@ class Mode {
 
     virtual void draw() {}
 
-    virtual bool transition() {
+    virtual bool start_begin() {
       return false;
     }
 
-    virtual bool next(int frame_in) {
+    virtual bool begin_transition_ended(int frame_in) {
       return true;
     }
 
-    virtual bool finish() {
-      return false;
-    }
+    virtual void end_begin() {}
 
-    virtual bool end(int frame_in) {
+    virtual bool start_exit() {
       return true;
     }
 
-    virtual void setup() {}
+    virtual bool exit_transition_ended(int frame_in) {
+      return true;
+    }
 
-    virtual void reset() {}
-
+    virtual void end_exit() {}
+      
 
   protected:
   // 0 -> invaders, 1 -> flappy, 2 -> dinosaur, 3 -> menu

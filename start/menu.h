@@ -11,47 +11,30 @@ class Menu : public Mode {
       
     void erase() override {
       if (stick_position == 0) {
-        invaders_game.icon.stop_animation();
-      }
-      else if (stick_position == 1) {
-        flappy_game.icon.stop_animation();
+        invaders_game.icon.inactive();
       }
       else {
-        dinosaur_game.icon.stop_animation();
+        flappy_game.icon.inactive();
       }
+    
     }
 
     void draw() override {
       if (stick_position == 0) {
-        invaders_game.icon.load_animation();
-      }
-      else if (stick_position == 1) {
-        flappy_game.icon.load_animation();
+        invaders_game.icon.active();
       }
       else {
-        dinosaur_game.icon.load_animation();
+        flappy_game.icon.active();
       }
     }
 
-    void tick(int frame_in) override {
-      if (frame_in % 5 == 0) {
-        if (stick_position == 0) {
-          invaders_game.icon.play_animation();
-        }
-        else if (stick_position == 1) {
-          flappy_game.icon.play_animation();
-        }
-        else {
-          dinosaur_game.icon.play_animation();
-        }
-      }
-    }
+    void tick(int frame_in) override {}
 
-    bool finish() override {
+    bool start_exit() override {
       return selected;
     }
 
-    void reset() override {
+    void end_exit() override {
       selected = false;
       matrix.fillScreen(BLACK.to_333());
     }

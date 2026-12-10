@@ -45,12 +45,12 @@ class InvadersPlayer{
       draw_with_rgb(BLACK, x_in);
     }
 
-    void setup() {
+    void begin() {
       hit = false;
       eliminated_all = false;
     }
 
-    void reset() {
+    void exit() {
       color = RED;
       hit = false;
       eliminated_all = false;

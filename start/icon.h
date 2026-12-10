@@ -1,33 +1,12 @@
 #pragma once 
 #include "color.h"
 
-
 class Icon {
   public:
-    Icon() {
-      frame_num = IDOL_FRAME;
-    }
+    Icon() {}
 
-    virtual void draw() {}
+    virtual void active() {}
 
-    int get_frame_num() {
-      return frame_num;
-    }
+    virtual void inactive() {}
 
-    void load_animation() {
-      frame_num = 0;
-    }
-
-    void play_animation() {
-      draw();
-      frame_num = ++frame_num % MAX_FRAME_ICON_ANI;
-    }
-
-    void stop_animation() {
-      frame_num = IDOL_FRAME;
-      draw();
-    }
-
-  protected:
-    int frame_num;
 };

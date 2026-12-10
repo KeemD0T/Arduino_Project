@@ -10,7 +10,7 @@ class GameBase : public Mode {
       score(0), 
       lives(live_in),
       max_lives(live_in),
-      level(0),
+      level(1),
       icon() {}
    
     int get_score() const {
@@ -42,46 +42,11 @@ class GameBase : public Mode {
       score = 0;
     }
 
-    bool next(int frame_in) override {
-  
-      if (frame_in == 0) {  
-        matrix.fillScreen(BLACK.to_333());
-        reset_cursor();
-
-        matrix.setTextColor(BLUE.to_333());
-        matrix.print("Level");
-        matrix.setTextColor(WHITE.to_333());
-        matrix.print(level);
-      }
-      else if (frame_in < ANIMATION_FRAMES) {
-        // waiting
-      }
-      else if (frame_in == ANIMATION_FRAMES) {
-        matrix.fillScreen(BLACK.to_333());
-        reset_cursor();
-
-        matrix.setTextColor(GREEN.to_333());
-        matrix.print("Lives");
-        matrix.setTextColor(WHITE.to_333());
-        matrix.print(lives);
-      }
-      else if (frame_in < 2 * ANIMATION_FRAMES) {
-        // waiting
-      }
-      else {
-        matrix.fillScreen(BLACK.to_333());
-        return true;
-      }
-
-      return false;
-
-    }
-
-    bool finish() override {
+    bool start_exit() override {
       return lives == 0;
     }
 
-    bool end(int frame_in) override {
+    bool exit_transition_ended(int frame_in) override {
       if (frame_in == 0) {
         matrix.fillScreen(BLACK.to_333());
         reset_cursor(); 
@@ -98,28 +63,24 @@ class GameBase : public Mode {
         matrix.setTextSize(STANDARD_SIZE);
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 0) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 0) % NUM_COLORS_RAINBOW].to_333());
         matrix.print("S");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 1) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 1) % NUM_COLORS_RAINBOW].to_333());
         matrix.print(" C");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 2) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 2) % NUM_COLORS_RAINBOW].to_333());
         matrix.print("  O");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 3) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 3) % NUM_COLORS_RAINBOW].to_333());
         matrix.print("   R");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 4) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 4) % NUM_COLORS_RAINBOW].to_333());
         matrix.print("    E");
-
-        reset_cursor();
-        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 5) % NUM_COLORS_RAINBOW].to_333());
-        matrix.print("     !");
 
         matrix.setTextColor(WHITE.to_333());
         matrix.print((frame_in - ANIMATION_FRAMES) * score / ANIMATION_FRAMES);
@@ -144,7 +105,6 @@ class GameBase : public Mode {
     int lives;
     int max_lives;
     int level;
-    bool transitioning;
     
 };
 

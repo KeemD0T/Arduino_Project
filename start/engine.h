@@ -16,7 +16,10 @@ class Engine {
         time(0),
           last_time(0),
         frame(0),
-          start_frame(0) {}
+          start_frame(0),
+        loading_begin(false),
+        loading_exit(false),
+        started_this_frame(true) {}
 
     void update(int potentiometer_value, bool button_pressed) {
 
@@ -33,151 +36,66 @@ class Engine {
         last_time = time;
         frame++;
 
-      if (!loading) {
-
-        bool begin_next;
+      if (loading_begin) {
+        bool begin_transition_ended;
 
         if (index == 0) {
-          begin_next = invaders_game.begin_next();
+          begin_transition_ended = invaders_game.begin_transition_ended(frame - start_frame);
         }
         else if (index == 1) {
-          begin_next = flappy_game.begin_next();
-        }
-        else if (index == 2) {
-          begin_next = dinosaur_game.begin_next();
+          begin_transition_ended = flappy_game.begin_transition_ended(frame - start_frame);
         }
         else {
-          begin_next = main_menu.begin_next();
+          begin_transition_ended = main_menu.begin_transition_ended(frame - start_frame);
         }
 
-        if (begin_next) {
-          
-
-
-        }
-
-      }
-
-        // check if next or end
-      if (start_next) {
-        
-        if (start_frame == DEFAULT_START_FRAME) {
-          start_frame = frame;
+        if (begin_transition_ended) {
           if (index == 0) {
-            invaders_game.setup();
-          }
-          else if (index == 1) {
-            flappy_game.setup();
-          }
-          else if (index == 2) {
-            dinosaur_game.setup();
-          }
-          else {
-            main_menu.setup();
-          }
-        }
-
-        bool next;
-
-          if (index == 0) {
-            next = invaders_game.next(frame - start_frame);
-          }
-          else if (index == 1) {
-            next = flappy_game.next(frame - start_frame);
-          }
-          else if (index == 2) {
-            next = dinosaur_game.next(frame - start_frame);
-          }
-          else {
-            next = main_menu.next(frame - start_frame);
-          }
-
-
-        if (next) {
-          if (index == 0) {
+            invaders_game.end_begin();
             invaders_game.draw();
           }
           else if (index == 1) {
+            flappy_game.end_begin();
             flappy_game.draw();
           }
-          else if (index == 2) {
-            dinosaur_game.draw();
-          }
           else {
+            main_menu.end_begin();
             main_menu.draw();
           }
 
+          button.becomes_unlocked();
           frame = 0;
           start_frame = DEFAULT_START_FRAME;
+          loading_begin = false;
+
         }
-
-        return;
-
       }
 
-      bool finish;
-
-      if (index == 0) {
-        finish = invaders_game.finish();
-      }
-      else if (index == 1) {
-        finish = flappy_game.finish();
-      }
-      else if (index == 2) {
-        finish = dinosaur_game.finish();
-      }
-      else {
-        finish = main_menu.finish();
-      }
-      
-      if (finish) {
-        if (start_frame == DEFAULT_START_FRAME) {
-          start_frame = frame;
-          if (index == 0) {
-            invaders_game.reset();
-          }
-          else if (index == 1) {
-            flappy_game.reset();
-          }
-          else if (index == 2) {
-            dinosaur_game.reset();
-          }
-          else {
-            main_menu.reset();
-          }
-        }
-
-        bool end;
+      else if (loading_exit) {
+        bool exit_transition_ended;
 
         if (index == 0) {
-          end = invaders_game.end(frame - start_frame);
+          exit_transition_ended = invaders_game.exit_transition_ended(frame - start_frame);
         }
         else if (index == 1) {
-          end = flappy_game.end(frame - start_frame);
-        }
-        else if (index == 2) {
-          end = dinosaur_game.end(frame - start_frame);
+          exit_transition_ended = flappy_game.exit_transition_ended(frame - start_frame);
         }
         else {
-          end = main_menu.end(frame - start_frame);
+          exit_transition_ended = main_menu.exit_transition_ended(frame - start_frame);
         }
 
 
-        if (end) {
+        if (exit_transition_ended) {
           if (index == 0) {
-            invaders_game.reset();
+            invaders_game.end_exit();
             index = invaders_game.get_exit_index();
           }
           else if (index == 1) {
-            flappy_game.reset();
+            flappy_game.end_exit();
             index = flappy_game.get_exit_index();
           }
-          else if (index == 2) {
-            dinosaur_game.reset();
-            index = dinosaur_game.get_exit_index();
-          }
           else {
-            main_menu.reset();
+            main_menu.end_exit();
             index = main_menu.get_exit_index();
           }
 
@@ -187,9 +105,6 @@ class Engine {
           else if (index == 1) {
             stick.set_dividers(flappy_game.get_dividers());
           } 
-          else if (index == 2) {
-            stick.set_dividers(dinosaur_game.get_dividers());
-          }
           else {
             stick.set_dividers(main_menu.get_dividers());
           }
@@ -197,18 +112,10 @@ class Engine {
           button.becomes_unlocked();
           frame = 0;
           start_frame = DEFAULT_START_FRAME;
-          last_time = 0;
-
+          loading_exit = false;
         }
-
-      return;  
-
       }
-      
-    
-      // continue the mode
-
-      // button
+      else {
 
         if (button.is_pressed()) {
           if (button.is_active()) {
@@ -219,9 +126,6 @@ class Engine {
               }
               else if (index == 1) {
                 flappy_game.act();
-              }
-              else if (index == 2) {
-                dinosaur_game.act();
               }
               else {
                 main_menu.act();
@@ -245,9 +149,6 @@ class Engine {
       else if (index == 1) {
         old_space_local = flappy_game.get_stick_position();
       }
-      else if (index == 2) {
-        old_space_local = dinosaur_game.get_stick_position();
-      }
       else {
         old_space_local = main_menu.get_stick_position();
       }
@@ -256,25 +157,20 @@ class Engine {
 
         if (new_space_local != old_space_local) {
           if (index == 0) {
-                invaders_game.erase();
-                invaders_game.set_stick_position(new_space_local);
-                invaders_game.draw();
-              }
-              else if (index == 1) {
-                flappy_game.erase();
-                flappy_game.set_stick_position(new_space_local);
-                flappy_game.draw();
-              }
-              else if (index == 2) {
-                dinosaur_game.erase();
-                dinosaur_game.set_stick_position(new_space_local);
-                dinosaur_game.draw();
-              }
-              else {
-                main_menu.erase();
-                main_menu.set_stick_position(new_space_local);
-                main_menu.draw();
-              }
+            invaders_game.erase();
+            invaders_game.set_stick_position(new_space_local);
+            invaders_game.draw();
+          }
+          else if (index == 1) {
+            flappy_game.erase();
+            flappy_game.set_stick_position(new_space_local);
+            flappy_game.draw();
+          }
+          else {
+            main_menu.erase();
+            main_menu.set_stick_position(new_space_local);
+            main_menu.draw();
+          }
         }
 
        if (index == 0) {
@@ -282,9 +178,6 @@ class Engine {
         }
         else if (index == 1) {
           flappy_game.tick(frame);
-        }
-        else if (index == 2) {
-          dinosaur_game.tick(frame);
         }
         else {
           main_menu.tick(frame);
@@ -300,10 +193,6 @@ class Engine {
       else if (index == 1) {
         lock = flappy_game.lock();
         unlock = flappy_game.unlock();
-      }
-      else if (index == 2) {
-        lock = dinosaur_game.lock();
-        unlock = dinosaur_game.unlock();
       }
       else {
         lock = main_menu.lock();
@@ -321,7 +210,43 @@ class Engine {
         }
       }
 
-        
+      bool start_begin;
+
+      if (index == 0) {
+        start_begin = invaders_game.start_begin();
+      }
+      else if (index == 1) {
+        start_begin = flappy_game.start_begin();
+      }
+      else {
+        start_begin = main_menu.start_begin();
+      }
+
+      if (start_begin || started_this_frame) {
+        loading_begin = true;
+        started_this_frame = false;
+        return;
+      }
+
+      bool start_exit;
+
+      if (index == 0) {
+        start_exit = invaders_game.start_exit();
+      }
+      else if (index == 1) {
+        start_exit = flappy_game.start_exit();
+      }
+      else {
+        start_exit = main_menu.start_exit();
+      }
+
+      if (start_exit) {
+        loading_exit = true;
+        started_this_frame = true;
+        return;
+      }
+
+      }
       }
     }
 
@@ -331,7 +256,9 @@ class Engine {
     int last_time;
     int frame;
     int start_frame;
-    bool loading;
+    bool loading_begin;
+    bool loading_exit;
+    bool started_this_frame;
 
     Button button;
     Stick stick;
