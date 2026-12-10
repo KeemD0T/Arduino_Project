@@ -28,6 +28,11 @@ class Menu : public Mode {
       }
     }
 
+    void end_begin() override {
+      invaders_game.icon.inactive();
+      flappy_game.icon.inactive)();
+    }
+
     bool start_exit() override {
       return selected;
     }
