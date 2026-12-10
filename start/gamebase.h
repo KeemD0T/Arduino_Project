@@ -54,8 +54,10 @@ class GameBase : public Mode {
         matrix.fillScreen(BLACK);
         reset_cursor();
 
-        message("Level", BLUE);
-        message(level, WHITE);
+        matrix.setTextColor(BLUE.to_333());
+        matrix.print("Level");
+        matrix.setTextColor(WHITE.to_333());
+        matrix.print(level);
       }
       else if (frame_in < ANIMATION_FRAMES) {
         // waiting
@@ -64,8 +66,10 @@ class GameBase : public Mode {
         matrix.fillScreen(BLACK);
         reset_cursor();
 
-        message("Lives", GREEN);
-        message(lives, WHITE);
+        matrix.setTextColor(GREEN.to_333());
+        matrix.print("Lives");
+        matrix.setTextColor(WHITE.to_333());
+        matrix.print(lives);
       }
       else if (frame_in < 2 * ANIMATION_FRAMES) {
         // waiting
