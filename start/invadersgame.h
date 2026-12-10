@@ -4,12 +4,14 @@
 #include "invadersplayer.h"
 #include "invader.h"
 #include "cannonball.h"
+#include "invadersicon.h"
 
 class InvadersGame : public GameBase {
   public:
   InvadersGame() :
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
-    player() {}
+    player()
+    {icon = InvadersIcon();}
 
     bool lock() override {
       return ball.has_been_fired();

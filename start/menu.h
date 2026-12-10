@@ -1,7 +1,7 @@
 #pragma once
 #include "mode.h"
 #include "config.h"
-#include "engine.h"
+#include "library.h"
 
 class Menu : public Mode {
   public:
@@ -11,13 +11,13 @@ class Menu : public Mode {
       
     void erase() override {
       if (stick_position == 0) {
-        invaders_game.icon.stop_animation(0);
+        invaders_game.icon.stop_animation();
       }
       else if (stick_position == 1) {
-        flappy_game.icon.stop_animation(1);
+        flappy_game.icon.stop_animation();
       }
       else {
-        dinosaur_game.icon.stop_animation(2);
+        dinosaur_game.icon.stop_animation();
       }
     }
 
@@ -36,13 +36,13 @@ class Menu : public Mode {
     void tick(int frame_in) override {
       if (frame_in % 5 == 0) {
         if (stick_position == 0) {
-          invaders_game.icon.play_animation(0);
+          invaders_game.icon.play_animation();
         }
         else if (stick_position == 1) {
-          flappy_game.icon.play_animation(1);
+          flappy_game.icon.play_animation();
         }
         else {
-          dinosaur_game.icon.play_animation(2);
+          dinosaur_game.icon.play_animation();
         }
       }
     }
