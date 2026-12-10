@@ -202,8 +202,6 @@ class InvadersGame : public GameBase {
           enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,random(1,8));
         }
       }
-
-      player.draw(stick_position);
       
     }
 
