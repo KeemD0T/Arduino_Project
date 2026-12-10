@@ -33,7 +33,7 @@ RGBmatrixPanel wideScreen(A, B, C, D, CLK, LAT, OE, false, 64);
 Screen matrix(wideScreen);
 
 // player constants:
-const int PLAYER_HEIGHT = 15;
+const int PLAYER_HEIGHT = 31;
 
 
 
