@@ -23,6 +23,12 @@ void setup() {
   pinMode(BUTTON_PIN_NUMBER, INPUT);
   matrix.begin();
 
+  Mode* modes[NUM_MODES] = {nullptr};
+  InvadersGame modes[0] = &invaders_game;
+  FlappyGame modes[1] = &flappy_game;
+  DinosaurGame modes[2] = &dinosaur_game;
+  Menu modes[3] = &main_menu;
+
   Icon invaders_icon(LIGHT_PURPLE, PURPLE);
   for (int frame = 0; frame < 5; frame++) {
 

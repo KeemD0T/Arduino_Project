@@ -2,7 +2,6 @@
 #include "config.h"
 #include "color.h"
 
-
 // prints
 
 // void message(string string_in, Color color_in, int delay_in, int size_in) {
@@ -96,10 +95,3 @@ void reset_cursor() {
 //   fill_screen(BLACK);
 // }
 
-
-Mode* modes[NUM_MODES] = {nullptr};
-  modes[0] = &invaders_game;
-  modes[1] = &flappy_game;
-  modes[2] = &dinosaur_game;
-  modes[3] = &main_menu;
-  
