@@ -2,6 +2,7 @@
 #include "config.h"
 #include "gamebase.h"
 #include "invadersplayer.h"
+#include "invader.h"
 #include "cannonball.h"
 
 class InvadersGame : public GameBase {
