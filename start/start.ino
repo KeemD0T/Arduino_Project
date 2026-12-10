@@ -5,7 +5,7 @@
 #include "config.h"
 #include "game.h"
 
-
+#include "color.h" // FIXME - FOR TESTING
 // a global variable that represents the LED screen
 // RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
@@ -49,7 +49,7 @@ void setup() {
   matrix.begin();
 
 
-  matrix.fillScreen(matrix.Color333(3,3,3));
+  matrix.drawPixel(0, 15, RED.to_333());
     
   delay(10000); // FIXME
   game.setupGame();
