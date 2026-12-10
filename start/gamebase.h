@@ -51,7 +51,7 @@ class GameBase : public Mode {
     bool next(int frame_in) override {
   
       if (frame_in == 0) {  
-        fill_screen(BLACK);
+        matrix.fillScreen(BLACK);
         reset_cursor();
 
         message("Level", BLUE);
@@ -61,7 +61,7 @@ class GameBase : public Mode {
         // waiting
       }
       else if (frame_in == ANIMATION_FRAMES) {
-        fill_screen(BLACK);
+        matrix.fillScreen(BLACK);
         reset_cursor();
 
         message("Lives", GREEN);
@@ -84,7 +84,7 @@ class GameBase : public Mode {
 
     bool end(int frame_in) override {
       if (frame_in == 0) {
-        fill_screen(BLACK);
+        matrix.fillScreen(BLACK);
         reset_cursor(); 
         message("Game", RED);
         message("Over", RED);
@@ -93,7 +93,7 @@ class GameBase : public Mode {
         // waiting
       }
       else if (frame_in <= 2 * ANIMATION_FRAMES) {
-        fill_screen(BLACK);
+        matrix.fillScreen(BLACK);
 
         reset_cursor();
         message("S", RAINBOW[(frame_in - ANIMATION_FRAMES + 0) % NUM_COLORS_RAINBOW]);
