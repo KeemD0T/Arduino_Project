@@ -3,19 +3,11 @@
 class InvadersPlayer{
    public:
     InvadersPlayer() :
-      x(0), 
       color(RED),
-      hit(false) {}
+      hit(false),
+      eliminated_all(false) {}
     
     // getters
-    int get_x() const {
-      return x;
-    }
-
-    // setter
-    void set_x(int x_in) {
-      x = x_in;
-    }
 
     void set_color(Color color_in) {
       color = color_in;
@@ -32,40 +24,48 @@ class InvadersPlayer{
     void becomes_hit() {
       hit = true;
     }
+
+    void has_won() {
+      eliminated_all = true;
+    }
+
+    bool won() {
+      return eliminated_all;
+    }
     
     // draws the Player
     // calls: draw_with_rgb
-    void draw() {
-      draw_with_rgb(color);
+    void draw(int x_in) {
+      draw_with_rgb(color, x_in);
     }
     
     // draws black where the Player used to be
     // calls: draw_with_rgb
-    void erase() {
-      draw_with_rgb(BLACK);
+    void erase(int x_in) {
+      draw_with_rgb(BLACK, x_in);
+    }
+
+    void setup() {
+      hit = false;
+      eliminated_all = false;
     }
 
     void reset() {
-      x = 0;
       color = RED;
       hit = false;
+      eliminated_all = false;
     }
 
   private:
-    int x;
     bool hit;
+    bool eliminated_all;
     Color color;
-
-    // sets private data members x and y to initial values
-    void initialize(int x_in) {
-      x = x_in;
-    }
     
     // draws the player
-    void draw_with_rgb(Color color_in) {
-      matrix.drawPixel(x, PLAYER_HEIGHT - 1, color_in.to_333());
-      matrix.drawPixel(x, PLAYER_HEIGHT, color_in.to_333());
-      matrix.drawPixel(x + 1, PLAYER_HEIGHT, color_in.to_333());
-      matrix.drawPixel(x - 1, PLAYER_HEIGHT, color_in.to_333());
+    void draw_with_rgb(Color color_in, int x_in) {
+      matrix.drawPixel(x_in, PLAYER_HEIGHT - 1, color_in.to_333());
+      matrix.drawPixel(x_in, PLAYER_HEIGHT, color_in.to_333());
+      matrix.drawPixel(x_in + 1, PLAYER_HEIGHT, color_in.to_333());
+      matrix.drawPixel(x_in - 1, PLAYER_HEIGHT, color_in.to_333());
     }
 };

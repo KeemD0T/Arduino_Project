@@ -28,11 +28,10 @@ class InvadersGame : public GameBase {
     }
 
     void act() override {
-      ball.fire(player.get_x());
+      ball.fire(stick_position);
     }
 
     void tick(int frame_in) override {
-
       if (invader_got_hit() != DID_NOT_HIT_INVADER) {
         int target = invader_got_hit();
         add_score(10);
@@ -47,6 +46,14 @@ class InvadersGame : public GameBase {
         ball.draw();
       }
 
+      if (invader_got_hit() != DID_NOT_HIT_INVADER) {
+        int target = invader_got_hit();
+        add_score(10);
+        enemies[target].hit();
+        ball.hits();
+        enemies[target].draw();
+      }
+
       if (player_got_hit()) {
          player.becomes_hit();
       }
@@ -55,31 +62,43 @@ class InvadersGame : public GameBase {
       if (frame_in % INVADER_MOVE == 0) {
         invaders_move();
       }
-      
+
     }
 
     void erase() override {
-      player.erase();
+      player.erase(stick_position);
     }
 
     void draw() override {
-      player.draw();
+      player.draw(stick_position);
     }
 
     bool transition() override {
       if (player.got_hit()) {
-        lose_score(50);
-        lose_life();
         return true;
       }
 
       for (int i = 0; i < NUM_ENEMIES; i++) {
         if (enemies[i].get_strength() != 0 ) {
+          player.has_won();
           return false;
         }
       }
 
-      add_score(200 * level);
+      return true;
+
+    }
+
+    void setup() override {
+      if (player.got_hit()) {
+        lose_score(50);
+        lose_life();
+      }
+      
+      if (player.won()) {
+        add_score(200 * level);
+        level_up();
+      }
 
       if (score >= 500) {
         if (score < 1000) {
@@ -101,14 +120,8 @@ class InvadersGame : public GameBase {
           player.set_color(WHITE);
         }
       }
-
-      level_up();
-      return true;
-
-    }
-
-    void setup() override {
-      player.reset();
+      
+      player.setup();
       ball.reset();
       
        // setting up the invaders
@@ -167,13 +180,6 @@ class InvadersGame : public GameBase {
           enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,random(1,8));
         }
       }
-
-      // print the invaders
-      for (int i = 0; i < NUM_ENEMIES; i++) {
-        enemies[i].draw();
-      }
-
-      player.draw();
       
     }
 
@@ -238,8 +244,8 @@ class InvadersGame : public GameBase {
           return true;
         }
         else if ((enemies[index].get_y() == 11) 
-                && ((player.get_x() == enemies[index].get_x()) 
-                || (player.get_x() == enemies[index].get_x() + 3))) {
+                && ((stick_position == enemies[index].get_x()) 
+                || (stick_position == enemies[index].get_x() + 3))) {
           return true;
         }
         else {
@@ -267,7 +273,7 @@ class InvadersGame : public GameBase {
         int invader_x = enemies[index].get_x();
         int invader_y = enemies[index].get_y();
 
-        int ball_x = ball.get_x();
+        int ball_x = stick_position;
         int ball_y = ball.get_y();
 
         if ((invader_x == ball_x) && (invader_y + 3 == ball_y)) {

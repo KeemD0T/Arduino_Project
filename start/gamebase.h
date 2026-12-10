@@ -144,6 +144,7 @@ class GameBase : public Mode {
     int lives;
     int max_lives;
     int level;
+    bool transitioning;
     
 };
 

@@ -52,6 +52,18 @@ class Engine {
       if (transition) {
         if (start_frame == DEFAULT_START_FRAME) {
           start_frame = frame;
+          if (index == 0) {
+            invaders_game.setup();
+          }
+          else if (index == 1) {
+            flappy_game.setup();
+          }
+          else if (index == 2) {
+            dinosaur_game.setup();
+          }
+          else {
+            main_menu.setup();
+          }
         }
 
         bool next;
@@ -71,21 +83,16 @@ class Engine {
 
 
         if (next) {
-          // setup and draw
           if (index == 0) {
-            invaders_game.setup();
             invaders_game.draw();
           }
           else if (index == 1) {
-            flappy_game.setup();
             flappy_game.draw();
           }
           else if (index == 2) {
-            dinosaur_game.setup();
             dinosaur_game.draw();
           }
           else {
-            main_menu.setup();
             main_menu.draw();
           }
 
@@ -115,6 +122,18 @@ class Engine {
       if (finish) {
         if (start_frame == DEFAULT_START_FRAME) {
           start_frame = frame;
+          if (index == 0) {
+            invaders_game.reset();
+          }
+          else if (index == 1) {
+            flappy_game.reset();
+          }
+          else if (index == 2) {
+            dinosaur_game.reset();
+          }
+          else {
+            main_menu.reset();
+          }
         }
 
         bool end;
@@ -168,7 +187,6 @@ class Engine {
           frame = 0;
           start_frame = DEFAULT_START_FRAME;
           last_time = 0;
-
 
         }
 
