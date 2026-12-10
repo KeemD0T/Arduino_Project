@@ -44,7 +44,7 @@ class GameBase : public Mode {
       score = 0;
     }
 
-    Icon get_icon() const {
+    Icon get_icon() override {
       return icon;
     }
 

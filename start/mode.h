@@ -67,6 +67,8 @@ class Mode {
 
     virtual void set_icon(Icon icon_in) {}
 
+    virtual Icon get_icon() {}
+
 
   protected:
   // 0 -> invaders, 1 -> flappy, 2 -> dinosaur, 3 -> menu
