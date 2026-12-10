@@ -48,7 +48,7 @@ class GameBase : public Mode {
       return icon;
     }
 
-    void set_icon(Icon icon_in) {
+    void set_icon(Icon icon_in) override {
       return icon_in;
     }
 

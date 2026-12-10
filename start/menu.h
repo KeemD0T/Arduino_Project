@@ -1,7 +1,7 @@
 #pragma once
 #include "mode.h"
 #include "config.h"
-#include
+#include "engine.h"
 
 class Menu : public Mode {
   public:
@@ -29,7 +29,7 @@ class Menu : public Mode {
 
     void reset() override {
       selected = false;
-      fill_screen(BLACK);
+      matrix.fillScreen(BLACK.to_333());
     }
 
     void act() override {

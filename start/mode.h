@@ -1,4 +1,5 @@
 #pragma once
+#include "icon.h"
 
 class Mode {
   public:
@@ -28,7 +29,7 @@ class Mode {
       stick_position = stick_position_in;
     }
 
-    void get_stick_position() const {
+    int get_stick_position() const {
       return stick_position;
     }
 
@@ -63,6 +64,8 @@ class Mode {
     virtual void setup() {}
 
     virtual void reset() {}
+
+    virtual void set_icon(Icon icon_in) {}
 
 
   protected:

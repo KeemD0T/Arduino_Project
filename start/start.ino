@@ -9,9 +9,9 @@
 // RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 // the following functions are for printing messages
-void print_level(int level);
-void print_lives(int lives);
-void game_over();
+// void print_level(int level);
+// void print_lives(int lives);
+// void game_over();
 
 
 // // a global variable that represents the game Space Invaders
@@ -49,29 +49,29 @@ void setup() {
     }
 
     for (int col = 2; col < 8; col++) {
-      paint(main, 2 + shift, col, frame);
+      invaders_icon.paint(main, 2 + shift, col, frame);
     }
 
     for (int row = 3; row < 10; row++) {
       for (int col = 1; col < 9; col++) {
-        paint(main, row + shift, col, frame);
+        invaders_icon.paint(main, row + shift, col, frame);
       }
     }
 
     for (int row = 10; row < 13; row++) {
       for (int col = 1; col < 4; col++) {
-        paint(main, row + shift, col, frame);
+        invaders_icon.paint(main, row + shift, col, frame);
       }
       for (int col = 7; col < 10; col++) {
-        paint(main, row + shift, col, frame);
+        invaders_icon.paint(main, row + shift, col, frame);
       }
     }
 
     for (int col = 2; col < 4; col++) {
-      paint(comp, 4 + shift, col, frame);
+      invaders_icon.paint(comp, 4 + shift, col, frame);
     }
     for (int col = 6; col < 8; col++) {
-      paint(comp, 4 + shift, col, frame);
+      invaders_icon.paint(comp, 4 + shift, col, frame);
     }
 
   }

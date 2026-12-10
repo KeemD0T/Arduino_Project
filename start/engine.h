@@ -6,9 +6,22 @@
 #include "invadersgame.h"
 #include "flappygame.h"
 #include "dinosaurgame.h"
-#include "menu.h"
 #include "button.h"
 #include "stick.h"
+
+  InvadersGame invaders_game;
+  FlappyGame flappy_game;
+  DinosaurGame dinosaur_game;
+
+  Mode* modes[NUM_MODES] = {nullptr};
+  modes[0] = &invaders_game;
+  modes[1] = &flappy_game;
+  modes[2] = &dinosaur_game;
+
+  #include "menu.h"
+
+  Menu main_menu;  
+  modes[3] = &main_menu;
 
 class Engine {
 
@@ -54,9 +67,6 @@ class Engine {
         if (modes[index]->end(frame - start_frame)) {
           modes[index]->reset();
           button.becomes_unlocked();
-          if (modes[index]->) {
-
-          }
           index = modes[index]->get_exit_index();
           move.set_dividers(modes[index]->get_dividers());
           frame = 0;
