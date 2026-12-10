@@ -19,37 +19,37 @@
 //   delay(delay_in);
 // }
 
-void message(string string_in, Color color_in) {
-  matrix.setTextColor(color_in.to_333());
-  matrix.setTextSize(STANDARD_SIZE);
-  matrix.print(string_in);
-}
+// void message(string string_in, Color color_in) {
+//   matrix.setTextColor(color_in.to_333());
+//   matrix.setTextSize(STANDARD_SIZE);
+//   matrix.print(string_in);
+// }
 
 void reset_cursor() {
   matrix.setCursor(0,0);
 }
 
-// displays Level
-void print_level(int level_in) {
-  matrix.fillScreen(BLACK);
-  reset_cursor();
+// // displays Level
+// void print_level(int level_in) {
+//   matrix.fillScreen(BLACK);
+//   reset_cursor();
 
-  message("Level", BLUE);
-  message(level_in, WHITE, STANDARD_DELAY);
+//   message("Level", BLUE);
+//   message(level_in, WHITE, STANDARD_DELAY);
   
-  matrix.fillScreen(BLACK);
-}
+//   matrix.fillScreen(BLACK);
+// }
 
-// displays number of lives
-void print_lives(int lives_in) {
-  matrix.fillScreen(BLACK);
-  reset_cursor();
+// // displays number of lives
+// void print_lives(int lives_in) {
+//   matrix.fillScreen(BLACK);
+//   reset_cursor();
 
-  message("Lives", GREEN);
-  message(lives_in, WHITE, STANDARD_DELAY);
+//   message("Lives", GREEN);
+//   message(lives_in, WHITE, STANDARD_DELAY);
 
-  matrix.fillScreen(BLACK);
-}
+//   matrix.fillScreen(BLACK);
+// }
 
 // // displays "game over"
 // void game_over() {

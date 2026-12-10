@@ -86,34 +86,44 @@ class GameBase : public Mode {
       if (frame_in == 0) {
         matrix.fillScreen(BLACK);
         reset_cursor(); 
-        message("Game", RED);
-        message("Over", RED);
+        matrix.setTextColor(RED.to_333());
+        matrix.setTextSize(STANDARD_SIZE);
+        matrix.print("GAME");
+        matrix.print("OVER");
       }
       else if (frame_in < ANIMATION_FRAMES) {
         // waiting
       }
       else if (frame_in <= 2 * ANIMATION_FRAMES) {
         matrix.fillScreen(BLACK);
+        matrix.setTextSize(STANDARD_SIZE);
 
         reset_cursor();
-        message("S", RAINBOW[(frame_in - ANIMATION_FRAMES + 0) % NUM_COLORS_RAINBOW]);
+        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 0) % NUM_COLORS_RAINBOW].to_333());
+        matrix.print("S");
 
         reset_cursor();
-        message(" C", RAINBOW[(frame_in - ANIMATION_FRAMES + 1) % NUM_COLORS_RAINBOW]);
+        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 1) % NUM_COLORS_RAINBOW].to_333());
+        matrix.print(" C");
 
         reset_cursor();
-        message("  O", RAINBOW[(frame_in - ANIMATION_FRAMES + 2) % NUM_COLORS_RAINBOW]);
+        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 2) % NUM_COLORS_RAINBOW].to_333());
+        matrix.print("  O");
 
         reset_cursor();
-        message("   R", RAINBOW[(frame_in - ANIMATION_FRAMES + 3) % NUM_COLORS_RAINBOW]);
+        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 3) % NUM_COLORS_RAINBOW].to_333());
+        matrix.print("   R");
 
         reset_cursor();
-        message("    E", RAINBOW[(frame_in - ANIMATION_FRAMES + 4) % NUM_COLORS_RAINBOW]);
+        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 4) % NUM_COLORS_RAINBOW].to_333());
+        matrix.print("    E");
 
         reset_cursor();
-        message("     !", RAINBOW[(frame_in - ANIMATION_FRAMES + 5) % NUM_COLORS_RAINBOW]);
+        matrix.setTextColor(RAINBOW[(frame_in - ANIMATION_FRAMES + 5) % NUM_COLORS_RAINBOW].to_333());
+        matrix.print("     !");
 
-        message((frame_in - ANIMATION_FRAMES) * score / ANIMATION_FRAMES, WHITE);
+        matrix.setTextColor(WHITE.to_333());
+        matrix.print((frame_in - ANIMATION_FRAMES) * score / ANIMATION_FRAMES));
 
       }
       else if ( frame_in < 3 * ANIMATION_FRAMES ) {
