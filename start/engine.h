@@ -117,3 +117,5 @@ class Engine {
     Stick stick;
 
 };
+
+Engine engine;

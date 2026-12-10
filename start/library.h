@@ -4,7 +4,7 @@
 #include "flappygame.h"
 #include "dinosaurgame.h"
 
-InvadersGame invaders_game = InvadersGame();
+InvadersGame invaders_game;
 FlappyGame flappy_game;
 DinosaurGame dinosaur_game;
 
