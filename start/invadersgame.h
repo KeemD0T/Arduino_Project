@@ -55,6 +55,7 @@ class InvadersGame : public GameBase {
       if (frame_in % INVADER_MOVE == 0) {
         invaders_move();
       }
+      
     }
 
     void erase() override {

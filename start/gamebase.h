@@ -69,6 +69,7 @@ class GameBase : public Mode {
         // waiting
       }
       else {
+        matrix.fillScreen(BLACK.to_333());
         return true;
       }
 
@@ -128,7 +129,8 @@ class GameBase : public Mode {
         //waiting
       }
       else {
-          return true;
+        matrix.fillScreen(BLACK.to_333());
+        return true;
       }
 
       return false;
