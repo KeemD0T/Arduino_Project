@@ -2,19 +2,19 @@
 #include <gamma.h>
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
-#include "config.h"
 
-RGBmatrixPanel wideScreen(A, B, C, CLK, LAT, OE, false, 64);
+
+
 
 class Screen : public Adafruit_GFX {
   public:
-    Screen(RGBmatrixPanel &display) : Adafruit_GFX(32, 32), panel(display) {}
+    Screen(RGBmatrixPanel &widePanel) : Adafruit_GFX(32, 32), panel(widePanel) {}
 
-    void begin() override {
+    void begin() {
       panel.begin();
     }
 
-    void Color333(uint8_t red, uint8_t green, uint8_t blue) override {
+    void Color333(uint8_t red, uint8_t green, uint8_t blue) {
       panel.Color333(red, green, blue);
     }
 

@@ -2,6 +2,7 @@
 #include <gamma.h>
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
+#include "screen.h"
 
 
 // // define the wiring of the LED screen
@@ -21,10 +22,19 @@
 #define C   A2
 #define D   A3
 
+//declares RGBmatrixPanel for new Screen class to use
+RGBmatrixPanel wideScreen(A, B, C, CLK, LAT, OE, false, 64);
 
+// declares new square screen to be used in place of prev matrix
+// wrapper for Adafruit_GFX
+// contains needed passthrough functions for RGBmatrixPanel
+Screen matrix(wideScreen)
 
 // player constants:
 const int PLAYER_HEIGHT = 15;
+
+
+
 
 // Constants:
 const int FRAME_DELAY = 25;
@@ -52,8 +62,8 @@ const int NUM_ENEMIES = 16;
 // declares avaialbility of a global variable that represents the LED screen
 //extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
-//declares global rgb matrix panel
-extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+// //declares global rgb matrix panel
+// RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 
 
