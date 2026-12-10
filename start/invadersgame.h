@@ -80,11 +80,11 @@ class InvadersGame : public GameBase {
 
       for (int i = 0; i < NUM_ENEMIES; i++) {
         if (enemies[i].get_strength() != 0 ) {
-          player.has_won();
           return false;
         }
       }
 
+      player.has_won();
       return true;
 
     }

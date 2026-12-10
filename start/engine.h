@@ -32,24 +32,35 @@ class Engine {
       if (time >= last_time + FRAME_DELAY) {
         last_time = time;
         frame++;
-        
-      bool transition;
 
-      if (index == 0) {
-        transition = invaders_game.transition();
-      }
-      else if (index == 1) {
-        transition = flappy_game.transition();
-      }
-      else if (index == 2) {
-        transition = dinosaur_game.transition();
-      }
-      else {
-        transition = main_menu.transition();
+      if (!loading) {
+
+        bool begin_next;
+
+        if (index == 0) {
+          begin_next = invaders_game.begin_next();
+        }
+        else if (index == 1) {
+          begin_next = flappy_game.begin_next();
+        }
+        else if (index == 2) {
+          begin_next = dinosaur_game.begin_next();
+        }
+        else {
+          begin_next = main_menu.begin_next();
+        }
+
+        if (begin_next) {
+          
+
+
+        }
+
       }
 
         // check if next or end
-      if (transition) {
+      if (start_next) {
+        
         if (start_frame == DEFAULT_START_FRAME) {
           start_frame = frame;
           if (index == 0) {
@@ -320,6 +331,7 @@ class Engine {
     int last_time;
     int frame;
     int start_frame;
+    bool loading;
 
     Button button;
     Stick stick;
