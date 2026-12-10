@@ -8,7 +8,7 @@
 class InvadersGame : public GameBase {
   InvadersGame() :
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
-    invaders_player() {}
+    player() {}
 
     bool lock() override {
       return ball.has_been_fired();
@@ -25,7 +25,7 @@ class InvadersGame : public GameBase {
     }
 
     void act() override {
-      ball.fire();
+      ball.fire(player.get_x());
     }
 
     void tick(int frame_in) override {
@@ -34,7 +34,7 @@ class InvadersGame : public GameBase {
         int target = invader_got_hit();
         add_score(10);
         enemies[target].hit();
-        ball.has_hit();
+        ball.hits();
         enemies[target].draw();
       }
 
@@ -77,7 +77,7 @@ class InvadersGame : public GameBase {
 
       add_score(200 * level);
 
-      if (score >= 500 || player.get_color() != WHITE) {
+      if (score >= 500) {
         if (score < 1000) {
           player.set_color(ORANGE);
         }

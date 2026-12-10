@@ -1,11 +1,12 @@
 #pragma once
 #include "mode.h"
 #include "config.h"
+#include
 
 class Menu : public Mode {
   public:
     Menu() :
-      Mode(MAIN_MENU_INDEX, NUM_GAMES - 1),
+      Mode(MAIN_MENU_INDEX, 0, NUM_GAMES - 1),
       selected(false) {}
       
     void erase() override {
@@ -26,7 +27,7 @@ class Menu : public Mode {
       return selected;
     }
 
-    bool reset() override {
+    void reset() override {
       selected = false;
       fill_screen(BLACK);
     }

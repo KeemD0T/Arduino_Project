@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebase.h"
+#include "dinosaurplayer.h"
 
 class DinosaurGame : public GameBase {
   DinosaurGame() :

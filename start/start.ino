@@ -25,16 +25,6 @@ void setup() {
 
   // Mode Instances
   Engine engine;
-  InvadersGame invaders_game;
-  FlappyGame flappy_game;
-  DinosaurGame dinosaur_game;
-  Menu main_menu;  
-
-  Mode* modes[NUM_MODES] = {nullptr};
-  InvadersGame modes[0] = &invaders_game;
-  FlappyGame modes[1] = &flappy_game;
-  DinosaurGame modes[2] = &dinosaur_game;
-  Menu modes[3] = &main_menu;
 
   Icon invaders_icon(LIGHT_PURPLE, PURPLE);
   for (int frame = 0; frame < 5; frame++) {
@@ -86,15 +76,15 @@ void setup() {
 
   }
 
-  modes[0].set_icon(invaders_icon);
+  modes[0]->set_icon(invaders_icon);
 
   Icon flappy_icon(AQUA, BLUE);
 
-  modes[1].set_icon(flappy_icon);
+  modes[1]->set_icon(flappy_icon);
 
   Icon dinosaur_icon(GREEN, DARK_GREEN);
 
-  modes[2].set_icon(dinosaur_icon);
+  modes[2]->set_icon(dinosaur_icon);
   
 }
 
