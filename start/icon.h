@@ -1,5 +1,7 @@
 #pragma once 
+#include "color.h"
 #include "frame.h"
+
 
 class Icon {
   public:
