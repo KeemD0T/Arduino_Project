@@ -79,9 +79,6 @@ class Pipe {
       if (y + gap_in > SCREEN_HEIGHT - PIPE_DISTANCE - 1) {
         return SCREEN_HEIGHT - PIPE_DISTANCE - y - 1;
       }
-      else if (gap_in < MIN_GAP) {
-        return MIN_GAP;
-      }
       else {
         return gap_in;
       }
