@@ -12,19 +12,19 @@ class InvadersGame : public GameBase {
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
     player() {}
 
-    bool lock() override {
-      return ball.has_been_fired();
-    }
+    // bool lock() override {
+    //   return ball.has_been_fired();
+    // }
 
-    bool unlock() override {
-      if (ball.has_been_stopped()) {
-        ball.reset();
-        return true;
-      }
-      else {
-        return false;
-      }
-    }
+    // bool unlock() override {
+    //   if (ball.has_been_stopped()) {
+    //     ball.reset();
+    //     return true;
+    //   }
+    //   else {
+    //     return false;
+    //   }
+    // }
 
     void act() override {
       ball.fire(stick_position);

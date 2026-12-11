@@ -16,6 +16,7 @@ class Engine {
         time(0),
         last_time(0),
         frame(DEFAULT_START_FRAME),
+        start_frame(DEFAULT_START_FRAME),
         loading_next(false),
         loading_exit(false)
        {
@@ -61,6 +62,9 @@ class Engine {
           }
 
           if (begin_transition_ended) {
+
+            matrix.fillScreen(BLACK.to_333());
+
             Serial.println(F("6"));// FIXME - TESTING
             if (index == 0) {
               invaders_game.end_begin();
@@ -86,6 +90,7 @@ class Engine {
           }
         }
         else if (loading_next) {
+
           bool next_transition_ended;
 
           if (index == 0) {
@@ -97,9 +102,10 @@ class Engine {
           else {
             next_transition_ended = main_menu.next_transition_ended(frame);
           }
-          frame++;
 
           if (next_transition_ended) {
+
+             matrix.fillScreen(BLACK.to_333());
 
             if (index == 0) {
               invaders_game.end_next();
@@ -122,6 +128,7 @@ class Engine {
         }
 
         else if (loading_exit) {
+
           bool exit_transition_ended;
 
           if (index == 0) {
