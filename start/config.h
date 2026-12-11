@@ -35,6 +35,7 @@
 
 // stick constants:
   const int STICK_DID_NOT_MOVE = -1;
+  const int MAX_POTENTIOMETER_VALUE = 1023;
 
 // Constants: Space Invaders
   const int FRAME_DELAY = 50;

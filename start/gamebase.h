@@ -53,9 +53,9 @@ class GameBase : public Mode {
 
     bool exit_transition_ended(int frame_in) override {
       if (frame_in == 0) {
-        matrix.fillScreen(RED.to_333());
+        matrix.fillScreen(BLACK.to_333());
         reset_cursor(); 
-        matrix.setTextColor(WHITE.to_333());
+        matrix.setTextColor(ORANGE.to_333());
         matrix.setTextSize(STANDARD_SIZE);
         matrix.print("GAME ");
         matrix.print("OVER");
