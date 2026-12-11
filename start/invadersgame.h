@@ -76,7 +76,7 @@ class InvadersGame : public GameBase {
     }
 
     bool begin_transition_ended(int frame_in) override {
-      begin_next_transition_ended(frame_in);
+      return begin_next_transition_ended(frame_in);
     }
 
     void end_begin() override {
@@ -103,7 +103,7 @@ class InvadersGame : public GameBase {
     }
 
     bool next_transition_ended(int frame_in) override {
-      begin_next_transition_ended(frame_in);
+      return begin_next_transition_ended(frame_in);
     }
 
     void end_next() override {
