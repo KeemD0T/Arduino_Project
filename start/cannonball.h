@@ -34,7 +34,7 @@ class CannonBall {
       return y <= 0 || hit;
     }
 
-    bool has_been_fired() const {
+    bool is_in_air() const {
       return fired;
     }
 

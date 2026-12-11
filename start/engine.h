@@ -271,31 +271,23 @@ class Engine {
     }
 
     void locking() {
-      bool lock;
       bool unlock;
 
       if (index == 0) {
-        lock = invaders_game.lock();
         unlock = invaders_game.unlock();
       }
       else if (index == 1) {
-        lock = flappy_game.lock();
         unlock = flappy_game.unlock();
       }
       else {
-        lock = main_menu.lock();
         unlock = main_menu.unlock();
       }
 
-      if (button.is_unlocked()) {
-        if (lock) {
-          button.becomes_locked();
-        }
+      if (unlock) {
+        button.becomes_unlocked();
       }
       else {
-        if (unlock) {
-          button.becomes_unlocked();
-        }
+        button.becomes_locked();
       }
     }
 

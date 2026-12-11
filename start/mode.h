@@ -33,12 +33,8 @@ class Mode {
       return stick_position;
     }
 
-    virtual bool lock() {
-      return false;
-    }
-
     virtual bool unlock() {
-      return false;
+      return true;
     }
 
     virtual bool begin_transition_ended(int frame_in) {

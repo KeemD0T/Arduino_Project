@@ -10,11 +10,10 @@ class InvadersGame : public GameBase {
   public:
   InvadersGame() :
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
-    player(),
-    key(true) {}
+    player() {}
 
     bool unlock() override {
-      key;
+      return !ball.is_in_air();
     }
 
     void act() override {
@@ -31,7 +30,7 @@ class InvadersGame : public GameBase {
         ball.hits();
       }
 
-      if (ball.has_been_fired()) {
+      if (ball.is_in_air()) {
         ball.erase();
         if (ball.has_been_stopped()){
           key = true;
@@ -47,18 +46,6 @@ class InvadersGame : public GameBase {
         enemies[target_first].draw();
       }
 
-      // int target_second = invader_got_hit();
-
-      // if (target_second != DID_NOT_HIT_INVADER) {
-      //   add_score(10);
-      //   enemies[target_second].hit();
-      //   ball.hits();
-      // }
-
-      // if (target_second != DID_NOT_HIT_INVADER) {
-      //   enemies[target_second].draw();
-      // }
-
       // invaders move
       if (frame_in % INVADER_MOVE == INVADER_MOVE - 1) {
         invaders_move();
@@ -67,24 +54,7 @@ class InvadersGame : public GameBase {
       if (player_got_hit()) {
          player.becomes_hit();
       }
-
-      if (frame_in % INVADER_MOVE == INVADER_MOVE - 1) {
-        invaders_move();
-      }
-
-      if (player_got_hit()) {
-         player.becomes_hit();
-      }
-
-      if (key) {
-        Serial.println("UNLOCKED");
-      }
-      else {
-        Serial.println("LOCKED");
-      }
      
-
-
     }
 
     void erase() override {
