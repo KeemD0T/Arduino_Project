@@ -16,10 +16,10 @@ class CannonBall {
     
     // resets private data members to initial values
     void initialize() {
-      fired = false;
-      hit = false;
       x = 0;
       y = 0;
+      fired = false;
+      hit = false;
     }
     
     // getters
@@ -31,7 +31,7 @@ class CannonBall {
     }
 
     bool has_been_stopped() const {
-      return y <= -1 || hit;
+      return y <= 0 || hit;
     }
 
     bool has_been_fired() const {

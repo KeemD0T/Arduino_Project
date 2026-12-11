@@ -189,9 +189,8 @@ class Engine {
           matrix.fillScreen(BLACK.to_333());
           return;
         }
-
-            ticking(frame);
             acting();
+            ticking(frame);
             moving(potentiometer_value);
             locking();
       
@@ -248,7 +247,7 @@ class Engine {
           button.becomes_active();
         }
     
-        button.becomes_unpressed();
+      button.becomes_unpressed();
     }
 
     void moving(int potentiometer_value_in) {

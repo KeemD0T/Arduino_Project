@@ -10,45 +10,62 @@ class InvadersGame : public GameBase {
   public:
   InvadersGame() :
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
-    player() {}
+    player(),
+    has_been_fired(false) {}
 
     bool lock() override {
-      ball.has_been_fired();
+      has_been_fired;
     }
 
     bool unlock() override {
-      !ball.has_been_fired();
+      !has_been_fired;
     }
 
     void act() override {
       ball.fire(stick_position);
+      has_been_fired = true;
     }
 
     void tick(int frame_in) override {
-      int target = invader_got_hit();
+      int target_first = invader_got_hit();
 
-      if (target != DID_NOT_HIT_INVADER) {
+      if (target_first != DID_NOT_HIT_INVADER) {
         add_score(10);
-        enemies[target].hit();
+        enemies[target_first].hit();
         ball.hits();
       }
 
-      if (ball.has_been_fired()) {
+      if (target_first != DID_NOT_HIT_INVADER) {
+        enemies[target_first].draw();
+      }
+
+      if (has_been_fired) {
         ball.erase();
         if (ball.has_been_stopped()){
+
           ball.initialize();
+          has_been_fired = false;
         }
         else {
           ball.move();
           ball.draw();
         }
-        
+      }
+      else {
+        Serial.println("NOT_FIRED");
       }
 
-      if (target != DID_NOT_HIT_INVADER) {
-        enemies[target].draw();
-      }
+      // int target_second = invader_got_hit();
 
+      // if (target_second != DID_NOT_HIT_INVADER) {
+      //   add_score(10);
+      //   enemies[target_second].hit();
+      //   ball.hits();
+      // }
+
+      // if (target_second != DID_NOT_HIT_INVADER) {
+      //   enemies[target_second].draw();
+      // }
 
       // invaders move
       if (frame_in % INVADER_MOVE == INVADER_MOVE - 1) {
@@ -126,6 +143,7 @@ class InvadersGame : public GameBase {
     InvadersPlayer player;
     CannonBall ball;
     Invader enemies[NUM_ENEMIES];
+    bool has_been_fired;
 
     bool begin_next_transition_ended(int frame_in) {
 
@@ -322,7 +340,7 @@ class InvadersGame : public GameBase {
         int invader_x = enemies[index].get_x();
         int invader_y = enemies[index].get_y();
 
-        int ball_x = stick_position;
+        int ball_x = ball.get_x();
         int ball_y = ball.get_y();
 
         if ((invader_x == ball_x) && (invader_y + 3 == ball_y || invader_y + 2 == ball_y)) {

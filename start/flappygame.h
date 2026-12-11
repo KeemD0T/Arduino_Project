@@ -37,7 +37,6 @@ class FlappyGame : public GameBase {
         pipe.draw();
       }
 
-
         for (int row = player.get_y(); row < player.get_y() + BIRD_HEIGHT; row++) {
           for (int col = BIRD_X; col < BIRD_X + BIRD_WIDTH; col++) {
             if (player_is_in_range(col, row)) {
