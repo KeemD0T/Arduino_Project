@@ -15,7 +15,7 @@ class CannonBall {
     }
     
     // resets private data members to initial values
-    void reset() {
+    void initialize() {
       fired = false;
       hit = false;
       x = 0;

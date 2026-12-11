@@ -36,7 +36,7 @@ class InvadersGame : public GameBase {
       if (ball.has_been_fired()) {
         ball.erase();
         if (ball.has_been_stopped()){
-          ball.reset();
+          ball.initialize();
         }
         else {
           ball.move();
@@ -111,8 +111,8 @@ class InvadersGame : public GameBase {
     }
 
     void end_exit() override {
-      player.exit();
-      ball.reset();
+      player.initialize();
+      ball.initialize();
 
       for (int i = 0; i < NUM_ENEMIES; i++) {
         enemies[i].remove_strength();
@@ -163,27 +163,27 @@ class InvadersGame : public GameBase {
     void end_begin_next() {
       if (score >= 500) {
         if (score < 1000) {
-          player.set_color(ORANGE);
+          player.set_color(PURPLE);
         }
         else if (score < 1500) {
-          player.set_color(YELLOW);
+          player.set_color(GREEN);
         }
         else if (score < 2000) {
-          player.set_color(GREEN);
+          player.set_color(RED);
         }
         else if (score < 2500) {
           player.set_color(BLUE);
         }
         else if (score < 3000) {
-          player.set_color(PURPLE);
+          player.set_color(ORANGE);
         }
         else {
-          player.set_color(WHITE);
+          player.set_color(YELLOW);
         }
       }
       
-      player.begin();
-      ball.reset();
+      player.next();
+      ball.initialize();
       
        // setting up the invaders
       if (level == 1) {

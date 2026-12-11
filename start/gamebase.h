@@ -41,15 +41,21 @@ class GameBase : public Mode {
       score = 0;
     }
 
+    void initialize() {
+      lives = max_lives;
+      level = 1;
+      erase_score();
+    }
+
     bool start_exit() override {
       return lives == 0;
     }
 
     bool exit_transition_ended(int frame_in) override {
       if (frame_in == 0) {
-        matrix.fillScreen(BLACK.to_333());
+        matrix.fillScreen(RED.to_333());
         reset_cursor(); 
-        matrix.setTextColor(RED.to_333());
+        matrix.setTextColor(WHITE.to_333());
         matrix.setTextSize(STANDARD_SIZE);
         matrix.print("GAME ");
         matrix.print("OVER");
@@ -82,7 +88,7 @@ class GameBase : public Mode {
         matrix.print("    E");
 
         matrix.setTextColor(WHITE.to_333());
-        matrix.print((frame_in - ANIMATION_FRAMES) * score / ANIMATION_FRAMES);
+        matrix.print(score);
 
       }
       else if ( frame_in < 3 * ANIMATION_FRAMES ) {

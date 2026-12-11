@@ -3,7 +3,7 @@
 class InvadersPlayer{
    public:
     InvadersPlayer() :
-      color(RED),
+      color(DEFAULT_INVADER_PLAYER_COLOR),
       hit(false),
       eliminated_all(false) {}
     
@@ -45,13 +45,13 @@ class InvadersPlayer{
       draw_with_rgb(BLACK, x_in);
     }
 
-    void begin() {
+    void next() {
       hit = false;
       eliminated_all = false;
     }
 
-    void exit() {
-      color = RED;
+    void initialize() {
+      color = DEFAULT_INVADER_PLAYER_COLOR;
       hit = false;
       eliminated_all = false;
     }
