@@ -40,7 +40,7 @@
   const int INVADER_MOVE = 50;
   const int WIDTH = 32;
   const int MAX_X = 31;
-  const int JITTER_DEADZONE = 0;
+  const int JITTER_DEADZONE = 50;
 
   //declares global rgb matrix panel
 RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
@@ -56,7 +56,7 @@ RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
   const int MIN_SCORE = 0;
   const int ANIMATION_TIME = 3000;
   const int ANIMATION_FRAMES = ANIMATION_TIME / FRAME_DELAY;
-  const int RAINBOW_SPEED = 10;
+  const int RAINBOW_SPEED = 20;
 
 // Constants: Engine
   const int NUM_GAMES = 2;
