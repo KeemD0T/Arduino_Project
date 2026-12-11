@@ -283,10 +283,10 @@ class InvadersGame : public GameBase {
         return false;
       }
       else {
-        if (enemies[index].get_y() == 12) {
+        if (enemies[index].get_y() == SCREEN_HEIGHT - 4) {
           return true;
         }
-        else if ((enemies[index].get_y() == 11) 
+        else if ((enemies[index].get_y() == SCREEN_HEIGHT - 5) 
                 && ((stick_position == enemies[index].get_x()) 
                 || (stick_position == enemies[index].get_x() + 3))) {
           return true;
