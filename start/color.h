@@ -31,6 +31,7 @@ const Color YELLOW(4, 4, 0);
 const Color GREEN(0, 4, 0);
 const Color DARK_GREEN(0, 2, 0);
 const Color BLUE(0, 0, 4);
+const Color DARK_BLUE(0, 0, 1);
 const Color PURPLE(1, 0, 2);
 const Color LIGHT_PURPLE(2, 0, 4);
 const Color DARK_PURPLE(1, 0, 1);

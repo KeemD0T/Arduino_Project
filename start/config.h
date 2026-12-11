@@ -31,6 +31,9 @@
 // player constants:
   const int PLAYER_HEIGHT = 15;
 
+// stick constants:
+  const int STICK_DID_NOT_MOVE = -1;
+
 // Constants: Space Invaders
   const int FRAME_DELAY = 25;
   const int DID_NOT_HIT_INVADER = -1;

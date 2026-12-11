@@ -10,8 +10,7 @@ class GameBase : public Mode {
       score(0), 
       lives(live_in),
       max_lives(live_in),
-      level(1),
-      icon() {}
+      level(1) {}
    
     int get_score() const {
       return score;
@@ -48,6 +47,7 @@ class GameBase : public Mode {
 
     bool exit_transition_ended(int frame_in) override {
       if (frame_in == 0) {
+        matrix.fillScreen(BLACK.to_333());
         reset_cursor(); 
         matrix.setTextColor(RED.to_333());
         matrix.setTextSize(STANDARD_SIZE);
@@ -95,8 +95,6 @@ class GameBase : public Mode {
       return false;
 
     }
-
-    Icon icon;
 
   protected:
     int score;

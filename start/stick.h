@@ -5,13 +5,13 @@ class Stick {
   public:
     Stick() 
       : dividers(1),
-        space(0),
         value(0) {}
-
+    
+    //E: returns the numerical position of the scroll wheel, corrected for jitter
     int moves_to(int value_in) {
       int new_space = value_in * (dividers + 1) / 1000;
 
-      if (abs(value_in - value) > JITTER_DEADZONE) {
+      if (abs(value_in - value) > 20) {
         if (new_space < 0) {
           new_space = 0;
         }
@@ -20,7 +20,7 @@ class Stick {
         }
       }
       else {
-        new_space = space;
+        new_space = STICK_DID_NOT_MOVE;
       }
 
       value = value_in;
@@ -29,15 +29,12 @@ class Stick {
     }
 
     void set_dividers(int dividers_in) {
-      space = 0;
       dividers = dividers_in;
     }
 
   private:
     // num of "walls", num of spaces - 1
     int dividers; 
-    // 0 - dividers
-    int space;
     // potentiometer value
     int value;
 };

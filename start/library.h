@@ -7,3 +7,6 @@
 InvadersGame invaders_game;
 FlappyGame flappy_game;
 
+InvadersIcon invaders_icon;
+FlappyIcon flappy_icon;
+

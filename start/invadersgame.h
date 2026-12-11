@@ -10,8 +10,7 @@ class InvadersGame : public GameBase {
   public:
   InvadersGame() :
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
-    player()
-    {icon = InvadersIcon();}
+    player() {}
 
     bool lock() override {
       return ball.has_been_fired();
@@ -69,7 +68,15 @@ class InvadersGame : public GameBase {
       player.draw(stick_position);
     }
 
-    bool start_begin() override {
+    bool begin_transition_ended(int frame_in) override {
+      begin_next_transition_ended(frame_in);
+    }
+
+    void end_begin() override {
+      end_begin_next(); 
+    }
+
+    bool start_next() override {
       if (player.got_hit()) {
         lose_life();
         lose_score(100);
@@ -88,11 +95,36 @@ class InvadersGame : public GameBase {
       return true;
     }
 
-    bool begin_transition_ended(int frame_in) override {
-  
+    bool next_transition_ended(int frame_in) override {
+      begin_next_transition_ended(frame_in);
+    }
+
+    void end_next() override {
+      end_begin_next(); 
+    }
+
+    void end_exit() override {
+      player.exit();
+      ball.reset();
+
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        enemies[i].remove_strength();
+      }
+
+      lives = max_lives;
+      level = 1;
+    }
+
+  private:
+    InvadersPlayer player;
+    CannonBall ball;
+    Invader enemies[NUM_ENEMIES];
+
+    bool begin_next_transition_ended(int frame_in) {
+
       if (frame_in == 0) {  
         reset_cursor();
-
+        matrix.fillScreen(BLACK.to_333());
         matrix.setTextColor(BLUE.to_333());
         matrix.print("Level");
         matrix.setTextColor(WHITE.to_333());
@@ -121,7 +153,7 @@ class InvadersGame : public GameBase {
 
     }
 
-    void end_begin() override {
+    void end_begin_next() {
       if (score >= 500) {
         if (score < 1000) {
           player.set_color(ORANGE);
@@ -206,25 +238,7 @@ class InvadersGame : public GameBase {
       for (int i = 0; i < NUM_ENEMIES; i++) {
         enemies[i].draw();
       }
-      
     }
-
-    void end_exit() override {
-      player.exit();
-      ball.reset();
-
-      for (int i = 0; i < NUM_ENEMIES; i++) {
-        enemies[i].remove_strength();
-      }
-
-      lives = max_lives;
-      level = 1;
-    }
-
-  private:
-    InvadersPlayer player;
-    CannonBall ball;
-    Invader enemies[NUM_ENEMIES];
 
     bool row1_is_gone() {
       for (int i = NUM_ENEMIES / 2; i < NUM_ENEMIES; i++) {

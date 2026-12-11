@@ -41,6 +41,12 @@ class Mode {
       return false;
     }
 
+    virtual bool begin_transition_ended(int frame_in) {
+      return true;
+    }
+
+    virtual void end_begin() {}
+
     virtual void act() {}
 
     virtual void tick(int frame_in) {}
@@ -49,15 +55,15 @@ class Mode {
 
     virtual void draw() {}
 
-    virtual bool start_begin() {
+    virtual bool start_next() {
       return false;
     }
 
-    virtual bool begin_transition_ended(int frame_in) {
+    virtual bool next_transition_ended(int frame_in) {
       return true;
     }
 
-    virtual void end_begin() {}
+    virtual void end_next() {}
 
     virtual bool start_exit() {
       return true;

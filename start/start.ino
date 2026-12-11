@@ -19,6 +19,7 @@
 // see https://www.arduino.cc/reference/en/language/structure/sketch/setup/
 void setup() {
   Serial.begin(9600);
+  Serial.println(F("11 - NEW BOOT"));// FIXME - TESTING
   pinMode(BUTTON_PIN_NUMBER, INPUT);
   matrix.begin();
 }
@@ -27,6 +28,14 @@ void setup() {
 void loop() {
   int potentiometer_value = analogRead(POTENTIOMETER_PIN_NUMBER);
   bool button_pressed = (digitalRead(BUTTON_PIN_NUMBER) == HIGH);
+
+  // Serial.print("pot val: ");
+  // Serial.println(potentiometer_value);
+  // Serial.print("result: ");
+  // Serial.println(test.moves_to(potentiometer_value));
+  
+
+  Serial.println(F("10"));// FIXME - TESTING
   engine.update(potentiometer_value, button_pressed);
   //Serial.println(potentiometer_value);
 }

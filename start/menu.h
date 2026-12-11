@@ -11,26 +11,27 @@ class Menu : public Mode {
       
     void erase() override {
       if (stick_position == 0) {
-        invaders_game.icon.inactive();
+        invaders_icon.inactive();
       }
       else {
-        flappy_game.icon.inactive();
+        flappy_icon.inactive();
       }
     
     }
 
     void draw() override {
       if (stick_position == 0) {
-        invaders_game.icon.active();
+        invaders_icon.active();
       }
       else {
-        flappy_game.icon.active();
+        flappy_icon.active();
       }
     }
 
     void end_begin() override {
-      invaders_game.icon.inactive();
-      flappy_game.icon.inactive();
+      Serial.println(F("4"));// FIXME - TESTING
+      invaders_icon.inactive();
+      flappy_icon.inactive();
     }
 
     bool start_exit() override {
