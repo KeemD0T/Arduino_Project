@@ -35,7 +35,7 @@ class Buzzer {
   
   private:
     uint8_t pin;
-    const uint8_t BLIP_TIME = 20;
+    const uint8_t BLIP_TIME = 30;
     const uint8_t STEPS = 6;
     const uint8_t STEP_TIME = 15;
 

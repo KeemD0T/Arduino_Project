@@ -45,7 +45,8 @@ void setup() {
   // digitalWrite(7, LOW);
 
 
-  buzzer.blip(3000);
+  buzzer.blip(7500);
+  // buzzer.descending_pew(4000, 15);
 }
 
 // see https://www.arduino.cc/reference/en/language/structure/sketch/loop/
