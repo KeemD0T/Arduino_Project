@@ -20,10 +20,10 @@ class InvadersIcon : public Icon {
       Serial.println(F("2"));// FIXME - TESTING
       
       for (int row = 0; row < 16; row++) {
-        Serial.println(F("1"));// FIXME - TESTING
+        //Serial.println(F("1"));// FIXME - TESTING
         for (int col = 0; col < 16; col ++) {
           matrix.drawPixel(col, row, backgroup_in.to_333());
-          Serial.println(F("0"));// FIXME - TESTING
+          //Serial.println(F("0"));// FIXME - TESTING
 
         }
       }

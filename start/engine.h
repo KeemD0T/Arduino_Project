@@ -15,7 +15,7 @@ class Engine {
       : index(MAIN_MENU_INDEX),
         time(0),
         last_time(0),
-        frame(0),
+        frame(DEFAULT_START_FRAME),
         loading_next(false),
         loading_exit(false)
        {
@@ -35,14 +35,19 @@ class Engine {
         button.becomes_pressed();
       }
 
-      Serial.println(F("9"));// FIXME - TESTING
+      //Serial.println(F("9"));// FIXME - TESTING
       // updating the frame
       if (time >= last_time + FRAME_DELAY) {
         last_time = time;
+        frame++;
 
-        Serial.println(F("8"));// FIXME - TESTING
+        Serial.println(frame);
+
+        //Serial.println(F("8"));// FIXME - TESTING
         if (loading_begin) {
+          
           bool begin_transition_ended;
+          
           Serial.println(F("7"));// FIXME - TESTING
 
           if (index == 0) {
@@ -75,7 +80,7 @@ class Engine {
             }
 
             button.becomes_unlocked();
-            frame = 0;
+            frame = DEFAULT_START_FRAME;
             loading_begin = false;
 
           }
@@ -92,6 +97,7 @@ class Engine {
           else {
             next_transition_ended = main_menu.next_transition_ended(frame);
           }
+          frame++;
 
           if (next_transition_ended) {
 
@@ -109,9 +115,10 @@ class Engine {
             }
 
             button.becomes_unlocked();
-            frame = 0;
+            frame = DEFAULT_START_FRAME;
             loading_next = false;
 
+          }
         }
 
         else if (loading_exit) {
@@ -143,7 +150,7 @@ class Engine {
             }
 
             button.becomes_unlocked();
-            frame = 0;
+            frame = DEFAULT_START_FRAME;
             loading_exit = false;
             loading_begin = true;
           }
@@ -165,7 +172,7 @@ class Engine {
 
         if (start_next) {
           loading_begin = true;
-          frame = 0;
+          frame = DEFAULT_START_FRAME;
           matrix.fillScreen(BLACK.to_333());
           return;
         }
@@ -184,19 +191,21 @@ class Engine {
 
         if (start_exit) {
           loading_exit = true;
-          frame = 0;
+          frame = DEFAULT_START_FRAME;
           matrix.fillScreen(BLACK.to_333());
           return;
         }
+
+          Serial.println(0); // FIX ME
             ticking(frame);
             acting();
             moving(potentiometer_value);
             locking();
+      
+      }
+        
 
-          }
-        }
-
-        frame++;
+  
       }
   }
 
@@ -222,6 +231,7 @@ class Engine {
       }
       else {
         main_menu.tick(frame_in);
+        Serial.println(main_menu.get_stick_position());
       }
     }
 

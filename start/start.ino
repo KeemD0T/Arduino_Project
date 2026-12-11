@@ -19,7 +19,7 @@
 // see https://www.arduino.cc/reference/en/language/structure/sketch/setup/
 void setup() {
   Serial.begin(9600);
-  Serial.println(F("11 - NEW BOOT"));// FIXME - TESTING
+  //Serial.println(F("11 - NEW BOOT"));// FIXME - TESTING
   pinMode(BUTTON_PIN_NUMBER, INPUT);
   matrix.begin();
 }
@@ -35,7 +35,7 @@ void loop() {
   // Serial.println(test.moves_to(potentiometer_value));
   
 
-  Serial.println(F("10"));// FIXME - TESTING
+  //Serial.println(F("10"));// FIXME - TESTING
   engine.update(potentiometer_value, button_pressed);
   //Serial.println(potentiometer_value);
 }
