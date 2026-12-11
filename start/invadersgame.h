@@ -18,7 +18,6 @@ class InvadersGame : public GameBase {
 
     void act() override {
       ball.fire(stick_position);
-      key = false;
     }
 
     void tick(int frame_in) override {
@@ -33,7 +32,6 @@ class InvadersGame : public GameBase {
       if (ball.is_in_air()) {
         ball.erase();
         if (ball.has_been_stopped()){
-          key = true;
           ball.initialize();
         }
         else {
@@ -122,7 +120,6 @@ class InvadersGame : public GameBase {
     InvadersPlayer player;
     CannonBall ball;
     Invader enemies[NUM_ENEMIES];
-    bool key;
 
     bool begin_next_transition_ended(int frame_in) {
 
