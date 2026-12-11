@@ -7,6 +7,7 @@ class FlappyPlayer {
     FlappyPlayer() {
       y = BIRD_START_HEIGHT;
       velocity = 0;
+      anim = 0;
     }
 
     void flap() {
@@ -25,13 +26,19 @@ class FlappyPlayer {
       return y;
     }
 
+    bool is_at_rest() {
+      return anim == 0;
+    }
+
     void initialize() {
       y = BIRD_START_HEIGHT;
       velocity = 0;
+      anim = 0;
     }
 
     void erase() {
       draw_with_rgb(BLACK);
+      change_anim();
     }
 
     void draw() {
@@ -41,12 +48,32 @@ class FlappyPlayer {
   private:
     int y;
     int velocity;
+    int anim;
 
     void draw_with_rgb(Color color_in) {
-      for (int row = y; row > y - BIRD_HEIGHT; row--) {
-        for (int col = 1; col < BIRD_WIDTH + 1; col++) {
-          matrix.drawPixel(col, row, color_in.to_333());
-        }
+      if (anim == 0) {
+        matrix.drawPixel(BIRD_X, y, color_in.to_333());
+        matrix.drawPixel(BIRD_X + 1, y, color_in.to_333());
+      }
+      else if (anim == 1) {
+        matrix.drawPixel(BIRD_X, y + 1, color_in.to_333());
+        matrix.drawPixel(BIRD_X + 1, y, color_in.to_333());
+      }
+      else {
+        matrix.drawPixel(BIRD_X, y, color_in.to_333());
+        matrix.drawPixel(BIRD_X + 1, y + 1, color_in.to_333());
+      }
+    }
+
+    void change_anim() {
+      if (velocity == 0) {
+        anim = 0;
+      }
+      else if (velocity > 0) {
+        anim = 1;
+      }
+      else {
+        anim = 2;
       }
     }
 

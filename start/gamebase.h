@@ -88,7 +88,7 @@ class GameBase : public Mode {
         matrix.print("    E");
 
         matrix.setTextColor(WHITE.to_333());
-        matrix.print(score);
+        matrix.print( (frame_in - ANIMATION_FRAMES) * (score) / ANIMATION_FRAMES);
 
       }
       else if ( frame_in < 3 * ANIMATION_FRAMES ) {

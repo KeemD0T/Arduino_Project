@@ -11,19 +11,15 @@ class InvadersGame : public GameBase {
   InvadersGame() :
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
     player(),
-    has_been_fired(false) {}
-
-    bool lock() override {
-      has_been_fired;
-    }
+    key(true) {}
 
     bool unlock() override {
-      !has_been_fired;
+      key;
     }
 
     void act() override {
       ball.fire(stick_position);
-      has_been_fired = true;
+      key = false;
     }
 
     void tick(int frame_in) override {
@@ -35,24 +31,20 @@ class InvadersGame : public GameBase {
         ball.hits();
       }
 
-      if (target_first != DID_NOT_HIT_INVADER) {
-        enemies[target_first].draw();
-      }
-
-      if (has_been_fired) {
+      if (ball.has_been_fired()) {
         ball.erase();
         if (ball.has_been_stopped()){
-
+          key = true;
           ball.initialize();
-          has_been_fired = false;
         }
         else {
           ball.move();
           ball.draw();
         }
       }
-      else {
-        Serial.println("NOT_FIRED");
+
+      if (target_first != DID_NOT_HIT_INVADER) {
+        enemies[target_first].draw();
       }
 
       // int target_second = invader_got_hit();
@@ -75,6 +67,23 @@ class InvadersGame : public GameBase {
       if (player_got_hit()) {
          player.becomes_hit();
       }
+
+      if (frame_in % INVADER_MOVE == INVADER_MOVE - 1) {
+        invaders_move();
+      }
+
+      if (player_got_hit()) {
+         player.becomes_hit();
+      }
+
+      if (key) {
+        Serial.println("UNLOCKED");
+      }
+      else {
+        Serial.println("LOCKED");
+      }
+     
+
 
     }
 
@@ -143,7 +152,7 @@ class InvadersGame : public GameBase {
     InvadersPlayer player;
     CannonBall ball;
     Invader enemies[NUM_ENEMIES];
-    bool has_been_fired;
+    bool key;
 
     bool begin_next_transition_ended(int frame_in) {
 
@@ -187,7 +196,7 @@ class InvadersGame : public GameBase {
           player.set_color(GREEN);
         }
         else if (score < 2000) {
-          player.set_color(RED);
+          player.set_color(AQUA);
         }
         else if (score < 2500) {
           player.set_color(BLUE);
@@ -196,7 +205,7 @@ class InvadersGame : public GameBase {
           player.set_color(ORANGE);
         }
         else {
-          player.set_color(YELLOW);
+          player.set_color(DARK_RED);
         }
       }
       

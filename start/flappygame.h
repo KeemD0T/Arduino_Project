@@ -37,24 +37,32 @@ class FlappyGame : public GameBase {
         pipe.draw();
       }
 
-        for (int row = player.get_y(); row < player.get_y() + BIRD_HEIGHT; row++) {
-          for (int col = BIRD_X; col < BIRD_X + BIRD_WIDTH; col++) {
-            if (player_is_in_range(col, row)) {
-              lose_life();
-              return;
-            }
+      player.erase();
+      player.move();
+      player.draw();
+
+      int bird_height_collision;
+
+      if (player.is_at_rest()) {
+        bird_height_collision = BIRD_HEIGHT;
+      }
+      else {
+        bird_height_collision = BIRD_HEIGHT_MOT;
+      }
+
+      for (int row = player.get_y(); row < player.get_y() + bird_height_collision; row++) {
+        for (int col = BIRD_X; col < BIRD_X + BIRD_WIDTH; col++) {
+          if (player_is_in_range(col, row)) {
+            lose_life();
+            return;
           }
         }
+      }
 
-        player.erase();
-        player.move();
-
-        if (player.get_y() > 16 - BIRD_HEIGHT) {
-          lose_life();
-        } 
-        else {
-          player.draw();
-        }
+      if (player.get_y() > SCREEN_HEIGHT - BIRD_HEIGHT) {
+        lose_life();
+      } 
+    
       
     }
 

@@ -5,8 +5,8 @@
 class Pipe {
   public:
     Pipe() {
-      x = 28;
-      y = 5;
+      x = 0;
+      y = 0;
       gap = 0;
     }
 
@@ -39,7 +39,7 @@ class Pipe {
     }
 
     void initialize(int y_in) {
-      x = 28;
+      x = START_PIPE_X;
       y = y_in;
     }   
 
@@ -76,8 +76,11 @@ class Pipe {
     }
 
     int in_range(int gap_in) {
-      if (y + gap_in > SCREEN_HEIGHT - PIPE_DISTANCE) {
-        return SCREEN_HEIGHT - PIPE_DISTANCE;
+      if (y + gap_in > SCREEN_HEIGHT - PIPE_DISTANCE - 1) {
+        return SCREEN_HEIGHT - PIPE_DISTANCE - y - 1;
+      }
+      else if (gap_in < MIN_GAP) {
+        return MIN_GAP;
       }
       else {
         return gap_in;

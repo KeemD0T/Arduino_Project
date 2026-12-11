@@ -50,7 +50,8 @@ RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
 
 // Constants: Flappy
   const int BIRD_HEIGHT = 1;
-  const int BIRD_WIDTH = 1;
+  const int BIRD_HEIGHT_MOT = 2;
+  const int BIRD_WIDTH = 2;
   const int BIRD_X = 1;
   const int FLAP_RATE = 1;
   const int FALL_RATE = 1;
@@ -61,6 +62,7 @@ RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
   const int MIN_GAP = 7;
   const int MAX_GAP = SCREEN_HEIGHT - 2 * PIPE_DISTANCE; 
   const int BIRD_START_HEIGHT = SCREEN_HEIGHT / 2;
+  const int START_PIPE_X = 34;
 
 // Constants: Icon
   const int ROWS_ICON = 16;

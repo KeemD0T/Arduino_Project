@@ -189,16 +189,14 @@ class Engine {
           matrix.fillScreen(BLACK.to_333());
           return;
         }
-            acting();
-            ticking(frame);
-            moving(potentiometer_value);
-            locking();
+
+        acting();
+        ticking(frame);
+        moving(potentiometer_value);
+        locking();
       
       }
-        
-
-  
-      }
+    }
   }
 
   private:
