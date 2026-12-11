@@ -382,8 +382,6 @@ class Game {
         stop_time = time;
         frame++;
 
-
-
         // checking if level cleared
         if (level_cleared()) {
           level++;

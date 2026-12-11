@@ -51,7 +51,7 @@ class GameBase : public Mode {
         reset_cursor(); 
         matrix.setTextColor(RED.to_333());
         matrix.setTextSize(STANDARD_SIZE);
-        matrix.print("GAME");
+        matrix.print("GAME ");
         matrix.print("OVER");
       }
       else if (frame_in < ANIMATION_FRAMES) {

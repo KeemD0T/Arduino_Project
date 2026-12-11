@@ -17,16 +17,11 @@ class Engine {
         last_time(0),
         frame(DEFAULT_START_FRAME),
         start_frame(DEFAULT_START_FRAME),
+        loading_begin(true),
         loading_next(false),
-        loading_exit(false)
-       {
-          loading_begin = true;
-        }
+        loading_exit(false) {}
 
     void update(int potentiometer_value, bool button_pressed) {
-
-      // Serial.println(loading_begin);
-      // return;
 
       // get current time after mode changed
       time = millis();
@@ -36,20 +31,14 @@ class Engine {
         button.becomes_pressed();
       }
 
-      //Serial.println(F("9"));// FIXME - TESTING
       // updating the frame
       if (time >= last_time + FRAME_DELAY) {
         last_time = time;
         frame++;
 
-        Serial.println(frame);
-
-        //Serial.println(F("8"));// FIXME - TESTING
         if (loading_begin) {
-          
+
           bool begin_transition_ended;
-          
-          Serial.println(F("7"));// FIXME - TESTING
 
           if (index == 0) {
             begin_transition_ended = invaders_game.begin_transition_ended(frame);
@@ -65,7 +54,6 @@ class Engine {
 
             matrix.fillScreen(BLACK.to_333());
 
-            Serial.println(F("6"));// FIXME - TESTING
             if (index == 0) {
               invaders_game.end_begin();
               stick.set_dividers(invaders_game.get_dividers());
@@ -77,7 +65,6 @@ class Engine {
               flappy_game.draw();
             }
             else {
-              Serial.println(F("5"));// FIXME - TESTING
               main_menu.end_begin();
               stick.set_dividers(main_menu.get_dividers());
               main_menu.draw();
@@ -203,7 +190,6 @@ class Engine {
           return;
         }
 
-          Serial.println(0); // FIX ME
             ticking(frame);
             acting();
             moving(potentiometer_value);
@@ -238,7 +224,6 @@ class Engine {
       }
       else {
         main_menu.tick(frame_in);
-        Serial.println(main_menu.get_stick_position());
       }
     }
 

@@ -35,12 +35,12 @@
   const int STICK_DID_NOT_MOVE = -1;
 
 // Constants: Space Invaders
-  const int FRAME_DELAY = 75;
+  const int FRAME_DELAY = 50;
   const int DID_NOT_HIT_INVADER = -1;
-  const int INVADER_MOVE = 50;
+  const int INVADER_MOVE = 25;
   const int WIDTH = 32;
   const int MAX_X = 31;
-  const int JITTER_DEADZONE = 50;
+  const int JITTER_DEADZONE = 10;
 
   //declares global rgb matrix panel
 RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
@@ -56,7 +56,7 @@ RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
   const int MIN_SCORE = 0;
   const int ANIMATION_TIME = 3000;
   const int ANIMATION_FRAMES = ANIMATION_TIME / FRAME_DELAY;
-  const int RAINBOW_SPEED = 20;
+  const int RAINBOW_SPEED = 25;
 
 // Constants: Engine
   const int NUM_GAMES = 2;

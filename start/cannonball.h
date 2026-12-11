@@ -11,11 +11,11 @@ class CannonBall {
       x = 0;
       y = 0;
       fired = false;
+      hit = false;
     }
     
     // resets private data members to initial values
     void reset() {
-      erase();
       fired = false;
       hit = false;
       x = 0;
@@ -30,8 +30,8 @@ class CannonBall {
       return y;
     }
 
-    bool has_stopped() const {
-      return y == -1 || hit;
+    bool has_been_stopped() const {
+      return y <= -1 || hit;
     }
 
     bool has_been_fired() const {
@@ -54,15 +54,7 @@ class CannonBall {
     void move() {  
       y--;
     }
-    
-    // // resets private data members to initial values
-    // void reset() {
-    //   x = 0;
-    //   y = 0;
-    //   fired = false;
-    //   hit = false;
-    // }
-    
+
     // draws the Cannonball, if it is fired
     void draw() {
       matrix.drawPixel(x, y, YELLOW.to_333());

@@ -12,57 +12,51 @@ class InvadersGame : public GameBase {
     GameBase(3, 0, MAIN_MENU_INDEX, 31), 
     player() {}
 
-    // bool lock() override {
-    //   return ball.has_been_fired();
-    // }
+    bool lock() override {
+      ball.has_been_fired();
+    }
 
-    // bool unlock() override {
-    //   if (ball.has_been_stopped()) {
-    //     ball.reset();
-    //     return true;
-    //   }
-    //   else {
-    //     return false;
-    //   }
-    // }
+    bool unlock() override {
+      !ball.has_been_fired();
+    }
 
     void act() override {
       ball.fire(stick_position);
     }
 
     void tick(int frame_in) override {
-      bool hit_invader_this_frame = false;
-      int target = 0;
+      int target = invader_got_hit();
 
-      if (invader_got_hit() != DID_NOT_HIT_INVADER) {
-        target = invader_got_hit();
+      if (target != DID_NOT_HIT_INVADER) {
         add_score(10);
         enemies[target].hit();
         ball.hits();
-        hit_invader_this_frame = true;
-      }
-
-      if (ball.has_stopped()) {
-        ball.reset();        
-      }
-
-      if (hit_invader_this_frame) {
-        enemies[target].draw();
       }
 
       if (ball.has_been_fired()) {
         ball.erase();
-        ball.move();
-        ball.draw();
+        if (ball.has_been_stopped()){
+          ball.reset();
+        }
+        else {
+          ball.move();
+          ball.draw();
+        }
+        
+      }
+
+      if (target != DID_NOT_HIT_INVADER) {
+        enemies[target].draw();
+      }
+
+
+      // invaders move
+      if (frame_in % INVADER_MOVE == INVADER_MOVE - 1) {
+        invaders_move();
       }
 
       if (player_got_hit()) {
          player.becomes_hit();
-      }
-
-      // invaders move
-      if (frame_in % INVADER_MOVE == 0) {
-        invaders_move();
       }
 
     }
@@ -87,7 +81,13 @@ class InvadersGame : public GameBase {
       if (player.got_hit()) {
         lose_life();
         lose_score(100);
-        return true;
+        if (lives == 0) {
+          return false;
+        }
+        else {
+          return true;
+        }
+        
       }
 
       for (int i = 0; i < NUM_ENEMIES; i++) {
