@@ -2,6 +2,7 @@
 #include <gamma.h>
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
+#include "screen.h"
 // #include "engine.h"
 // #include "menu.h"
 // #include "invadersgame.h"
@@ -45,8 +46,12 @@
   const int MAX_X = 31;
   const int JITTER_DEADZONE = 5;
 
-  //declares global rgb matrix panel
-RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+//   //declares global rgb matrix panel
+// RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+
+  //rgb matrix panel and screen declarations
+RGBmatrixPanel wideScreen(A, B, C, D, CLK, LAT, OE, false, 64);
+Screen matrix(wideScreen);
 
 // Constants: Flappy
   const int BIRD_HEIGHT = 1;
