@@ -5,7 +5,9 @@ const uint8_t BUZZER_PIN_NUMBER = 8;
 const unsigned int BUZZER_FREQUENCY = 1000;
 const unsigned long BUZZER_DURATION = 100;
 
+#include "buzzer.h"
 
+Buzzer buzzer(8);
 
 void setup() {
 
@@ -15,11 +17,11 @@ void setup() {
 
   // tone(BUZZER_PIN_NUMBER, BUZZER_FREQUENCY, BUZZER_DURATION);
 
-  for (uint8_t i = 0; i < 6; i++) {
-    // int t = 50 - (t * 7);
-    tone(BUZZER_PIN_NUMBER, 7000 - (i * 1000), 15);
-    delay(15);
-  }
+  // for (uint8_t i = 0; i < 6; i++) {
+  //   // int t = 50 - (t * 7);
+  //   tone(BUZZER_PIN_NUMBER, 7000 - (i * 1000), 15);
+  //   delay(15);
+  // }
 
   // tone(BUZZER_PIN_NUMBER, 3000 - 400, 100);
   // delay(500);
@@ -42,6 +44,8 @@ void setup() {
   // delay(500);
   // digitalWrite(7, LOW);
 
+
+  buzzer.blip(3000);
 }
 
 // see https://www.arduino.cc/reference/en/language/structure/sketch/loop/
