@@ -31,16 +31,23 @@ class InvadersGame : public GameBase {
     }
 
     void tick(int frame_in) override {
+      bool hit_invader_this_frame = false;
+      int target = 0;
+
       if (invader_got_hit() != DID_NOT_HIT_INVADER) {
-        int target = invader_got_hit();
+        target = invader_got_hit();
         add_score(10);
         enemies[target].hit();
         ball.hits();
-        enemies[target].draw();
+        hit_invader_this_frame = true;
       }
 
-      if (ball.has_been_stopped()) {
-        ball.reset();
+      if (ball.has_stopped()) {
+        ball.reset();        
+      }
+
+      if (hit_invader_this_frame) {
+        enemies[target].draw();
       }
 
       if (ball.has_been_fired()) {

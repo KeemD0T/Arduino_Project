@@ -30,7 +30,7 @@ class CannonBall {
       return y;
     }
 
-    bool has_been_stopped() const {
+    bool has_stopped() const {
       return y == -1 || hit;
     }
 
