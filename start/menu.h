@@ -6,7 +6,7 @@
 class Menu : public Mode {
   public:
     Menu() :
-      Mode(MAIN_MENU_INDEX, 0, NUM_GAMES - 1),
+      Mode(MAIN_MENU_INDEX, 0, 1),
       selected(false) {}
       
     void erase() override {
@@ -30,7 +30,7 @@ class Menu : public Mode {
 
     void end_begin() override {
       invaders_game.icon.inactive();
-      flappy_game.icon.inactive)();
+      flappy_game.icon.inactive();
     }
 
     bool start_exit() override {

@@ -4,22 +4,19 @@
 class Stick {
   public:
     Stick() 
-      : dividers(0),
+      : dividers(1),
         space(0),
         value(0) {}
 
     int moves_to(int value_in) {
-      int new_space = 0;
+      int new_space = value_in * (dividers + 1) / 1000;
 
       if (abs(value_in - value) > JITTER_DEADZONE) {
-        if (value_in < 0) {
+        if (new_space < 0) {
           new_space = 0;
         }
-        else if (value_in >= 1000) {
+        else if (new_space > dividers) {
           new_space = dividers;
-        }
-        else {
-          new_space = value_in * (dividers + 1) / 1000;
         }
       }
       else {

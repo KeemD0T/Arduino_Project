@@ -202,6 +202,10 @@ class InvadersGame : public GameBase {
           enemies[i + NUM_ENEMIES / 2].initialize(4 * i,4,random(1,8));
         }
       }
+
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        enemies[i].draw();
+      }
       
     }
 

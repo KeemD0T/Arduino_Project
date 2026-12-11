@@ -28,6 +28,7 @@ void loop() {
   int potentiometer_value = analogRead(POTENTIOMETER_PIN_NUMBER);
   bool button_pressed = (digitalRead(BUTTON_PIN_NUMBER) == HIGH);
   engine.update(potentiometer_value, button_pressed);
+  //Serial.println(potentiometer_value);
 }
 
 

@@ -45,7 +45,7 @@ class CannonBall {
     // sets private data members
     void fire(int x_in) {
       x = x_in;
-      y = PLAYER_HEIGHT - 2;
+      y = PLAYER_HEIGHT - 3;
       fired = true;
     }
     

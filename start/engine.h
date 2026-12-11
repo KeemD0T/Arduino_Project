@@ -17,9 +17,9 @@ class Engine {
           last_time(0),
         frame(0),
           start_frame(0),
-        loading_begin(false),
+        loading_begin(true),
         loading_exit(false),
-        started_this_frame(true) {}
+        started_this_frame(false) {}
 
     void update(int potentiometer_value, bool button_pressed) {
 
@@ -54,20 +54,22 @@ class Engine {
 
           if (index == 0) {
             invaders_game.end_begin();
+            stick.set_dividers(invaders_game.get_dividers());
             invaders_game.draw();
           }
           else if (index == 1) {
             flappy_game.end_begin();
+            stick.set_dividers(flappy_game.get_dividers());
             flappy_game.draw();
           }
           else {
             main_menu.end_begin();
+            stick.set_dividers(main_menu.get_dividers());
             main_menu.draw();
           }
 
           button.becomes_unlocked();
           frame = 0;
-          start_frame = DEFAULT_START_FRAME;
           loading_begin = false;
 
         }
@@ -86,7 +88,6 @@ class Engine {
           exit_transition_ended = main_menu.exit_transition_ended(frame - start_frame);
         }
 
-
         if (exit_transition_ended) {
           matrix.fillScreen(BLACK.to_333());
 
@@ -103,23 +104,53 @@ class Engine {
             index = main_menu.get_exit_index();
           }
 
-          if (index == 0) {
-            stick.set_dividers(invaders_game.get_dividers());
-          }
-          else if (index == 1) {
-            stick.set_dividers(flappy_game.get_dividers());
-          } 
-          else {
-            stick.set_dividers(main_menu.get_dividers());
-          }
-
           button.becomes_unlocked();
           frame = 0;
-          start_frame = DEFAULT_START_FRAME;
           loading_exit = false;
         }
       }
       else {
+
+
+      bool start_begin;
+
+      if (index == 0) {
+        start_begin = invaders_game.start_begin();
+      }
+      else if (index == 1) {
+        start_begin = flappy_game.start_begin();
+      }
+      else {
+        start_begin = main_menu.start_begin();
+      }
+
+      if (start_begin || started_this_frame) {
+        loading_begin = true;
+        started_this_frame = false;
+        start_frame = frame;
+        matrix.fillScreen(BLACK.to_333());
+        return;
+      }
+
+      bool start_exit;
+
+      if (index == 0) {
+        start_exit = invaders_game.start_exit();
+      }
+      else if (index == 1) {
+        start_exit = flappy_game.start_exit();
+      }
+      else {
+        start_exit = main_menu.start_exit();
+      }
+
+      if (start_exit) {
+        loading_exit = true;
+        start_frame = frame;
+        started_this_frame = true;
+        matrix.fillScreen(BLACK.to_333());
+        return;
+      }
 
         if (button.is_pressed()) {
           if (button.is_active()) {
@@ -139,6 +170,20 @@ class Engine {
         }
         else {
           button.becomes_active();
+        }
+
+
+         if (index == 0) {
+          Serial.println(button.is_active());
+          invaders_game.tick(frame);
+        }
+        else if (index == 1) {
+          Serial.println(button.is_active());
+          flappy_game.tick(frame);
+        }
+        else {
+          Serial.println(button.is_active());
+          main_menu.tick(frame);
         }
 
         // resets button
@@ -177,16 +222,6 @@ class Engine {
           }
         }
 
-       if (index == 0) {
-          invaders_game.tick(frame);
-        }
-        else if (index == 1) {
-          flappy_game.tick(frame);
-        }
-        else {
-          main_menu.tick(frame);
-        }
-
       bool lock;
       bool unlock;
 
@@ -212,44 +247,6 @@ class Engine {
         if (unlock) {
           button.becomes_unlocked();
         }
-      }
-
-      bool start_begin;
-
-      if (index == 0) {
-        start_begin = invaders_game.start_begin();
-      }
-      else if (index == 1) {
-        start_begin = flappy_game.start_begin();
-      }
-      else {
-        start_begin = main_menu.start_begin();
-      }
-
-      if (start_begin || started_this_frame) {
-        loading_begin = true;
-        started_this_frame = false;
-        matrix.fillScreen(BLACK.to_333());
-        return;
-      }
-
-      bool start_exit;
-
-      if (index == 0) {
-        start_exit = invaders_game.start_exit();
-      }
-      else if (index == 1) {
-        start_exit = flappy_game.start_exit();
-      }
-      else {
-        start_exit = main_menu.start_exit();
-      }
-
-      if (start_exit) {
-        loading_exit = true;
-        started_this_frame = true;
-        matrix.fillScreen(BLACK.to_333());
-        return;
       }
 
       }

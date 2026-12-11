@@ -37,7 +37,7 @@
   const int INVADER_MOVE = 50;
   const int WIDTH = 32;
   const int MAX_X = 31;
-  const int JITTER_DEADZONE = 50;
+  const int JITTER_DEADZONE = 0;
 
   //declares global rgb matrix panel
 RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
