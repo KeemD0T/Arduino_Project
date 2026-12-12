@@ -33,7 +33,7 @@
 
   const int SCREEN_HEIGHT = 32;
   const int SCREEN_WIDTH = 32;
-  const int FRAME_DELAY = 50;
+  const int FRAME_DELAY = 35;
 
 // stick constants:
   const int STICK_DID_NOT_MOVE = -1;
