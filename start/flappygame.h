@@ -67,12 +67,14 @@ class FlappyGame : public GameBase {
         lose_life();
       } 
     
-      
     }
 
     bool begin_transition_ended(int frame_in) override {
-      if (frame_in < ANIMATION_FRAMES) {
+      if (frame_in == 0) {
         player.draw();
+        return false;
+      }
+      else if (frame_in < ANIMATION_FRAMES / 2) {
         return false;
       }
       else {
@@ -81,12 +83,15 @@ class FlappyGame : public GameBase {
     }
 
     void end_begin() override {
-      initialize();
-      player.initialize();
       player.draw();
       pipe.initialize(random(PIPE_DISTANCE, SCREEN_HEIGHT - (PIPE_DISTANCE + MIN_GAP)));
       pipe.set_gap(random(MIN_GAP, MAX_GAP + 1));
       pipe.draw();
+    }
+
+    void end_exit() override {
+      initialize();
+      player.initialize();
     }
 
   private:

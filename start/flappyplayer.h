@@ -44,6 +44,7 @@ class FlappyPlayer {
       y = BIRD_START_HEIGHT;
       velocity = 0;
       anim = 0;
+      flapped = false;
     }
 
     void erase() {

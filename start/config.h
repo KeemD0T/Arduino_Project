@@ -42,7 +42,7 @@
 
 // Constants: Space Invaders
   const int DID_NOT_HIT_INVADER = -1;
-  const int INVADER_MOVE = 10;
+  const int INVADER_MOVE = 20;
   const int PLAYER_HEIGHT = SCREEN_HEIGHT - 1; 
   const int NUM_ENEMIES = 16;
 
@@ -57,11 +57,11 @@ Screen matrix(wideScreen);
   const int BIRD_HEIGHT = 1;
   const int BIRD_HEIGHT_MOT = 2;
   const int BIRD_WIDTH = 2;
-  const int BIRD_X = 1;
+  const int BIRD_X = 2;
   const int FLAP_RATE = 2;
   const int FALL_RATE = 1;
   const int FALL_MOVE = 3;
-  const int PIPE_MOVE = 2;
+  const int PIPE_MOVE = 1;
   const int PIPE_DISTANCE = 2;
   const int MIN_GAP = 10;
   const int MAX_GAP = SCREEN_HEIGHT - 2 * PIPE_DISTANCE; 

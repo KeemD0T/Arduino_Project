@@ -104,15 +104,9 @@ class InvadersGame : public GameBase {
     }
 
     void end_exit() override {
+      initialize();
       player.initialize();
       ball.initialize();
-
-      for (int i = 0; i < NUM_ENEMIES; i++) {
-        enemies[i].remove_strength();
-      }
-
-      lives = max_lives;
-      level = 1;
     }
 
   private:

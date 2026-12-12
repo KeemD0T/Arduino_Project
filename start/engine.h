@@ -57,17 +57,17 @@ class Engine {
             if (index == 0) {
               invaders_game.end_begin();
               stick.set_dividers(invaders_game.get_dividers());
-              invaders_game.draw();
+              moved(potentiometer_value);
             }
             else if (index == 1) {
               flappy_game.end_begin();
               stick.set_dividers(flappy_game.get_dividers());
-              flappy_game.draw();
+              moved(potentiometer_value);
             }
             else {
               main_menu.end_begin();
               stick.set_dividers(main_menu.get_dividers());
-              main_menu.draw();
+              moved(potentiometer_value);
             }
 
             button.becomes_unlocked();
@@ -98,17 +98,14 @@ class Engine {
             if (index == 0) {
               invaders_game.end_next();
               moved(potentiometer_value);
-              invaders_game.draw();
             }
             else if (index == 1) {
               flappy_game.end_next();
               moved(potentiometer_value);
-              flappy_game.draw();
             }
             else {
               main_menu.end_next();
               moved(potentiometer_value);
-              main_menu.draw();
             }
 
             button.becomes_unlocked();
@@ -254,23 +251,6 @@ class Engine {
       }
     }
 
-    void moved(int potentiometer_value_in) {
-      int new_space_local = stick.moves_to(potentiometer_value_in);
-
-      if (new_space_local = stick.moves_to(potentiometer_value_in)) {
-        if (index == 0) {
-          invaders_game.set_stick_position(new_space_local);
-        }
-        else if (index == 1) {
-          flappy_game.set_stick_position(new_space_local);
-        }
-        else {
-          main_menu.set_stick_position(new_space_local);
-        }
-      }
-    }
-
-
     void moving(int potentiometer_value_in) {
       int new_space_local = stick.moves_to(potentiometer_value_in);
 
@@ -291,6 +271,22 @@ class Engine {
           main_menu.draw();
         }
       }
+    }
+
+    void moved(int potentiometer_value_in) {
+      int new_space_local = stick.moves_to(potentiometer_value_in);
+        if (index == 0) {
+          invaders_game.set_stick_position(new_space_local);
+          invaders_game.draw();
+        }
+        else if (index == 1) {
+          flappy_game.set_stick_position(new_space_local);
+          flappy_game.draw();
+        }
+        else {
+          main_menu.set_stick_position(new_space_local);
+          main_menu.draw();
+        }
     }
 
     void locking() {
