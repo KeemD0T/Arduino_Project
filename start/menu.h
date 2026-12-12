@@ -6,7 +6,7 @@
 class Menu : public Mode {
   public:
     Menu() :
-      Mode(MAIN_MENU_INDEX, 0, 1),
+      Mode(MAIN_MENU_INDEX, 0, 1, FRAME_RATE_MENU),
       selected(false) {}
       
     void erase() override {
@@ -29,7 +29,6 @@ class Menu : public Mode {
     }
 
     void end_begin() override {
-      Serial.println(F("4"));// FIXME - TESTING
       invaders_icon.inactive();
       flappy_icon.inactive();
     }

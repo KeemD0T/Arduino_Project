@@ -5,8 +5,8 @@
 
 class GameBase : public Mode {
   public:
-    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in) :
-      Mode(index_in, exit_index_in, dividers_in),
+    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in, int frame_rate_in) :
+      Mode(index_in, exit_index_in, dividers_in, frame_rate_in),
       score(0), 
       lives(live_in),
       max_lives(live_in),
@@ -63,35 +63,35 @@ class GameBase : public Mode {
       else if (frame_in < ANIMATION_FRAMES) {
         // waiting
       }
-      else if (frame_in <= 2 * ANIMATION_FRAMES) {
+      else if (frame_in == ANIMATION_FRAMES) {
         matrix.fillScreen(BLACK.to_333());
         matrix.setTextSize(STANDARD_SIZE);
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 0) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[0].to_333());
         matrix.print("S");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 1) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[1].to_333());
         matrix.print(" C");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 2) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[2].to_333());
         matrix.print("  O");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 3) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[3].to_333());
         matrix.print("   R");
 
         reset_cursor();
-        matrix.setTextColor(RAINBOW[((frame_in - ANIMATION_FRAMES) / RAINBOW_SPEED + 4) % NUM_COLORS_RAINBOW].to_333());
+        matrix.setTextColor(RAINBOW[4].to_333());
         matrix.print("    E");
 
         matrix.setTextColor(WHITE.to_333());
-        matrix.print( (frame_in - ANIMATION_FRAMES) * (score) / ANIMATION_FRAMES);
+        matrix.print(score);
 
       }
-      else if ( frame_in < 3 * ANIMATION_FRAMES ) {
+      else if ( frame_in < 2 * ANIMATION_FRAMES ) {
         //waiting
       }
       else {

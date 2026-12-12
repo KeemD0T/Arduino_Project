@@ -3,13 +3,11 @@
 
 class Mode {
   public:
-    Mode(int index_in, int exit_index_in, int dividers_in)
+    Mode(int index_in, int exit_index_in, int dividers_in, int frame_rate_in)
       : index(index_in), 
         exit_index(exit_index_in),
         dividers(dividers_in),
-        stick_position(0) {
-          stick_position = dividers_in / 2;
-        }
+        stick_position(0) {}
 
     int get_index() const {
       return index;

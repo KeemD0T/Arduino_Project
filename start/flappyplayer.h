@@ -8,10 +8,12 @@ class FlappyPlayer {
       y = BIRD_START_HEIGHT;
       velocity = 0;
       anim = 0;
+      flapped = false;
     }
 
     void flap() {
-      velocity += FLAP_RATE + FALL_RATE;
+      velocity = FLAP_RATE;
+      flapped = true;
     }
 
     void fall() {
@@ -26,6 +28,14 @@ class FlappyPlayer {
       return y;
     }
 
+    bool did_flap() const {
+      return flapped;
+    }
+
+    void reset_flap() {
+      flapped = false;
+    }
+
     bool is_at_rest() {
       return anim == 0;
     }
@@ -34,6 +44,7 @@ class FlappyPlayer {
       y = BIRD_START_HEIGHT;
       velocity = 0;
       anim = 0;
+      flapped = false;
     }
 
     void erase() {
@@ -49,6 +60,7 @@ class FlappyPlayer {
     int y;
     int velocity;
     int anim;
+    bool flapped;
 
     void draw_with_rgb(Color color_in) {
       if (anim == 0) {

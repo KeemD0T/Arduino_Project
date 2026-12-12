@@ -16,7 +16,6 @@ class Engine {
         time(0),
         last_time(0),
         frame(DEFAULT_START_FRAME),
-        start_frame(DEFAULT_START_FRAME),
         loading_begin(true),
         loading_next(false),
         loading_exit(false) {}
@@ -32,7 +31,7 @@ class Engine {
       }
 
       // updating the frame
-      if (time >= last_time + FRAME_DELAY) {
+      if (time >= last_time + global_frame_rate) {
         last_time = time;
         frame++;
 
@@ -57,20 +56,26 @@ class Engine {
             if (index == 0) {
               invaders_game.end_begin();
               stick.set_dividers(invaders_game.get_dividers());
-              invaders_game.draw();
+              initially_moving(potentiometer_value);
+              global_frame_rate = FRAME_RATE_INVADERS;
             }
             else if (index == 1) {
               flappy_game.end_begin();
               stick.set_dividers(flappy_game.get_dividers());
-              flappy_game.draw();
+              initially_moving(potentiometer_value);
+              global_frame_rate = FRAME_RATE_FLAPPY;
             }
             else {
               main_menu.end_begin();
               stick.set_dividers(main_menu.get_dividers());
-              main_menu.draw();
+              initially_moving(potentiometer_value);
+              global_frame_rate = FRAME_RATE_MENU;
             }
 
+            ANIMATION_FRAMES = ANIMATION_TIME / global_frame_rate;
+
             button.becomes_unlocked();
+            button.becomes_unpressed();
             frame = DEFAULT_START_FRAME;
             loading_begin = false;
 
@@ -96,18 +101,19 @@ class Engine {
 
             if (index == 0) {
               invaders_game.end_next();
-              invaders_game.draw();
+              initially_moving(potentiometer_value);
             }
             else if (index == 1) {
               flappy_game.end_next();
-              flappy_game.draw();
+              initially_moving(potentiometer_value);
             }
             else {
               main_menu.end_next();
-              main_menu.draw();
+              initially_moving(potentiometer_value);
             }
 
             button.becomes_unlocked();
+            button.becomes_unpressed();
             frame = DEFAULT_START_FRAME;
             loading_next = false;
 
@@ -144,6 +150,7 @@ class Engine {
             }
 
             button.becomes_unlocked();
+            button.becomes_unpressed();
             frame = DEFAULT_START_FRAME;
             loading_exit = false;
             loading_begin = true;
@@ -189,11 +196,13 @@ class Engine {
           matrix.fillScreen(BLACK.to_333());
           return;
         }
-
+  
         acting();
         ticking(frame);
         moving(potentiometer_value);
         locking();
+
+        button.becomes_unpressed();
       
       }
     }
@@ -201,10 +210,9 @@ class Engine {
 
   private:
     int index;
-    int time;
-    int last_time;
-    int frame;
-    int start_frame;
+    unsigned long time;
+    unsigned long last_time;
+    unsigned long frame;
     bool loading_begin;
     bool loading_next;
     bool loading_exit;
@@ -226,48 +234,62 @@ class Engine {
 
     void acting() {
       if (button.is_pressed()) {
-          if (button.is_active()) {
-            button.becomes_inactive();
-            if (button.is_unlocked()) {
-              if (index == 0) {
-                invaders_game.act();
-              }
-              else if (index == 1) {
-                flappy_game.act();
-              }
-              else {
-                main_menu.act();
-              }
+        if (button.is_active()) {
+          button.becomes_inactive();
+          if (button.is_unlocked()) {
+            if (index == 0) {
+              invaders_game.act();
+            }
+            else if (index == 1) {
+              flappy_game.act();
+            }
+            else {
+              main_menu.act();
             }
           }
         }
-        else {
-          button.becomes_active();
-        }
-    
-      button.becomes_unpressed();
+      }
+      else {
+        button.becomes_active();
+      }
     }
 
     void moving(int potentiometer_value_in) {
       int new_space_local = stick.moves_to(potentiometer_value_in);
 
-        if (new_space_local != STICK_DID_NOT_MOVE) {
-          if (index == 0) {
-            invaders_game.erase();
-            invaders_game.set_stick_position(new_space_local);
-            invaders_game.draw();
-          }
-          else if (index == 1) {
-            flappy_game.erase();
-            flappy_game.set_stick_position(new_space_local);
-            flappy_game.draw();
-          }
-          else {
-            main_menu.erase();
-            main_menu.set_stick_position(new_space_local);
-            main_menu.draw();
-          }
+      if (new_space_local != STICK_DID_NOT_MOVE) {
+        if (index == 0) {
+          invaders_game.erase();
+          invaders_game.set_stick_position(new_space_local);
+          invaders_game.draw();
+        }
+        else if (index == 1) {
+          flappy_game.erase();
+          flappy_game.set_stick_position(new_space_local);
+          flappy_game.draw();
+        }
+        else {
+          main_menu.erase();
+          main_menu.set_stick_position(new_space_local);
+          main_menu.draw();
+        }
       }
+    }
+
+    void initially_moving(int potentiometer_value_in) {
+      int new_space_local = stick.initially_moves_to(potentiometer_value_in);
+        if (index == 0) {
+          invaders_game.set_stick_position(new_space_local);
+          invaders_game.draw();
+        }
+        else if (index == 1) {
+          flappy_game.set_stick_position(new_space_local);
+          flappy_game.draw();
+        }
+        else {
+          main_menu.set_stick_position(new_space_local);
+          main_menu.draw();
+        }
     }
 
     void locking() {

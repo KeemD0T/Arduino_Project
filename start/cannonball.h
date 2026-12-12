@@ -52,7 +52,7 @@ class CannonBall {
     // moves the Cannonball and detects if it goes off the screen
     // Modifies: y, fired
     void move() {  
-      y--;
+      y -= 1;
     }
 
     // draws the Cannonball, if it is fired
