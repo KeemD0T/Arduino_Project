@@ -16,7 +16,6 @@ class Engine {
         time(0),
         last_time(0),
         frame(DEFAULT_START_FRAME),
-        start_frame(DEFAULT_START_FRAME),
         loading_begin(true),
         loading_next(false),
         loading_exit(false) {}
@@ -211,10 +210,9 @@ class Engine {
 
   private:
     int index;
-    int time;
-    int last_time;
-    int frame;
-    int start_frame;
+    unsigned long time;
+    unsigned long last_time;
+    unsigned long frame;
     bool loading_begin;
     bool loading_next;
     bool loading_exit;

@@ -29,7 +29,7 @@
 
 // global frame rate variable for engine
   uint8_t FRAME_RATE_DEFAULT = 40;
-  const int FRAME_RATE_INVADERS = 15;
+  const int FRAME_RATE_INVADERS = 25;
   const int FRAME_RATE_FLAPPY = 50;
   const int FRAME_RATE_MENU = 40;
   uint8_t global_frame_rate = FRAME_RATE_DEFAULT;
@@ -48,7 +48,7 @@
 
 // Constants: Space Invaders
   const int DID_NOT_HIT_INVADER = -1;
-  const int INVADER_MOVE = 15;
+  const int INVADER_MOVE = 20;
   const int PLAYER_HEIGHT = SCREEN_HEIGHT - 1; 
   const int NUM_ENEMIES = 16;
 
