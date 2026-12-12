@@ -6,7 +6,7 @@
 class Menu : public Mode {
   public:
     Menu() :
-      Mode(MAIN_MENU_INDEX, 0, 1),
+      Mode(MAIN_MENU_INDEX, 0, 1, FRAME_RATE_MENU),
       selected(false) {}
       
     void erase() override {

@@ -8,7 +8,7 @@
 class FlappyGame : public GameBase {
   public:
   FlappyGame() :
-    GameBase(1, 1, MAIN_MENU_INDEX, 0),
+    GameBase(1, 1, MAIN_MENU_INDEX, 0, FRAME_RATE_FLAPPY),
     player(), 
     pipe() {}
   

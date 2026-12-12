@@ -27,13 +27,19 @@
 #define C   A2
 #define D   A3
 
-
+// global frame rate variable for engine
+  uint8_t FRAME_RATE_DEFAULT = 40;
+  const int FRAME_RATE_INVADERS = 15;
+  const int FRAME_RATE_FLAPPY = 50;
+  const int FRAME_RATE_MENU = 40;
+  uint8_t global_frame_rate = FRAME_RATE_DEFAULT;
+  const int ANIMATION_TIME = 3000;
+  int ANIMATION_FRAMES = ANIMATION_TIME / global_frame_rate;
 
 // player constants:
 
   const int SCREEN_HEIGHT = 32;
   const int SCREEN_WIDTH = 32;
-  const int FRAME_DELAY = 35;
 
 // stick constants:
   const int STICK_DID_NOT_MOVE = -1;
@@ -42,7 +48,7 @@
 
 // Constants: Space Invaders
   const int DID_NOT_HIT_INVADER = -1;
-  const int INVADER_MOVE = 20;
+  const int INVADER_MOVE = 30;
   const int PLAYER_HEIGHT = SCREEN_HEIGHT - 1; 
   const int NUM_ENEMIES = 16;
 
@@ -71,8 +77,6 @@ Screen matrix(wideScreen);
   const int NUM_PIPE_COLORS = 7;
 
 // Constants: Gamebase
-  const int ANIMATION_TIME = 3000;
-  const int ANIMATION_FRAMES = ANIMATION_TIME / FRAME_DELAY;
   const int NUM_COLORS_RAINBOW = 5;
 
 // Constants: Engine

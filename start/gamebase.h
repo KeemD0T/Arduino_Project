@@ -5,8 +5,8 @@
 
 class GameBase : public Mode {
   public:
-    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in) :
-      Mode(index_in, exit_index_in, dividers_in),
+    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in, int frame_rate_in) :
+      Mode(index_in, exit_index_in, dividers_in, frame_rate_in),
       score(0), 
       lives(live_in),
       max_lives(live_in),

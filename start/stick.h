@@ -8,6 +8,21 @@ class Stick {
         value(0) {}
     
     //E: returns the numerical position of the scroll wheel, corrected for jitter
+    int initially_moves_to(int value_in) {
+      int new_space = value_in * (dividers + 1) / MAX_POTENTIOMETER_VALUE;
+
+      if (new_space < 0) {
+        new_space = 0;
+      }
+      else if (new_space > dividers) {
+        new_space = dividers;
+      }
+
+      value = value_in;
+      return new_space;
+
+    }
+
     int moves_to(int value_in) {
       int old_space = value * (dividers + 1) / MAX_POTENTIOMETER_VALUE;
       int new_space = value_in * (dividers + 1) / MAX_POTENTIOMETER_VALUE;

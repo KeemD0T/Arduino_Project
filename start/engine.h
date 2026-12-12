@@ -32,7 +32,7 @@ class Engine {
       }
 
       // updating the frame
-      if (time >= last_time + FRAME_DELAY) {
+      if (time >= last_time + global_frame_rate) {
         last_time = time;
         frame++;
 
@@ -57,18 +57,23 @@ class Engine {
             if (index == 0) {
               invaders_game.end_begin();
               stick.set_dividers(invaders_game.get_dividers());
-              moved(potentiometer_value);
+              initially_moving(potentiometer_value);
+              global_frame_rate = FRAME_RATE_INVADERS;
             }
             else if (index == 1) {
               flappy_game.end_begin();
               stick.set_dividers(flappy_game.get_dividers());
-              moved(potentiometer_value);
+              initially_moving(potentiometer_value);
+              global_frame_rate = FRAME_RATE_FLAPPY;
             }
             else {
               main_menu.end_begin();
               stick.set_dividers(main_menu.get_dividers());
-              moved(potentiometer_value);
+              initially_moving(potentiometer_value);
+              global_frame_rate = FRAME_RATE_MENU;
             }
+
+            ANIMATION_FRAMES = ANIMATION_TIME / global_frame_rate;
 
             button.becomes_unlocked();
             button.becomes_unpressed();
@@ -97,15 +102,15 @@ class Engine {
 
             if (index == 0) {
               invaders_game.end_next();
-              moved(potentiometer_value);
+              initially_moving(potentiometer_value);
             }
             else if (index == 1) {
               flappy_game.end_next();
-              moved(potentiometer_value);
+              initially_moving(potentiometer_value);
             }
             else {
               main_menu.end_next();
-              moved(potentiometer_value);
+              initially_moving(potentiometer_value);
             }
 
             button.becomes_unlocked();
@@ -273,8 +278,8 @@ class Engine {
       }
     }
 
-    void moved(int potentiometer_value_in) {
-      int new_space_local = stick.moves_to(potentiometer_value_in);
+    void initially_moving(int potentiometer_value_in) {
+      int new_space_local = stick.initially_moves_to(potentiometer_value_in);
         if (index == 0) {
           invaders_game.set_stick_position(new_space_local);
           invaders_game.draw();
