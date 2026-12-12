@@ -20,7 +20,7 @@ class InvadersGame : public GameBase {
       ball.fire(stick_position);
       
       // buzzer noise - FIXME
-      buzzer.descending_pew(7000, 15);
+      buzzer.descending_pew(5000, 12);
 
     }
 
