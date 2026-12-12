@@ -48,7 +48,7 @@
 
 // Constants: Space Invaders
   const int DID_NOT_HIT_INVADER = -1;
-  const int INVADER_MOVE = 30;
+  const int INVADER_MOVE = 15;
   const int PLAYER_HEIGHT = SCREEN_HEIGHT - 1; 
   const int NUM_ENEMIES = 16;
 
