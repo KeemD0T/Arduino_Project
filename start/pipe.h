@@ -67,7 +67,7 @@ class Pipe {
         matrix.drawPixel(col, y + gap + 1, color_in.to_333());
       }
 
-      for (int row = y + gap + 1 + 1; row < 16; row++) {
+      for (int row = y + gap + 1 + 1; row < SCREEN_HEIGHT; row++) {
         for (int col = x - 2; col <= x - 1; col++) {
           matrix.drawPixel(col, row, color_in.to_333());
         }
