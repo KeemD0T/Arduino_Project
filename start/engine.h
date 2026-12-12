@@ -71,6 +71,7 @@ class Engine {
             }
 
             button.becomes_unlocked();
+            button.becomes_unpressed();
             frame = DEFAULT_START_FRAME;
             loading_begin = false;
 
@@ -96,18 +97,22 @@ class Engine {
 
             if (index == 0) {
               invaders_game.end_next();
+              moved(potentiometer_value);
               invaders_game.draw();
             }
             else if (index == 1) {
               flappy_game.end_next();
+              moved(potentiometer_value);
               flappy_game.draw();
             }
             else {
               main_menu.end_next();
+              moved(potentiometer_value);
               main_menu.draw();
             }
 
             button.becomes_unlocked();
+            button.becomes_unpressed();
             frame = DEFAULT_START_FRAME;
             loading_next = false;
 
@@ -144,6 +149,7 @@ class Engine {
             }
 
             button.becomes_unlocked();
+            button.becomes_unpressed();
             frame = DEFAULT_START_FRAME;
             loading_exit = false;
             loading_begin = true;
@@ -189,11 +195,13 @@ class Engine {
           matrix.fillScreen(BLACK.to_333());
           return;
         }
-
+  
         acting();
         ticking(frame);
         moving(potentiometer_value);
         locking();
+
+        button.becomes_unpressed();
       
       }
     }
@@ -226,47 +234,62 @@ class Engine {
 
     void acting() {
       if (button.is_pressed()) {
-          if (button.is_active()) {
-            button.becomes_inactive();
-            if (button.is_unlocked()) {
-              if (index == 0) {
-                invaders_game.act();
-              }
-              else if (index == 1) {
-                flappy_game.act();
-              }
-              else {
-                main_menu.act();
-              }
+        if (button.is_active()) {
+          button.becomes_inactive();
+          if (button.is_unlocked()) {
+            if (index == 0) {
+              invaders_game.act();
+            }
+            else if (index == 1) {
+              flappy_game.act();
+            }
+            else {
+              main_menu.act();
             }
           }
         }
-        else {
-          button.becomes_active();
-        }
-    
-      button.becomes_unpressed();
+      }
+      else {
+        button.becomes_active();
+      }
     }
+
+    void moved(int potentiometer_value_in) {
+      int new_space_local = stick.moves_to(potentiometer_value_in);
+
+      if (new_space_local = stick.moves_to(potentiometer_value_in)) {
+        if (index == 0) {
+          invaders_game.set_stick_position(new_space_local);
+        }
+        else if (index == 1) {
+          flappy_game.set_stick_position(new_space_local);
+        }
+        else {
+          main_menu.set_stick_position(new_space_local);
+        }
+      }
+    }
+
 
     void moving(int potentiometer_value_in) {
       int new_space_local = stick.moves_to(potentiometer_value_in);
 
-        if (new_space_local != STICK_DID_NOT_MOVE) {
-          if (index == 0) {
-            invaders_game.erase();
-            invaders_game.set_stick_position(new_space_local);
-            invaders_game.draw();
-          }
-          else if (index == 1) {
-            flappy_game.erase();
-            flappy_game.set_stick_position(new_space_local);
-            flappy_game.draw();
-          }
-          else {
-            main_menu.erase();
-            main_menu.set_stick_position(new_space_local);
-            main_menu.draw();
-          }
+      if (new_space_local != STICK_DID_NOT_MOVE) {
+        if (index == 0) {
+          invaders_game.erase();
+          invaders_game.set_stick_position(new_space_local);
+          invaders_game.draw();
+        }
+        else if (index == 1) {
+          flappy_game.erase();
+          flappy_game.set_stick_position(new_space_local);
+          flappy_game.draw();
+        }
+        else {
+          main_menu.erase();
+          main_menu.set_stick_position(new_space_local);
+          main_menu.draw();
+        }
       }
     }
 

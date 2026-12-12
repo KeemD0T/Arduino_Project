@@ -29,7 +29,6 @@ class Menu : public Mode {
     }
 
     void end_begin() override {
-      Serial.println(F("4"));// FIXME - TESTING
       invaders_icon.inactive();
       flappy_icon.inactive();
     }

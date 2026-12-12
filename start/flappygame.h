@@ -19,7 +19,9 @@ class FlappyGame : public GameBase {
     void tick(int frame_in) override {
 
       if (frame_in % FALL_MOVE == FALL_MOVE - 1 ) {
-        player.fall();
+        if (!player.did_flap()) {
+          player.fall();
+        }
       }
 
       if (frame_in % PIPE_MOVE == PIPE_MOVE - 1) {
@@ -50,9 +52,11 @@ class FlappyGame : public GameBase {
         bird_height_collision = BIRD_HEIGHT_MOT;
       }
 
+      player.reset_flap();
+
       for (int row = player.get_y(); row < player.get_y() + bird_height_collision; row++) {
         for (int col = BIRD_X; col < BIRD_X + BIRD_WIDTH; col++) {
-          if (player_is_in_range(col, row)) {
+          if (is_in_range(col, row)) {
             lose_life();
             return;
           }
@@ -64,6 +68,16 @@ class FlappyGame : public GameBase {
       } 
     
       
+    }
+
+    bool begin_transition_ended(int frame_in) override {
+      if (frame_in < ANIMATION_FRAMES) {
+        player.draw();
+        return false;
+      }
+      else {
+        return true;
+      }
     }
 
     void end_begin() override {
@@ -79,16 +93,8 @@ class FlappyGame : public GameBase {
     FlappyPlayer player;
     Pipe pipe;
 
-    bool player_is_in_range_y(int y_in) {
-      return (y_in <= pipe.get_y()) || (y_in >= pipe.get_y() + pipe.get_gap() + 1);
-    }
-
-    bool player_is_in_range_x(int x_in) {
-      return (x_in >= pipe.get_x()) && (x_in <= pipe.get_x() + 3);
-    }
-
-    bool player_is_in_range(int x_in, int y_in) {
-      return player_is_in_range_x(x_in) && player_is_in_range_y(y_in);
+    bool is_in_range(int x_in, int y_in) {
+      return ((y_in <= pipe.get_y()) || (y_in > pipe.get_y() + pipe.get_gap())) && ((x_in <= pipe.get_x()) && (x_in > pipe.get_x() - PIPE_WIDTH));
     }
 
 };

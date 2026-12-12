@@ -81,7 +81,6 @@ class InvadersGame : public GameBase {
         else {
           return true;
         }
-        
       }
 
       for (int i = 0; i < NUM_ENEMIES; i++) {

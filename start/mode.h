@@ -7,9 +7,7 @@ class Mode {
       : index(index_in), 
         exit_index(exit_index_in),
         dividers(dividers_in),
-        stick_position(0) {
-          stick_position = dividers_in / 2;
-        }
+        stick_position(0) {}
 
     int get_index() const {
       return index;
