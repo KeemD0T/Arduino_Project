@@ -87,7 +87,7 @@ class GameBase : public Mode {
         matrix.setTextColor(RAINBOW[4].to_333());
         matrix.print("    E");
 
-        matrix.setTextColor(RAINBOW[5].to_333());
+        matrix.setTextColor(WHITE.to_333());
         matrix.print(score);
 
       }

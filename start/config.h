@@ -73,7 +73,7 @@ Screen matrix(wideScreen);
 // Constants: Gamebase
   const int ANIMATION_TIME = 3000;
   const int ANIMATION_FRAMES = ANIMATION_TIME / FRAME_DELAY;
-  const int RAINBOW_SPEED = 3;
+  const int NUM_COLORS_RAINBOW = 5;
 
 // Constants: Engine
   const int NUM_GAMES = 2;
@@ -84,7 +84,6 @@ Screen matrix(wideScreen);
 
 // Constants: Helper
   const int STANDARD_SIZE = 1;
-  const int NUM_COLORS_RAINBOW = 6;
 
 // // define the wiring of the inputs
 // const int POTENTIOMETER_PIN_NUMBER = 5;

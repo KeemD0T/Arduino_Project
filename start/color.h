@@ -25,7 +25,7 @@ class Color {
 // color constants
   const Color BLACK(0, 0, 0);
   const Color RED(4, 0, 0);
-  const Color ROSE(3, 2, 2);
+  const Color ROSE(4, 1, 1);
   const Color DARK_RED(2, 0, 0);
   const Color ORANGE(6, 1, 0);
   const Color YELLOW(4, 3, 0);
@@ -40,6 +40,6 @@ class Color {
   const Color LIME(2, 4, 0);
   const Color AQUA(0, 4, 4);
   const Color GRAY(2, 2, 2);
-  const Color RAINBOW[NUM_COLORS_RAINBOW] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
+  const Color RAINBOW[NUM_COLORS_RAINBOW] = {RED, YELLOW, GREEN, BLUE, PURPLE};
   const Color DEFAULT_INVADER_PLAYER_COLOR = WHITE;
 

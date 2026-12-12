@@ -150,16 +150,16 @@ class InvadersGame : public GameBase {
     void end_begin_next() {
       if (score >= 500) {
         if (score < 1000) {
-          player.set_color(PURPLE);
+          player.set_color(ROSE);
         }
         else if (score < 1500) {
-          player.set_color(GREEN);
+          player.set_color(LIME);
         }
         else if (score < 2000) {
           player.set_color(AQUA);
         }
         else if (score < 2500) {
-          player.set_color(BLUE);
+          player.set_color(LIGHT_PURPLE);
         }
         else if (score < 3000) {
           player.set_color(ORANGE);
