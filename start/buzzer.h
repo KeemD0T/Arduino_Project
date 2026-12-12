@@ -26,7 +26,7 @@ class Buzzer {
 
         for (uint8_t i = 0; i < 6; i++) {
         // int t = 50 - (t * 7);
-        tone(BUZZER_PIN_NUMBER, 7000 - (i * 1000), 15);
+        tone(pin, 7000 - (i * 1000), 15);
   }
 
     }
