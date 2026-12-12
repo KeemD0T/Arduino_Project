@@ -32,6 +32,21 @@ class Buzzer {
 
     }
 
+        void ascending_pew(uint16_t start_freq, uint8_t step_delay) {
+
+        int start_time = millis(); // FIXME - NEEDS DIFF DATA TYPE OR THIS FINE?
+        int last_time = start_time;
+        uint8_t i = 0;
+        tone(pin, start_freq, step_delay * .18);
+        while (millis() < start_time + (STEPS * step_delay)) {
+          if (millis() > last_time + step_delay) {
+            tone(pin, start_freq + (i * (.18 * start_freq)), step_delay);
+            last_time = millis();
+          }
+        }
+
+    }
+
 
   
   private:

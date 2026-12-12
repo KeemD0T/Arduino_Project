@@ -14,6 +14,9 @@ class FlappyGame : public GameBase {
   
     void act() override {
       player.flap();
+
+      //buzzer noise
+      buzzer.ascending_pew(3500, 18);
     }
 
     void tick(int frame_in) override {
