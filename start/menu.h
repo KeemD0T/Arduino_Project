@@ -5,49 +5,50 @@
 
 class Menu : public Mode {
   public:
+    //CONSTRUCTOR
     Menu() :
-      Mode(MAIN_MENU_INDEX, 0, 1, FRAME_RATE_MENU),
+      Mode(MAIN_MENU_INDEX),
       selected(false) {}
       
     void erase() override {
-      if (stick_position == 0) {
-        invaders_icon.inactive();
+      if (stickPosition == INDEX_INVADERS) {
+        invadersIcon.inactive();
       }
       else {
-        flappy_icon.inactive();
+        flappyIcon.inactive();
       }
     
     }
 
     void draw() override {
-      if (stick_position == 0) {
-        invaders_icon.active();
+      if (stickPosition == INDEX_INVADERS) {
+        invadersIcon.active();
       }
       else {
-        flappy_icon.active();
+        flappyIcon.active();
       }
     }
 
-    void end_begin() override {
-      invaders_icon.inactive();
-      flappy_icon.inactive();
+    void endBegin() override {
+      invadersIcon.inactive();
+      flappyIcon.inactive();
     }
 
-    bool start_exit() override {
+    bool startExit() override {
       return selected;
     }
 
-    void end_exit() override {
+    void endExit() override {
       selected = false;
     }
 
     void act() override {
       selected = true;
-      exit_index = stick_position;
+      exitIndex = stickPosition;
     }
 
   private:
     bool selected;
 };
 
-Menu main_menu; 
+Menu menu; 

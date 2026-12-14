@@ -40,6 +40,6 @@ class Color {
   const Color LIME(2, 4, 0);
   const Color AQUA(0, 4, 4);
   const Color GRAY(2, 2, 2);
-  const Color RAINBOW[NUM_COLORS_RAINBOW] = {RED, YELLOW, GREEN, BLUE, PURPLE};
-  const Color DEFAULT_INVADER_PLAYER_COLOR = WHITE;
+  
+  const Color INVADER_PLAYER_COLOR_DEFAULT = WHITE;
 

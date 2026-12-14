@@ -4,9 +4,9 @@
 #include "invadersicon.h"
 #include "flappyicon.h"
 
-InvadersGame invaders_game;
-FlappyGame flappy_game;
+InvadersGame invadersGame;
+FlappyGame flappyGame;
 
-InvadersIcon invaders_icon;
-FlappyIcon flappy_icon;
+InvadersIcon invadersIcon;
+FlappyIcon flappyIcon;
 

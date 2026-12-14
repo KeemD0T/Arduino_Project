@@ -2,70 +2,67 @@
 
 class InvadersPlayer{
    public:
-    InvadersPlayer() :
-      color(DEFAULT_INVADER_PLAYER_COLOR),
-      hit(false),
-      eliminated_all(false) {}
+    //CONSTRUCTOR
+      InvadersPlayer() :
+        color(DEFAULT_INVADER_PLAYER_COLOR),
+        isHit(false),
+        eliminatedAll(false) {}
     
-    // getters
+    //GET/SET
+      Color getColor() const {
+        return color;
+      }
 
-    void set_color(Color color_in) {
-      color = color_in;
-    }
+      void setColor(Color colorIn) {
+        color = colorIn;
+      }
 
-    Color get_color() {
-      return color;
-    }
+      bool gotHit() const {
+        return hit;
+      }
 
-    bool got_hit() const {
-      return hit;
-    }
+      void becomesHit() {
+        hit = true;
+      }
 
-    void becomes_hit() {
-      hit = true;
-    }
+      bool hasWon() const {
+        return eliminatedAll;
+      }
 
-    void has_won() {
-      eliminated_all = true;
-    }
+      void wins() {
+        eliminatedAll = true;
+      }
 
-    bool won() {
-      return eliminated_all;
-    }
-    
-    // draws the Player
-    // calls: draw_with_rgb
-    void draw(int x_in) {
-      draw_with_rgb(color, x_in);
-    }
-    
-    // draws black where the Player used to be
-    // calls: draw_with_rgb
-    void erase(int x_in) {
-      draw_with_rgb(BLACK, x_in);
-    }
+      void initialize() {
+        color = DEFAULT_INVADER_PLAYER_COLOR;
+        hit = false;
+        eliminated_all = false;
+      }
 
-    void next() {
-      hit = false;
-      eliminated_all = false;
-    }
+      void next() {
+        hit = false;
+        eliminated_all = false;
+      }
 
-    void initialize() {
-      color = DEFAULT_INVADER_PLAYER_COLOR;
-      hit = false;
-      eliminated_all = false;
-    }
+    //ERASE/DRAW
+      void erase(int x_in) {
+        drawWithRGB(BLACK, x_in);
+      }
+
+      void draw(int xIn) {
+        drawWithRGB(color, xIn);
+      }
 
   private:
+    Color color;
     bool hit;
     bool eliminated_all;
-    Color color;
-    
-    // draws the player
-    void draw_with_rgb(Color color_in, int x_in) {
-      matrix.drawPixel(x_in, PLAYER_HEIGHT - 1, color_in.to_333());
-      matrix.drawPixel(x_in, PLAYER_HEIGHT, color_in.to_333());
-      matrix.drawPixel(x_in + 1, PLAYER_HEIGHT, color_in.to_333());
-      matrix.drawPixel(x_in - 1, PLAYER_HEIGHT, color_in.to_333());
-    }
+
+    //DRAWS PLAYER WITH COLORIN AT XIN
+      void drawWithRGB(Color colorIn, int xIn) {
+        matrix.drawPixel(xIn, PLAYER_HEIGHT - 1, colorIn.to_333());
+        matrix.drawPixel(xIn, PLAYER_HEIGHT, colorIn.to_333());
+        matrix.drawPixel(xIn + 1, PLAYER_HEIGHT, colorIn.to_333());
+        matrix.drawPixel(xIn - 1, PLAYER_HEIGHT, colorIn.to_333());
+      }
 };

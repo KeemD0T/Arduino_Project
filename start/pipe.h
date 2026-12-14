@@ -3,52 +3,42 @@
 
 class Pipe {
   public:
-    Pipe() :
-      x(0),
-      y(0),
-      gap(0),
-      color(WHITE) {}
+    //CONSTRUCTOR
+      Pipe() :
+        x(START_PIPE_X),
+        y(PIPE_DISTANCE),
+        gap(MIN_GAP),
+        color() {}
 
-    void erase() {
-      draw_with_rgb(BLACK);
-    }
+    //GET/SET
+      uint8_t getX() const {
+        return x;
+      }
 
-    void draw() {
-      draw_with_rgb(color);
-    }
+      void move() {
+        x--;
+      }
 
-    void move() {
-      x--;
-    }
+      uint8_t getY() const {
+        return y;
+      }
 
-    int get_x() const {
-      return x;
-    }
+      uint8_t getGap() const {
+        return gap;
+      }
 
-    int get_y() const {
-      return y;
-    }
+      void setGap(uint8_t gapIn) {
+        gap = inRange(gapIn);
+      }
 
-    int get_gap() const {
-      return gap;
-    }
-
-    bool is_off_screen() const {
-      return x == -1;
-    }
-
-    void initialize(int y_in) {
+    void initialize(uint8_t yIn) {
       x = START_PIPE_X;
-      y = y_in;
-      randomize_color();
+      y = yIn;
+      randomizeColor();
     }   
 
-    void set_gap(int gap_in) {
-       gap = in_range(gap_in);
-    }
-
-    void randomize_color() {
-      int i = random(0, NUM_PIPE_COLORS);
+    void randomizeColor() {
+      uint8_t i = random(0, NUM_PIPE_COLORS);
 
       if (i == 0) {
         color = GREEN;
@@ -74,42 +64,56 @@ class Pipe {
 
     }
 
+    void erase() {
+      drawWithRGB(BLACK);
+    }
+
+    void draw() {
+      drawWithRGB(color);
+    }
+
+    bool isOffScreen() const {
+      return x == 0;
+    }
+
   private:
-    int y;
+    uint8_t y;
     int x;
-    int gap;
+    uint8_t gap;
     Color color;
 
-    void draw_with_rgb(Color color_in) {
-      for (int col = x; col > x - PIPE_WIDTH; col--) {
-        matrix.drawPixel(col, y, color_in.to_333());
+    //DRAWS PIPE
+      void drawWithRGB(Color colorIn) {
+        for (int col = x; col > x - PIPE_WIDTH; col--) {
+          matrix.drawPixel(col, y, color_in.to_333());
+        }
+        
+        for (int row = 0; row < y; row++) {
+          for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
+            matrix.drawPixel(col, row, color_in.to_333());
+          }
+        }
+
+        for (int col = x; col > x - PIPE_WIDTH; col--) {
+          matrix.drawPixel(col, y + gap + 1, color_in.to_333());
+        }
+
+        for (int row = y + gap + 1; row < SCREEN_HEIGHT; row++) {
+          for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
+            matrix.drawPixel(col, row, color_in.to_333());
+          }
+        }
+
       }
-      
-      for (int row = 0; row < y; row++) {
-        for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
-          matrix.drawPixel(col, row, color_in.to_333());
+
+    //ENSURES GAP IS SMALL ENOUGH
+      uint8_t inRange(uint8_t gapIn) {
+        if (y + gap_in > SCREEN_HEIGHT - PIPE_DISTANCE - 1) {
+          return SCREEN_HEIGHT - PIPE_DISTANCE - y - 1;
+        }
+        else {
+          return gapIn;
         }
       }
-
-      for (int col = x; col > x - PIPE_WIDTH; col--) {
-        matrix.drawPixel(col, y + gap + 1, color_in.to_333());
-      }
-
-      for (int row = y + gap + 1; row < SCREEN_HEIGHT; row++) {
-        for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
-          matrix.drawPixel(col, row, color_in.to_333());
-        }
-      }
-
-    }
-
-    int in_range(int gap_in) {
-      if (y + gap_in > SCREEN_HEIGHT - PIPE_DISTANCE - 1) {
-        return SCREEN_HEIGHT - PIPE_DISTANCE - y - 1;
-      }
-      else {
-        return gap_in;
-      }
-    }
 
 };

@@ -3,9 +3,6 @@
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
 
-
-
-
 class Screen : public Adafruit_GFX {
   public:
     Screen(RGBmatrixPanel &widePanel) : Adafruit_GFX(32, 32), panel(widePanel) {

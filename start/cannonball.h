@@ -1,6 +1,3 @@
-// #include <gamma.h>
-// #include <RGBmatrixPanel.h>
-// #include <Adafruit_GFX.h>
 #pragma once
 #include "config.h"
 #include "color.h"
@@ -23,18 +20,18 @@ class CannonBall {
     }
     
     // getters
-    int get_x() const {
+    int getX() const {
       return x;
     }
-    int get_y() const {
+    int getY() const {
       return y;
     }
 
-    bool has_been_stopped() const {
+    bool hasBeenStopped() const {
       return y <= 0 || hit;
     }
 
-    bool is_in_air() const {
+    bool isInAir() const {
       return fired;
     }
 

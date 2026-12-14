@@ -3,57 +3,56 @@
 
 class Stick {
   public:
-    Stick() 
-      : dividers(1),
-        value(0) {}
+    //CONSTRUCTOR
+      Stick() :
+        spaces(SPACES_DEFAULT),
+        value(VALUE_DEFAULT) {}
     
-    //E: returns the numerical position of the scroll wheel, corrected for jitter
-    int initially_moves_to(int value_in) {
-      int new_space = value_in * (dividers + 1) / MAX_POTENTIOMETER_VALUE;
+    //INITIALIZES POSITION
+      uint8_t initialize(uint16_t valueIn) {
+        uint8_t newSpace = valueIn * spaces / MAX_POTENTIOMETER_VALUE;
 
-      if (new_space < 0) {
-        new_space = 0;
-      }
-      else if (new_space > dividers) {
-        new_space = dividers;
-      }
+        newSpace = inRange(newSpace);
 
-      value = value_in;
-      return new_space;
+        value = valueIn;
+        return newSpace;
 
-    }
-
-    int moves_to(int value_in) {
-      int old_space = value * (dividers + 1) / MAX_POTENTIOMETER_VALUE;
-      int new_space = value_in * (dividers + 1) / MAX_POTENTIOMETER_VALUE;
-
-      if (old_space == new_space) {
-        new_space = STICK_DID_NOT_MOVE;
-      }      
-      else if (abs(value_in - value) > JITTER_DEADZONE) {
-        if (new_space < 0) {
-          new_space = 0;
-        }
-        else if (new_space > dividers) {
-          new_space = dividers;
-        }
-      }
-      else {
-        new_space = STICK_DID_NOT_MOVE;
       }
 
-      value = value_in;
-      return new_space;
+    //UPDATES POSITION AFTER INITIALIZATION
+      uint8_t movesTo(uint16_t valueIn) {
+        uint8_t oldSpace = value * spaces / MAX_POTENTIOMETER_VALUE;
+        uint8_t newSpace = valueIn * spaces / MAX_POTENTIOMETER_VALUE;
 
-    }
+        newSpace = inRange(newSpace);
 
-    void set_dividers(int dividers_in) {
-      dividers = dividers_in;
-    }
+        if (oldSpace == newSpace || (abs(valueIn - value) <= JITTER_DEADZONE)) {
+          newSpace = noStickMovement;
+        }      
+
+        value = valueIn;
+        return newSpace;
+
+      }
+
+    //SET
+      void setSpaces(uint8_t spacesIn) {
+        spaces = spacesIn;
+      }
 
   private:
-    // num of "walls", num of spaces - 1
-    int dividers; 
-    // potentiometer value
-    int value;
+    uint8_t spaces; 
+    uint16_t value;
+
+    uint8_t inRange(uint8_t spaceIn) {
+      if (spaceIn < SPACE_DEFAULT) {
+        return SPACE_DEFAULT;
+      }
+      else if (spaceIn >= spaces) {
+        return spaces - 1;
+      }
+      else {
+        return spaceIn;
+      }
+    }
 };

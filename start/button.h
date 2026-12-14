@@ -9,39 +9,39 @@ class Button {
       unlocked = true;
     }
 
-    bool is_active() {
+    bool isActive() const {
       return active;
     }
 
-    bool is_pressed() {
+    bool isPressed() const {
       return pressed;
     }
 
-    bool is_unlocked() {
+    bool isUnlocked() const {
       return unlocked;
     }
 
-    void becomes_active() {
+    void becomesActive() {
       active = true;
     }
 
-    void becomes_inactive() {
+    void becomesInactive() {
       active = false;
     }
 
-    void becomes_pressed() {
+    void becomesPressed() {
       pressed = true;
     }
 
-   void becomes_unpressed() {
+   void becomesUnpressed() {
     pressed = false;
    }
 
-   void becomes_unlocked() {
+   void becomesUnlocked() {
       unlocked = true;
    }
 
-   void becomes_locked() {
+   void becomesLocked() {
     unlocked = false;
    }
 

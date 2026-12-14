@@ -3,10 +3,12 @@
 
 class Icon {
   public:
-    Icon() {}
+    //CONSTRUCTOR
+      Icon() {}
 
-    virtual void active() {}
+    //VIRTUAL
+      virtual void active() {}
 
-    virtual void inactive() {}
+      virtual void inactive() {}
 
 };

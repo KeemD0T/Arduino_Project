@@ -1,112 +1,110 @@
 #pragma once
 #include "icon.h"
 #include "mode.h"
-#include "helpers.h"
 
 class GameBase : public Mode {
   public:
-    GameBase(int live_in, int index_in, int exit_index_in, int dividers_in, int frame_rate_in) :
-      Mode(index_in, exit_index_in, dividers_in, frame_rate_in),
-      score(0), 
-      lives(live_in),
-      max_lives(live_in),
-      level(1) {}
-   
-    int get_score() const {
-      return score;
-    }
+    //CONSTRUCTOR
+      GameBase(uint8_t liveIn) :
+        Mode(MAIN_MENU_INDEX),
+        score(SCORE_DEFAULT), 
+        lives(liveIn),
+        maxLives(liveIn),
+        level(LEVEL_DEFAULT) {}
 
-    void add_score(int score_in) {
-      score += score_in;
-    }
+    //GET/SET
+      unsigned long getScore() const {
+        return score;
+      }
 
-    void lose_score(int score_in) {
-      if (score >= score_in) {
-        score -= score_in;
+      void addScore(unsigned long scoreIn) {
+        score += scoreIn;
       }
-      else {
-        score = 0;
+
+      void loseScore(unsigned long scoreIn) {
+        if (score >= score_in) {
+          score -= score_in;
+        }
+        else {
+          score = SCORE_DEFAULT;
+        }
       }
-    }
     
-    void lose_life() {
-      lives--;
-    }
-
-    void level_up() {
-      level++;
-    }
-
-    void erase_score() {
-      score = 0;
-    }
-
-    void initialize() {
-      lives = max_lives;
-      level = 1;
-      erase_score();
-    }
-
-    bool start_exit() override {
-      return lives == 0;
-    }
-
-    bool exit_transition_ended(int frame_in) override {
-      if (frame_in == 0) {
-        matrix.fillScreen(BLACK.to_333());
-        reset_cursor(); 
-        matrix.setTextColor(ORANGE.to_333());
-        matrix.setTextSize(STANDARD_SIZE);
-        matrix.print("GAME ");
-        matrix.print("OVER");
-      }
-      else if (frame_in < ANIMATION_FRAMES) {
-        // waiting
-      }
-      else if (frame_in == ANIMATION_FRAMES) {
-        matrix.fillScreen(BLACK.to_333());
-        matrix.setTextSize(STANDARD_SIZE);
-
-        reset_cursor();
-        matrix.setTextColor(RAINBOW[0].to_333());
-        matrix.print("S");
-
-        reset_cursor();
-        matrix.setTextColor(RAINBOW[1].to_333());
-        matrix.print(" C");
-
-        reset_cursor();
-        matrix.setTextColor(RAINBOW[2].to_333());
-        matrix.print("  O");
-
-        reset_cursor();
-        matrix.setTextColor(RAINBOW[3].to_333());
-        matrix.print("   R");
-
-        reset_cursor();
-        matrix.setTextColor(RAINBOW[4].to_333());
-        matrix.print("    E");
-
-        matrix.setTextColor(WHITE.to_333());
-        matrix.print(score);
-
-      }
-      else if ( frame_in < 2 * ANIMATION_FRAMES ) {
-        //waiting
-      }
-      else {
-        return true;
+      void loseLife() {
+        lives--;
       }
 
-      return false;
+      void levelUp() {
+        level++;
+      }
 
-    }
+      void initialize() {
+        lives = maxLives;
+        level = 1;
+        score = SCORE_DEFAULT;
+      }
+
+    //VIRTUAL
+      bool startExit() override {
+        return lives == 0;
+      }
+
+      bool hasTransitionEndedExit(unsigned long frameIn) override {
+        if (frameIn == FRAME_DEFAULT + 1) {
+          matrix.fillScreen(BLACK.to_333());
+          matrix.setCursor(0,0);
+          matrix.setTextColor(ORANGE.to_333());
+          matrix.setTextSize(STANDARD_SIZE);
+          matrix.print("GAME ");
+          matrix.print("OVER");
+        }
+        else if (frameIn <= animationFrames) {
+          //WAITING
+        }
+        else if (frameIn == animationFrames + 1) {
+          matrix.fillScreen(BLACK.to_333());
+          matrix.setTextSize(STANDARD_SIZE);
+
+          matrix.setCursor(0,0);
+          matrix.setTextColor(BLUE.to_333());
+          matrix.print("S");
+
+          matrix.setCursor(0,0);
+          matrix.setTextColor(YELLOW.to_333());
+          matrix.print(" C");
+
+          matrix.setCursor(0,0);
+          matrix.setTextColor(BLUE.to_333());
+          matrix.print("  O");
+
+          matrix.setCursor(0,0);
+          matrix.setTextColor(YELLOW.to_333());
+          matrix.print("   R");
+
+          matrix.setCursor(0,0);
+          matrix.setTextColor(BLUE.to_333());
+          matrix.print("    E");
+
+          matrix.setTextColor(WHITE.to_333());
+          matrix.print(score);
+
+        }
+        else if (frameIn <= 2 * animationFrames) {
+          //WAITING
+        }
+        else {
+          return true;
+        }
+
+        return false;
+
+      }
 
   protected:
-    int score;
-    int lives;
-    int max_lives;
-    int level;
+    unsigned long score;
+    uint8_t lives;
+    uint8_t max_lives;
+    uint8_t level;
     
 };
 

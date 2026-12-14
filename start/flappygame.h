@@ -8,7 +8,7 @@
 class FlappyGame : public GameBase {
   public:
   FlappyGame() :
-    GameBase(1, 1, MAIN_MENU_INDEX, 0, FRAME_RATE_FLAPPY),
+    GameBase(LIVES_FLAPPY),
     player(), 
     pipe() {}
   
@@ -16,21 +16,21 @@ class FlappyGame : public GameBase {
       player.flap();
     }
 
-    void tick(int frame_in) override {
+    void tick(unsigned long frame_in) override {
 
-      if (frame_in % FALL_MOVE == FALL_MOVE - 1 ) {
-        if (!player.did_flap()) {
+      if (frame_in % FALL_MOVE == 0 ) {
+        if (!player.didFlap()) {
           player.fall();
         }
       }
 
-      if (frame_in % PIPE_MOVE == PIPE_MOVE - 1) {
+      if (frame_in % PIPE_MOVE == 0) {
         pipe.erase();
 
-        if (pipe.is_off_screen()) {
+        if (pipe.isOffScreen()) {
           add_score(100);
           pipe.initialize(random(PIPE_DISTANCE, SCREEN_HEIGHT - (PIPE_DISTANCE + MIN_GAP)));
-          pipe.set_gap(random(MIN_GAP, MAX_GAP + 1));
+          pipe.setGap(random(MIN_GAP, MAX_GAP + 1));
         }
         else {
           pipe.move();
@@ -43,38 +43,38 @@ class FlappyGame : public GameBase {
       player.move();
       player.draw();
 
-      int bird_height_collision;
+      uint8_t heightCollisionBird;
 
-      if (player.is_at_rest()) {
-        bird_height_collision = BIRD_HEIGHT;
+      if (player.isAtRest()) {
+        heightCollisionBird = BIRD_HEIGHT;
       }
       else {
-        bird_height_collision = BIRD_HEIGHT_MOT;
+        heightCollisionBird = BIRD_HEIGHT_MOT;
       }
 
-      player.reset_flap();
+      player.resetFlap();
 
-      for (int row = player.get_y(); row < player.get_y() + bird_height_collision; row++) {
-        for (int col = BIRD_X; col < BIRD_X + BIRD_WIDTH; col++) {
-          if (is_in_range(col, row)) {
-            lose_life();
+      for (uint8_t row = player.getY(); row < player.getY() + heightCollisionBird; row++) {
+        for (uint8_t col = BIRD_X; col < BIRD_X + BIRD_WIDTH; col++) {
+          if (isInRange(col, row)) {
+            loseLife();
             return;
           }
         }
       }
 
-      if (player.get_y() > SCREEN_HEIGHT - BIRD_HEIGHT) {
-        lose_life();
+      if (player.getY() > SCREEN_HEIGHT - BIRD_HEIGHT) {
+        loseLife();
       } 
     
     }
 
-    bool begin_transition_ended(int frame_in) override {
-      if (frame_in == 0) {
+    bool hasTransitionEndedBegin(int frame_in) override {
+      if (frame_in == FRAME_DEFAULT + 1) {
         player.draw();
         return false;
       }
-      else if (frame_in < ANIMATION_FRAMES / 2) {
+      else if (frame_in <= animationFrames / 2) {
         return false;
       }
       else {
@@ -82,10 +82,10 @@ class FlappyGame : public GameBase {
       }
     }
 
-    void end_begin() override {
+    void endBegin() override {
       player.draw();
       pipe.initialize(random(PIPE_DISTANCE, SCREEN_HEIGHT - (PIPE_DISTANCE + MIN_GAP)));
-      pipe.set_gap(random(MIN_GAP, MAX_GAP + 1));
+      pipe.setGap(random(MIN_GAP, MAX_GAP + 1));
       pipe.draw();
     }
 

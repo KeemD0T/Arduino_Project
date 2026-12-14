@@ -12,304 +12,314 @@ class Engine {
 
   public:
     Engine() 
-      : index(MAIN_MENU_INDEX),
-        time(0),
-        last_time(0),
-        frame(DEFAULT_START_FRAME),
-        loading_begin(true),
-        loading_next(false),
-        loading_exit(false) {}
+      : index(INDEX_DEFAULT),
+        time(TIME_DEFAULT),
+        lastTime(TIME_DEFAULT),
+        frame(FRAME_DEFAULT),
+        loadingBegin(true),
+        loadingNext(false),
+        loadingExit(false) {}
 
-    void update(int potentiometer_value, bool button_pressed) {
+    void update(uint16_t potentiometerValue, bool buttonPressed) {
 
       // get current time after mode changed
       time = millis();
 
       // updating if button pressed during time in between frames
-      if (button_pressed) {
-        button.becomes_pressed();
+      if (buttonPressed) {
+        button.becomesPressed();
       }
 
       // updating the frame
-      if (time >= last_time + global_frame_rate) {
-        last_time = time;
+      if (time >= lastTime + frameTime) {
+        lastTime = time;
         frame++;
 
-        if (loading_begin) {
+        if (loadingBegin) {
 
-          bool begin_transition_ended;
+          bool hasTransitionEndedBegin;
 
-          if (index == 0) {
-            begin_transition_ended = invaders_game.begin_transition_ended(frame);
+          if (index == INDEX_INVADERS) {
+            hasTransitionEndedBegin = invaders_game.hasTransitionEndedBegin(frame);
           }
-          else if (index == 1) {
-            begin_transition_ended = flappy_game.begin_transition_ended(frame);
+          else if (index == INDEX_FLAPPY) {
+            hasTransitionEndedBegin = flappy_game.hasTransitionEndedBegin(frame);
           }
           else {
-            begin_transition_ended = main_menu.begin_transition_ended(frame);
+            hasTransitionEndedBegin = main_menu.hasTransitionEndedBegin(frame);
           }
 
-          if (begin_transition_ended) {
+          if (hasTransitionEndedBegin) {
 
             matrix.fillScreen(BLACK.to_333());
 
-            if (index == 0) {
-              invaders_game.end_begin();
-              stick.set_dividers(invaders_game.get_dividers());
-              initially_moving(potentiometer_value);
-              global_frame_rate = FRAME_RATE_INVADERS;
+            if (index == INDEX_INVADERS) {
+              invadersGame.endBegin();
+              stick.setDividers(DIVIDERS_INVADERS);
+              stick_did_not_move = DIVIDERS_INVADERS + 1;
+              initializePosition(potentiometerValue);
+              frameTime = FRAME_TIME_INVADERS;
             }
-            else if (index == 1) {
-              flappy_game.end_begin();
-              stick.set_dividers(flappy_game.get_dividers());
-              initially_moving(potentiometer_value);
-              global_frame_rate = FRAME_RATE_FLAPPY;
+            else if (index == INDEX_FLAPPY) {
+              flappyGame.endBegin();
+              stick.setDividers(DIVIDERS_FLAPPY);
+              stick_did_not_move = DIVIDERS_FLAPPY + 1;
+              initializePosition(potentiometerValue);
+              frameTime = FRAME_TIME_INVADERS;
             }
             else {
-              main_menu.end_begin();
-              stick.set_dividers(main_menu.get_dividers());
-              initially_moving(potentiometer_value);
-              global_frame_rate = FRAME_RATE_MENU;
+              menu.endBegin();
+              stick.setDividers(DIVIDERS_MENU);
+              stick_did_not_move = DIVIDERS_MENU + 1;
+              initializePosition(potentiometerValue);
+              frameTime = FRAME_TIME_MENU;
             }
 
-            ANIMATION_FRAMES = ANIMATION_TIME / global_frame_rate;
+            animation_frames = ANIMATION_TIME / frame_time;
 
-            button.becomes_unlocked();
-            button.becomes_unpressed();
-            frame = DEFAULT_START_FRAME;
-            loading_begin = false;
+            button.becomesUnlocked();
+            button.becomesUnpressed();
+            frame = FRAME_DEFAULT;
+            loadingBegin = false;
 
           }
+
         }
-        else if (loading_next) {
+        else if (loadingNext) {
 
-          bool next_transition_ended;
+          bool hasTransitionEndedNext;
 
-          if (index == 0) {
-            next_transition_ended = invaders_game.next_transition_ended(frame);
+          if (index == INDEX_INVADERS) {
+            hasTransitionEndedNext = invadersGame.hasTransitionEndedNext(frame);
           }
-          else if (index == 1) {
-            next_transition_ended = flappy_game.next_transition_ended(frame);
+          else if (index == INDEX_FLAPPY) {
+            hasTransitionEndedNext = flappyGame.hasTransitionEndedNext(frame);
           }
           else {
-            next_transition_ended = main_menu.next_transition_ended(frame);
+            hasTransitionEndedNext = menu.hasTransitionEndedNext(frame);
           }
 
-          if (next_transition_ended) {
+          if (hasTransitionEndedNext) {
 
              matrix.fillScreen(BLACK.to_333());
 
-            if (index == 0) {
-              invaders_game.end_next();
-              initially_moving(potentiometer_value);
+            if (index == INDEX_INVADERS) {
+              invadersGame.endNext();
+              initializePosition(potentiometerValue);
             }
-            else if (index == 1) {
-              flappy_game.end_next();
-              initially_moving(potentiometer_value);
+            else if (index == INDEX_FLAPPY) {
+              flappyGame.endNext();
+              initializePosition(potentiometerValue);
             }
             else {
-              main_menu.end_next();
-              initially_moving(potentiometer_value);
+              menu.endNext();
+              initializePosition(potentiometerValue);
             }
 
-            button.becomes_unlocked();
-            button.becomes_unpressed();
-            frame = DEFAULT_START_FRAME;
-            loading_next = false;
+            button.becomesUnlocked();
+            button.becomesUnpressed();
+            frame = FRAME_DEFAULT;
+            loadingNext = false;
 
           }
         }
 
-        else if (loading_exit) {
+        else if (loadingExit) {
 
-          bool exit_transition_ended;
+          bool hasTransitionEndedExit;
 
-          if (index == 0) {
-            exit_transition_ended = invaders_game.exit_transition_ended(frame);
+          if (index == INDEX_INVADERS) {
+            hasTransitionEndedExit = invaders_game.hasTransitionEndedExit(frame);
           }
-          else if (index == 1) {
-            exit_transition_ended = flappy_game.exit_transition_ended(frame);
+          else if (index == INDEX_FLAPPY) {
+            hasTransitionEndedExit = flappy_game.hasTransitionEndedExit(frame);
           }
           else {
-            exit_transition_ended = main_menu.exit_transition_ended(frame);
+            hasTransitionEndedExit = main_menu.hasTransitionEndedExit(frame);
           }
 
-          if (exit_transition_ended) {
+          if (hasTransitionEndedExit) {
 
-            if (index == 0) {
-              invaders_game.end_exit();
-              index = invaders_game.get_exit_index();
+            matrix.fillScreen(BLACK.to_333());
+
+            if (index == INDEX_INVADERS) {
+              invadersGame.endExit();
+              index = INDEX_INVADERS;
             }
-            else if (index == 1) {
-              flappy_game.end_exit();
-              index = flappy_game.get_exit_index();
+            else if (index == INDEX_FLAPPY) {
+              flappyGame.endExit();
+              index = INDEX_FLAPPY;
             }
             else {
-              main_menu.end_exit();
-              index = main_menu.get_exit_index();
+              menu.endExit();
+              index = INDEX_MENU;
             }
 
-            button.becomes_unlocked();
-            button.becomes_unpressed();
-            frame = DEFAULT_START_FRAME;
-            loading_exit = false;
-            loading_begin = true;
+            button.becomesUnlocked();
+            button.becomesUnpressed();
+
+            frame = FRAME_DEFAULT;
+            loadingExit = false;
+
+            loadingBegin = true;
+
           }
         }
 
         else {
 
-        bool start_next;
+          bool startNext;
 
-        if (index == 0) {
-          start_next = invaders_game.start_next();
-        }
-        else if (index == 1) {
-          start_next = flappy_game.start_next();
-        }
-        else {
-          start_next = main_menu.start_next();
-        }
+          if (index == INDEX_INVADERS) {
+            startNext = flappyGame.startNext();
+          }
+          else if (index == INDEX_FLAPPY) {
+            startNext = flappyGame.startNext();
+          }
+          else {
+            startNext = menu.startNext();
+          }
 
-        if (start_next) {
-          loading_begin = true;
-          frame = DEFAULT_START_FRAME;
-          matrix.fillScreen(BLACK.to_333());
-          return;
-        }
+          if (startNext) {
+            loadingNext = true;
+            frame = FRAME_DEFAULT;
+            matrix.fillScreen(BLACK.to_333());
+            return;
+          }
 
-        bool start_exit;
+          bool startExit;
 
-        if (index == 0) {
-          start_exit = invaders_game.start_exit();
-        }
-        else if (index == 1) {
-          start_exit = flappy_game.start_exit();
-        }
-        else {
-          start_exit = main_menu.start_exit();
-        }
+          if (index == INDEX_INVADERS) {
+            startExit = invadersGame.startExit();
+          }
+          else if (index == INDEX_FLAPPY) {
+            startExit = flappyGame.startExit();
+          }
+          else {
+            startExit = menu.startExit();
+          }
 
-        if (start_exit) {
-          loading_exit = true;
-          frame = DEFAULT_START_FRAME;
-          matrix.fillScreen(BLACK.to_333());
-          return;
-        }
-  
-        acting();
-        ticking(frame);
-        moving(potentiometer_value);
-        locking();
+          if (startExit) {
+            loadingExit = true;
+            frame = FRAME_DEFAULT;
+            matrix.fillScreen(BLACK.to_333());
+            return;
+          }
+    
+          updateButton();
+          updateFrame(frame);
+          updatePosition(potentiometerValue);
+          updateLock();
 
-        button.becomes_unpressed();
+          button.becomesUnpressed();
       
+        }
       }
     }
-  }
 
   private:
-    int index;
+    unsigned long index;
     unsigned long time;
-    unsigned long last_time;
+    unsigned long lastTime;
     unsigned long frame;
-    bool loading_begin;
-    bool loading_next;
-    bool loading_exit;
+    bool loadingBegin;
+    bool loadingNext;
+    bool loadingExit;
 
     Button button;
     Stick stick;
 
-    void ticking(int frame_in) {
-      if (index == 0) {
-        invaders_game.tick(frame_in);
+    void updateFrame(unsigned long frameIn) {
+      if (index == INDEX_INVADERS) {
+        invadersGame.tick(frameIn);
       }
-      else if (index == 1) {
-        flappy_game.tick(frame_in);
+      else if (index == INDEX_FLAPPY) {
+        flappyGame.tick(frameIn);
       }
       else {
-        main_menu.tick(frame_in);
+        menu.tick(frameIn);
       }
     }
 
-    void acting() {
-      if (button.is_pressed()) {
-        if (button.is_active()) {
-          button.becomes_inactive();
-          if (button.is_unlocked()) {
-            if (index == 0) {
-              invaders_game.act();
+    void updateButton() {
+      if (button.isPressed()) {
+        if (button.isActive()) {
+          button.becomesInactive();
+          if (button.isUnlocked()) {
+            if (index == INDEX_INVADERS) {
+              invadersGame.act();
             }
-            else if (index == 1) {
-              flappy_game.act();
+            else if (index == INDEX_FLAPPY) {
+              flappyGame.act();
             }
             else {
-              main_menu.act();
+              menu.act();
             }
           }
         }
       }
       else {
-        button.becomes_active();
+        button.becomesActive();
       }
     }
 
-    void moving(int potentiometer_value_in) {
-      int new_space_local = stick.moves_to(potentiometer_value_in);
+    void updatePosition(uint16_t potentiometerValueIn) {
+      uint8_t space = stick.movesTo(potentiometerValueIn);
 
-      if (new_space_local != STICK_DID_NOT_MOVE) {
-        if (index == 0) {
+      if (space != stick_did_not_move) {
+        if (index == INDEX_INVADERS) {
           invaders_game.erase();
-          invaders_game.set_stick_position(new_space_local);
+          invaders_game.setStickPosition(space);
           invaders_game.draw();
         }
-        else if (index == 1) {
+        else if (index == INDEX_FLAPPY) {
           flappy_game.erase();
-          flappy_game.set_stick_position(new_space_local);
+          flappy_game.setStickPosition(space);
           flappy_game.draw();
         }
         else {
           main_menu.erase();
-          main_menu.set_stick_position(new_space_local);
+          main_menu.setStickPosition(space);
           main_menu.draw();
         }
       }
     }
 
-    void initially_moving(int potentiometer_value_in) {
-      int new_space_local = stick.initially_moves_to(potentiometer_value_in);
-        if (index == 0) {
-          invaders_game.set_stick_position(new_space_local);
-          invaders_game.draw();
+    void initializePosition(uint16_t potentiometerValueIn) {
+      uint8_t space = stick.initialize(potentiometerValueIn);
+
+        if (index == INDEX_INVADERS) {
+          invadersGame.setStickPosition(space);
+          invadersGame.draw();
         }
-        else if (index == 1) {
-          flappy_game.set_stick_position(new_space_local);
-          flappy_game.draw();
+        else if (index == INDEX_FLAPPY) {
+          flappyGame.setStickPosition(space);
+          flappyGame.draw();
         }
         else {
-          main_menu.set_stick_position(new_space_local);
-          main_menu.draw();
+          menu.setStickPosition(space);
+          menu.draw();
         }
     }
 
-    void locking() {
+    void updateLock() {
       bool unlock;
 
-      if (index == 0) {
-        unlock = invaders_game.unlock();
+      if (index == INDEX_INVADERS) {
+        unlock = invadersGame.unlock();
       }
-      else if (index == 1) {
-        unlock = flappy_game.unlock();
+      else if (index == INDEX_FLAPPY) {
+        unlock = flappyGame.unlock();
       }
       else {
-        unlock = main_menu.unlock();
+        unlock = menu.unlock();
       }
 
       if (unlock) {
-        button.becomes_unlocked();
+        button.becomesUnlocked();
       }
       else {
-        button.becomes_locked();
+        button.becomesLocked();
       }
     }
 

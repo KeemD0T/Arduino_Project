@@ -3,106 +3,100 @@
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
 #include "screen.h"
-// #include "engine.h"
-// #include "menu.h"
-// #include "invadersgame.h"
-// #include "flappygame.h"
-// #include "dinosaurgame.h"
-// #include "icon.h"
 
-// // define the wiring of the LED screen
-// const uint8_t CLK  = 8;
-// const uint8_t LAT = A3;
-// const uint8_t OE = 9;
-// const uint8_t A = A0;
-// const uint8_t B = A1;
-// const uint8_t C = A2;
+//DEFINE THE WIRING OF THE LED SCREEN
+  #define CLK 11 // USE THIS ON ARDUINO MEGA
+  #define OE   9
+  #define LAT 10
+  #define A   A0
+  #define B   A1
+  #define C   A2
+  #define D   A3
 
-// define the wiring of the LED screen
-#define CLK 11 // USE THIS ON ARDUINO MEGA
-#define OE   9
-#define LAT 10
-#define A   A0
-#define B   A1
-#define C   A2
-#define D   A3
+//DEFINE THE WIRING OF THE INPUTS
+  const uint8_t POTENTIOMETER_PIN_NUMBER = 5;
+  const uint8_t BUTTON_PIN_NUMBER = 12;
 
-// global frame rate variable for engine
-  uint8_t FRAME_RATE_DEFAULT = 40;
-  const int FRAME_RATE_INVADERS = 25;
-  const int FRAME_RATE_FLAPPY = 50;
-  const int FRAME_RATE_MENU = 40;
-  uint8_t global_frame_rate = FRAME_RATE_DEFAULT;
-  const int ANIMATION_TIME = 3000;
-  int ANIMATION_FRAMES = ANIMATION_TIME / global_frame_rate;
+//RGB MATRIX PANEL AND SCREEN DECLARATIONS
+  RGBmatrixPanel wideScreen(A, B, C, D, CLK, LAT, OE, false, 64);
+  Screen matrix(wideScreen);
 
-// player constants:
+// ENGINE
+  const uint8_t NUM_GAMES = 2;
+  const uint8_t NUM_MENUS = 1;
+  const uint8_t NUM_MODES = NUM_GAMES + NUM_MENUS;
 
-  const int SCREEN_HEIGHT = 32;
-  const int SCREEN_WIDTH = 32;
+  const uint8_t INDEX_INVADERS = 0;
+  const uint8_t INDEX_FLAPPY = 1;
+  const uint8_t INDEX_MENU = NUM_GAMES;
 
-// stick constants:
-  const int STICK_DID_NOT_MOVE = -1;
-  const int MAX_POTENTIOMETER_VALUE = 1023;
-  const int JITTER_DEADZONE = 5;
+  const uint8_t INDEX_DEFAULT = INDEX_MENU;
 
-// Constants: Space Invaders
-  const int DID_NOT_HIT_INVADER = -1;
-  const int INVADER_MOVE = 20;
-  const int PLAYER_HEIGHT = SCREEN_HEIGHT - 1; 
-  const int NUM_ENEMIES = 16;
+// TIME
+  const uint8_t TIME_DEFAULT = 0;
+  const uint8_t FRAME_DEFAULT = 0;
 
-//   //declares global rgb matrix panel
-// RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+  const uint8_t FRAME_TIME_DEFAULT = 40;
+  const uint8_t FRAME_TIME_INVADERS = 25;
+  const uint8_t FRAME_TIME_FLAPPY = 50;
+  const uint8_t FRAME_TIME_MENU = 40;
 
-  //rgb matrix panel and screen declarations
-RGBmatrixPanel wideScreen(A, B, C, D, CLK, LAT, OE, false, 64);
-Screen matrix(wideScreen);
+  const uint16_t TIME_ANIMATION = 3000;
 
-// Constants: Flappy
-  const int BIRD_HEIGHT = 1;
-  const int BIRD_HEIGHT_MOT = 2;
-  const int BIRD_WIDTH = 2;
-  const int BIRD_X = 2;
-  const int FLAP_RATE = 2;
-  const int FALL_RATE = 1;
-  const int FALL_MOVE = 3;
-  const int PIPE_MOVE = 1;
-  const int PIPE_DISTANCE = 2;
-  const int MIN_GAP = 10;
-  const int MAX_GAP = SCREEN_HEIGHT - 2 * PIPE_DISTANCE; 
-  const int BIRD_START_HEIGHT = (SCREEN_HEIGHT - 1) / 2;
-  const int START_PIPE_X = 34;
-  const int PIPE_WIDTH = 4;
-  const int NUM_PIPE_COLORS = 7;
+  uint8_t frame_time = FRAME_TIME_DEFAULT;
+  uint16_t frames_animation = TIME_ANIMATION / FRAME_TIME_DEFAULT;
 
-// Constants: Gamebase
-  const int NUM_COLORS_RAINBOW = 5;
+// SCREEN
+  const uint8_t SCREEN_HEIGHT = 32;
+  const uint8_t SCREEN_WIDTH = 32;
+  const uint8_t STANDARD_SIZE = 1;
 
-// Constants: Engine
-  const int NUM_GAMES = 2;
-  const int NUM_MENUS = 1;
-  const int NUM_MODES = NUM_GAMES + NUM_MENUS;
-  const int MAIN_MENU_INDEX = 2;
-  const int DEFAULT_START_FRAME = -1;
+// STICK
+  uint16_t noStickMovement = 0;
+  const uint16_t MAX_POTENTIOMETER_VALUE = 1023;
+  const uint16_t VALUE_DEFAULT = 0;
+  const uint8_t JITTER_DEADZONE = 5;
 
-// Constants: Helper
-  const int STANDARD_SIZE = 1;
+  const uint8_t STICK_POSITION_DEFAULT = 0;
+  const uint8_t SPACE_DEFAULT = 0;
 
-// // define the wiring of the inputs
-// const int POTENTIOMETER_PIN_NUMBER = 5;
-// const int BUTTON_PIN_NUMBER = 10;
+  const uint8_t SPACES_DEFAULT = 1;
+  const uint8_t SPACES_INVADERS = SCREEN_WIDTH;
+  const uint8_t SPACES_FLAPPY = SPACES_DEFAULT;
+  const uint8_t SPACES_MAIN_MENU = NUM_GAMES;
 
-// define the wiring of the inputs
-  const int POTENTIOMETER_PIN_NUMBER = 5;
-  const int BUTTON_PIN_NUMBER = 12;
+// GAMEBASE
+  const uint8_t LEVEL_DEFAULT = 1;
+  const uint8_t SCORE_DEFAULT = 0;
 
+  const uint8_t LIVES_DEFAULT = 1;
+  const uint8_t LIVES_INVADERS = 3;
+  const uint8_t LIVES_FLAPPY = LIVES_DEFAULT;
 
-// global constant for the number of Invaders in the game
+// SPACE INVADERS
+  const uint8_t NUM_ENEMIES = 16;
+  const uint8_t DID_NOT_HIT_INVADER = NUM_ENEMIES;
+  const uint8_t INVADER_MOVE = 20;
+  const uint8_t PLAYER_HEIGHT = SCREEN_HEIGHT - 1; 
+  const uint8_t HAS_NO_STRENGTH = 0;
+  const uint16_t COLOR_CHANGE_PLAYER = 500;
 
-// declares avaialbility of a global variable that represents the LED screen
-//extern RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
-
+// FLAPPY
+  const uint8_t BIRD_HEIGHT = 1;
+  const uint8_t BIRD_HEIGHT_MOT = 2;
+  const uint8_t BIRD_WIDTH = 2;
+  const uint8_t BIRD_X = 2;
+  const uint8_t FLAP_RATE = 2;
+  const uint8_t FALL_RATE = 1;
+  const uint8_t FALL_MOVE = 3;
+  const uint8_t PIPE_MOVE = 1;
+  const uint8_t PIPE_DISTANCE = 2;
+  const uint8_t MIN_GAP = 10;
+  const uint8_t MAX_GAP = SCREEN_HEIGHT - 2 * PIPE_DISTANCE; 
+  const uint8_t BIRD_START_HEIGHT = (SCREEN_HEIGHT - 1) / 2;
+  const uint8_t PIPE_WIDTH = 4;
+  const uint8_t START_PIPE_X = (SCREEN_WIDTH - 1) + PIPE_WIDTH;
+  const uint8_t NUM_COLORS_PIPE = 7;
 
 
 

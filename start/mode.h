@@ -3,81 +3,64 @@
 
 class Mode {
   public:
-    Mode(int index_in, int exit_index_in, int dividers_in, int frame_rate_in)
-      : index(index_in), 
-        exit_index(exit_index_in),
-        dividers(dividers_in),
-        stick_position(0) {}
+    //CONSTRUCTOR
+      Mode(uint8_t exitIndexIn) :
+        exitIndex(exitIndexIn),
+        stickPosition(DEFAULT_STICK_POSITION) {}
 
-    int get_index() const {
-      return index;
-    }
+    //GET/SET
+      uint8_t getExitIndex() const {
+        return exitIndex;
+      }
 
-    int get_exit_index() const {
-      return exit_index;
-    }
+      void setExitIndex(uint8_t exitIndexIn) {
+        exitIndex = exitIndexIn;
+      }
 
-    void set_exit_index(int exit_index_in) {
-      exit_index = exit_index_in;
-    }
+      uint8_t getStickPosition() const {
+        return stickPosition;
+      }
 
-    int get_dividers() const {
-      return dividers;
-    }
+      void setStickPosition(uint8_t stickPositionIn) {
+        stickPosition = stickPositionIn;
+      }
 
-    void set_stick_position(int stick_position_in) {
-      stick_position = stick_position_in;
-    }
+    //VIRTUAL
 
-    int get_stick_position() const {
-      return stick_position;
-    }
+      //BEGIN
+        virtual bool hasTransitionEndedBegin(unsigned long frameIn) {}
 
-    virtual bool unlock() {
-      return true;
-    }
+        virtual void endBegin() {}
 
-    virtual bool begin_transition_ended(int frame_in) {
-      return true;
-    }
+      //START
+        virtual bool startNext() {return false;}
 
-    virtual void end_begin() {}
+        virtual bool hasTransitionEndedNext(unsigned long frameIn) {}
 
-    virtual void act() {}
+        virtual void endNext() {}
 
-    virtual void tick(int frame_in) {}
+      //EXIT
+        virtual bool startExit() {}
 
-    virtual void erase() {}
+        virtual bool hasTransitionEndedExit(unsigned long frameIn) {}
 
-    virtual void draw() {}
+        virtual void endExit() {}
 
-    virtual bool start_next() {
-      return false;
-    }
+      //UPDATE MODE
+        virtual void act() {}
 
-    virtual bool next_transition_ended(int frame_in) {
-      return true;
-    }
+        virtual bool unlock() {}
 
-    virtual void end_next() {}
+        virtual void tick(unsigned long frameIn) {}
 
-    virtual bool start_exit() {
-      return true;
-    }
+      //UPDATE DRAWING FOR STICK OBJECT
+        virtual void erase() {}
 
-    virtual bool exit_transition_ended(int frame_in) {
-      return true;
-    }
-
-    virtual void end_exit() {}
+        virtual void draw() {}
       
-
   protected:
-  // 0 -> invaders, 1 -> flappy, 2 -> dinosaur, 3 -> menu
-    int index;
-    int exit_index;
-    int dividers;
-    int stick_position;
+    uint8_t exitIndex;
+    uint8_t stickPosition;
   
 };
   

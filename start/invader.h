@@ -1,6 +1,3 @@
-// #include <gamma.h>
-// #include <RGBmatrixPanel.h>
-// #include <Adafruit_GFX.h>
 #pragma once
 #include "config.h"
 
@@ -10,39 +7,39 @@ class Invader {
     Invader() {
       x = 0;
       y = 0;
-      strength = 0;
+      strength = HAS_NO_STRENGTH;
     }
     // sets values for private date members x and y
-    Invader(int x_arg, int y_arg) {
-      x = x_arg;
-      y = y_arg;
-      strength = 0;
+    Invader(int xIn, int yIn) {
+      x = xIn;
+      y = yIn;
+      strength = HAS_NO_STRENGTH;
     }
     // sets values for private data members
-    Invader(int x_arg, int y_arg, int strength_arg) {
-      x = x_arg;
-      y = y_arg;
-      strength = strength_arg;
+    Invader(int xIn, int yIn, int strengthIn) {
+      x = xIn;
+      y = yIn;
+      strength = strengthIn;
     }
     // sets values for private data members
-    void initialize(int x_arg, int y_arg, int strength_arg) {
-      x = x_arg;
-      y = y_arg;
-      strength = strength_arg;
+    void initialize(int xIn, int yIn, int strengthIn) {
+      x = xIn;
+      y = yIn;
+      strength = strengthIn;
     }
 
     // getters
-    int get_x() const {
+    int getX() const {
       return x;
     }
-    int get_y() const {
+    int getY() const {
       return y;
     }
-    int get_strength() const {
+    int getStrength() const {
       return strength;
     }
 
-    void remove_strength() {
+    void removeStrength() {
       strength = 0;
     }
 
@@ -56,32 +53,32 @@ class Invader {
     // calls: draw_with_rgb
     void draw() {
       if (strength == 1) {
-        draw_with_rgb(RED, BLUE);
+        drawWithRGB(RED, BLUE);
       }
       else if (strength == 2) {
-        draw_with_rgb(ORANGE, BLUE);
+        drawWithRGB(ORANGE, BLUE);
       }
       else if (strength == 3) {
-        draw_with_rgb(YELLOW, BLUE);
+        drawWithRGB(YELLOW, BLUE);
       }
       else if (strength == 4) {
-        draw_with_rgb(GREEN, BLUE);
+        drawWithRGB(GREEN, BLUE);
       }
       else if (strength == 5) {
-        draw_with_rgb(BLUE, BLUE);
+        drawWithRGB(BLUE, BLUE);
       }
       else if (strength == 6) {
-        draw_with_rgb(PURPLE, BLUE);
+        drawWithRGB(PURPLE, BLUE);
       }
       else if (strength == 7) {
-        draw_with_rgb(WHITE, BLUE);
+        drawWithRGB(WHITE, BLUE);
       }
     }
 
     // draws black where the Invader used to be
     // calls: draw_with_rgb
     void erase() {
-      draw_with_rgb(BLACK, BLACK);
+      drawWithRGB(BLACK, BLACK);
     }
 
     // Invader is hit by a Cannonball.
@@ -103,22 +100,22 @@ class Invader {
     int strength;
 
     // draws the Invader
-    void draw_with_rgb(Color body_color, Color eye_color) {
-      matrix.drawPixel(x + 1, y, body_color.to_333());
-      matrix.drawPixel(x + 2, y, body_color.to_333());
+    void drawWithRGB(Color bodyColor, Color eyeColor) {
+      matrix.drawPixel(x + 1, y, bodyColor.to_333());
+      matrix.drawPixel(x + 2, y, bodyColor.to_333());
 
-      matrix.drawPixel(x, y + 1, body_color.to_333());
-      matrix.drawPixel(x + 1, y + 1, eye_color.to_333());
-      matrix.drawPixel(x + 2, y + 1, eye_color.to_333());
-      matrix.drawPixel(x + 3, y + 1, body_color.to_333());
+      matrix.drawPixel(x, y + 1, bodyColor.to_333());
+      matrix.drawPixel(x + 1, y + 1, eyeColor.to_333());
+      matrix.drawPixel(x + 2, y + 1, eyeColor.to_333());
+      matrix.drawPixel(x + 3, y + 1, bodyColor.to_333());
 
-      matrix.drawPixel(x, y + 2, body_color.to_333());
-      matrix.drawPixel(x + 1, y + 2, body_color.to_333());
-      matrix.drawPixel(x + 2, y + 2, body_color.to_333());
-      matrix.drawPixel(x + 3, y + 2, body_color.to_333());
+      matrix.drawPixel(x, y + 2, bodyColor.to_333());
+      matrix.drawPixel(x + 1, y + 2, bodyColor.to_333());
+      matrix.drawPixel(x + 2, y + 2, bodyColor.to_333());
+      matrix.drawPixel(x + 3, y + 2, bodyColor.to_333());
 
-      matrix.drawPixel(x, y + 3, body_color.to_333());
-      matrix.drawPixel(x + 3, y + 3, body_color.to_333());
+      matrix.drawPixel(x, y + 3, bodyColor.to_333());
+      matrix.drawPixel(x + 3, y + 3, bodyColor.to_333());
     }
 };
 
