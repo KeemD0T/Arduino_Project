@@ -1,7 +1,8 @@
 #pragma once
 #include "mode.h"
 #include "config.h"
-#include "library.h"
+#include "invadersicon.h"
+#include "flappyicon.h"
 
 class Menu : public Mode {
   public:
@@ -9,7 +10,6 @@ class Menu : public Mode {
       Menu() :
         Mode(INDEX_DEFAULT),
         wasSelected(false) {}
-    
     
     void erase() override {
       if (stickPosition == INDEX_INVADERS) {

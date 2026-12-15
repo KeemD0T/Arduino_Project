@@ -6,7 +6,7 @@ class Icon {
     //CONSTRUCTOR
       Icon() {}
 
-    //VIRTUAL
+    //VIRTUALS
       virtual void active() {}
 
       virtual void inactive() {}

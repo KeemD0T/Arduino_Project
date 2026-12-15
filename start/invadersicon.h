@@ -56,3 +56,5 @@ class InvadersIcon : public Icon {
       }
 
 };
+
+InvadersIcon

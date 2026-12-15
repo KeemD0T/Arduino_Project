@@ -341,3 +341,5 @@ class InvadersGame : public GameBase {
     }
 
 };
+
+InvadersGame invadersGame;

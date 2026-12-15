@@ -6,28 +6,68 @@
 
 class FlappyGame : public GameBase {
   public:
-  FlappyGame() :
-    GameBase(LIVES_FLAPPY),
-    player(), 
-    pipe() {}
-  
+  //CONSTRUCTOR
+    FlappyGame() :
+      GameBase(LIVES_FLAPPY),
+      player(), 
+      pipe() {}
+
+  //BEGIN
+    bool hasTransitionEndedBegin(unsigned long frameIn) override {
+      if (frameIn == FRAME_DEFAULT + 1) {
+        player.draw();
+      }
+      
+      return false;
+    }
+
+    void endBegin() override {
+      player.flap();
+
+      pipe.initialize(random(PIPE_DISTANCE, SCREEN_HEIGHT - (PIPE_DISTANCE + MIN_GAP)));
+      pipe.setGap(random(MIN_GAP, MAX_GAP + 1));
+      pipe.draw();
+    }
+
+  //END
+    void endExit() override {
+      initialize();
+      player.initialize();
+    }
+
+  //UPDATES MODE
     void act() override {
       player.flap();
     }
 
-    void tick(unsigned long frame_in) override {
+    void tick(unsigned long frameIn) override {
+      updatePlayer(frameIn);
+      updatePipe(frameIn);
+      updateCollision();
+    }
 
-      if (frame_in % FALL_MOVE == 0 ) {
-        if (!player.didFlap()) {
-          player.fall();
-        }
+  private:
+    Bird player;
+    Pipe pipe;
+
+    void updatePlayer(unsigned long frameIn) {
+      if (frameIn % FALL_MOVE == 0 && !player.didFlap()) {
+        player.fall();
       }
 
-      if (frame_in % PIPE_MOVE == 0) {
+      player.erase();
+      player.move();
+      player.draw();
+
+      player.resetFlap();
+    }
+
+    void updatePipe(unsigned long frameIn) {
+      if (frameIn % PIPE_MOVE == 0) {
         pipe.erase();
 
         if (pipe.isOffScreen()) {
-          add_score(100);
+          addScore(100);
           pipe.initialize(random(PIPE_DISTANCE, SCREEN_HEIGHT - (PIPE_DISTANCE + MIN_GAP)));
           pipe.setGap(random(MIN_GAP, MAX_GAP + 1));
         }
@@ -37,12 +77,10 @@ class FlappyGame : public GameBase {
 
         pipe.draw();
       }
+    }
 
-      player.erase();
-      player.move();
-      player.draw();
-
-      uint8_t heightCollisionBird;
+    void updateCollision() {
+       uint8_t heightCollisionBird;
 
       if (player.isAtRest()) {
         heightCollisionBird = BIRD_HEIGHT;
@@ -51,11 +89,9 @@ class FlappyGame : public GameBase {
         heightCollisionBird = BIRD_HEIGHT_MOT;
       }
 
-      player.resetFlap();
-
-      for (uint8_t row = player.getY(); row < player.getY() + heightCollisionBird; row++) {
+      for (int row = player.getY(); row < player.getY() + heightCollisionBird; row++) {
         for (uint8_t col = BIRD_X; col < BIRD_X + BIRD_WIDTH; col++) {
-          if (isInRange(col, row)) {
+          if (didCollideWithPipe(col, row)) {
             loseLife();
             return;
           }
@@ -64,41 +100,14 @@ class FlappyGame : public GameBase {
 
       if (player.getY() > SCREEN_HEIGHT - BIRD_HEIGHT) {
         loseLife();
+        return;
       } 
-    
     }
 
-    bool hasTransitionEndedBegin(int frame_in) override {
-      if (frame_in == FRAME_DEFAULT + 1) {
-        player.draw();
-        return false;
-      }
-      else if (frame_in <= animationFrames / 2) {
-        return false;
-      }
-      else {
-        return true;
-      }
-    }
-
-    void endBegin() override {
-      player.draw();
-      pipe.initialize(random(PIPE_DISTANCE, SCREEN_HEIGHT - (PIPE_DISTANCE + MIN_GAP)));
-      pipe.setGap(random(MIN_GAP, MAX_GAP + 1));
-      pipe.draw();
-    }
-
-    void endExit() override {
-      initialize();
-      player.initialize();
-    }
-
-  private:
-    Bird player;
-    Pipe pipe;
-
-    bool is_in_range(int x_in, int y_in) {
-      return ((y_in <= pipe.get_y()) || (y_in > pipe.get_y() + pipe.get_gap())) && ((x_in <= pipe.get_x()) && (x_in > pipe.get_x() - PIPE_WIDTH));
+    bool didCollideWithPipe(uint8_t xIn, int yIn) {
+      return ((yIn <= pipe.getY()) || (yIn > pipe.getY() + pipe.getGap())) && ((xIn <= pipe.getX()) && (xIn > pipe.getX() - PIPE_WIDTH));
     }
 
 };
+
+FlappyGame flappyGame;

@@ -66,26 +66,11 @@ class GameBase : public Mode {
   
           matrix.setCursor(0,0);
           matrix.setTextColor(BLUE.to_333());
-          matrix.print("S");
+          matrix.print("S O E");
 
           matrix.setCursor(0,0);
           matrix.setTextColor(YELLOW.to_333());
-          matrix.print(" C");
-
-          matrix.setCursor(0,0);
-          matrix.setTextColor(BLUE.to_333());
-          matrix.print("  O");
-
-          matrix.setCursor(0,0);
-          matrix.setTextColor(YELLOW.to_333());
-          matrix.print("   R");
-
-          matrix.setCursor(0,0);
-          matrix.setTextColor(BLUE.to_333());
-          matrix.print("    E");
-
-          matrix.setTextColor(WHITE.to_333());
-          matrix.print(score);
+          matrix.print(" C R ");
 
         }
         else if (frameIn <= FRAME_DEFAULT + 2 * framesAnimation) {

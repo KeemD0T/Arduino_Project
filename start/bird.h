@@ -12,54 +12,52 @@ class Bird {
         hasFlapped(false) {}
 
     //GET/SET
-    int getY() const {
-      return y;
-    }
+      int getY() const {
+        return y;
+      }
 
-    void flap() {
-      velocity = FLAP_RATE;
-      hasFlapped = true;
-    }
+      void move() {
+        y -= velocity;
+      }
 
-    void fall() {
-      velocity -= FALL_RATE;
-    }
+      void fall() {
+        velocity -= FALL_RATE;
+      }
 
-    void move() {
-      y -= velocity;
-    }
+      bool didFlap() const {
+        return hasFlapped;
+      }
 
-    int getY() const {
-      return y;
-    }
+      void flap() {
+        velocity = FLAP_RATE;
+        hasFlapped = true;
+      }
 
-    bool didFlap() const {
-      return hasFlapped;
-    }
+      bool isAtRest() {
+        return velocity == 0;
+      }
 
-    void resetFlap() {
-      hasFlapped = false;
-    }
+    //INITIALIZE
+      void initialize() {
+        y = BIRD_START_HEIGHT;
+        velocity = 0;
+        animationType = 0;
+        hasFlapped = false;
+      }
 
-    bool isAtRest() {
-      return animationType == 0;
-    }
+      void resetFlap() {
+        hasFlapped = false;
+      }
 
-    void initialize() {
-      y = BIRD_START_HEIGHT;
-      velocity = 0;
-      anim = 0;
-      hasFlapped = false;
-    }
+    //ERASE/DRAW
+      void erase() {
+        drawWithRGB(BLACK);
+        updateAnimationType();
+      }
 
-    void erase() {
-      draw_with_rgb(BLACK);
-      change_anim();
-    }
-
-    void draw() {
-      draw_with_rgb(YELLOW);
-    }
+      void draw() {
+        drawWithRGB(YELLOW);
+      }
     
   private:
     int y;
@@ -68,23 +66,23 @@ class Bird {
     bool hasFlapped;
 
     //DRAWS PLAYER WITH COLORIN
-    void drawWithRGB(Color colorIn) {
-      if (animationType == 0) {
-        matrix.drawPixel(BIRD_X, y, colorIn.to_333());
-        matrix.drawPixel(BIRD_X + 1, y, colorIn.to_333());
+      void drawWithRGB(Color colorIn) {
+        if (animationType == 0) {
+          matrix.drawPixel(BIRD_X, y, colorIn.to_333());
+          matrix.drawPixel(BIRD_X + 1, y, colorIn.to_333());
+        }
+        else if (animationType == 1) {
+          matrix.drawPixel(BIRD_X, y + 1, colorIn.to_333());
+          matrix.drawPixel(BIRD_X + 1, y, colorIn.to_333());
+        }
+        else {
+          matrix.drawPixel(BIRD_X, y, colorIn.to_333());
+          matrix.drawPixel(BIRD_X + 1, y + 1, colorIn.to_333());
+        }
       }
-      else if (animationType == 1) {
-        matrix.drawPixel(BIRD_X, y + 1, colorIn.to_333());
-        matrix.drawPixel(BIRD_X + 1, y, colorIn.to_333());
-      }
-      else {
-        matrix.drawPixel(BIRD_X, y, colorIn.to_333());
-        matrix.drawPixel(BIRD_X + 1, y + 1, colorIn.to_333());
-      }
-    }
 
     //UPDATING ANIMATION
-      void changeAnimationType() {
+      void updateAnimationType() {
         if (velocity == 0) {
           animationType = 0;
         }
