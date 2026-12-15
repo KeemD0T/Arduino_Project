@@ -210,9 +210,12 @@ class Engine {
 
   private:
     int index;
-    unsigned long time;
-    unsigned long last_time;
-    unsigned long frame;
+    // unsigned long time;
+    // unsigned long last_time;
+    // unsigned long frame;
+    int time;
+    int last_time;
+    int frame;
     bool loading_begin;
     bool loading_next;
     bool loading_exit;
