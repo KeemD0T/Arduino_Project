@@ -58,6 +58,7 @@
   const uint8_t SPACES_FLAPPY = 1;
   const uint8_t SPACES_MENU = NUM_GAMES;
   const uint8_t SPACES_DEFAULT = SPACES_MENU; 
+  const uint8_t SPACE_DEFAULT = 0;
 
   uint16_t noStickMovement = SPACES_DEFAULT;
   const uint16_t MAX_POTENTIOMETER_VALUE = 1023;

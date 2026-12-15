@@ -35,7 +35,7 @@ class Engine {
             frame++;
 
             updateButton();
-
+    
             if (loadingBegin) {
 
               bool hasTransitionEndedBegin;
@@ -133,7 +133,6 @@ class Engine {
               }
 
               if (hasTransitionEndedExit || wasSkipped) {
-                wasSkipped = false;
 
                 matrix.fillScreen(BLACK.to_333());
 
@@ -229,11 +228,11 @@ class Engine {
 
                 return;
               }
-        
+
+              updateLock();
               updateFrame(frame);
               updatePosition(potentiometerValue);
-              updateLock();
-          
+
             }
           }
       }
