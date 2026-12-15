@@ -18,6 +18,10 @@ class InvadersGame : public GameBase {
 
     void act() override {
       ball.fire(stick_position);
+      
+      // buzzer noise - FIXME
+      buzzer.descending_pew(5000, 12);
+
     }
 
     void tick(int frame_in) override {

@@ -3,6 +3,7 @@
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
 #include "screen.h"
+#include "buzzer.h"
 // #include "engine.h"
 // #include "menu.h"
 // #include "invadersgame.h"
@@ -58,6 +59,9 @@
   //rgb matrix panel and screen declarations
 RGBmatrixPanel wideScreen(A, B, C, D, CLK, LAT, OE, false, 64);
 Screen matrix(wideScreen);
+
+//declare buzzer
+Buzzer buzzer(53);
 
 // Constants: Flappy
   const int BIRD_HEIGHT = 1;
