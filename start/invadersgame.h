@@ -307,7 +307,7 @@ class InvadersGame : public GameBase {
         }
         else if ((enemies[indexIn].getY() == SCREEN_HEIGHT - 5) 
                 && ((enemies[indexIn].getX() == stickPosition) 
-                || (enemies[indexIn].getX() == stickPosition + 3))) {
+                || (enemies[indexIn].getX() + 3 == stickPosition))) {
           return true;
         }
         else {
@@ -338,19 +338,19 @@ class InvadersGame : public GameBase {
           uint8_t ballX = ball.getX();
           uint8_t ballY = ball.getY();
 
-          if ((invaderX == ballX) && (invaderY + 3 == ballY || invaderY + 2 == ballY || invaderY + 1 == ballY)) {
+          if ((invaderX == ballX) && (invaderY + 3 == ballY || invaderY + 2 == ballY)) {
             return true;
           }
 
-          if ((invaderX + 1 == ballX) && (invaderY + 2 == ballY || invaderY + 1 == ballY || invaderY + 0 == ballY)) {
+          if ((invaderX + 1 == ballX) && (invaderY + 2 == ballY || invaderY + 1 == ballY)) {
             return true;
           }
 
-          if ((invaderX + 2 == ballX) && (invaderY + 2 == ballY ||  invaderY + 1 == ballY || invaderY + 0 == ballY)) {
+          if ((invaderX + 2 == ballX) && (invaderY + 2 == ballY ||  invaderY + 1 == ballY)) {
             return true;
           }
 
-          if ((invaderX + 3 == ballX) && (invaderY + 3 == ballY ||  invaderY + 2 == ballY || invaderY + 1 == ballY)) {
+          if ((invaderX + 3 == ballX) && (invaderY + 3 == ballY ||  invaderY + 2 == ballY)) {
             return true;
           }
 
