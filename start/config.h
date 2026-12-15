@@ -61,7 +61,7 @@ RGBmatrixPanel wideScreen(A, B, C, D, CLK, LAT, OE, false, 64);
 Screen matrix(wideScreen);
 
 //declare buzzer
-Buzzer buzzer(53);
+Buzzer buzzer(33);
 
 // Constants: Flappy
   const int BIRD_HEIGHT = 1;
