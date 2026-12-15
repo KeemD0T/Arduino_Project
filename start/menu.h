@@ -19,10 +19,9 @@ class Menu : public Mode {
         matrix.setCursor(0,0);
         matrix.setTextColor(WHITE.to_333());
         matrix.setTextSize(STANDARD_SIZE);
-
         matrix.print("     ");
         matrix.print("     ");
-        matrix.print("MAIN MENU");
+        matrix.print("Main Menu");
       }
 
     //EXIT

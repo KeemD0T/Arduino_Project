@@ -57,27 +57,15 @@ class Engine {
 
                 if (index == INDEX_INVADERS) {
                   invadersGame.endBegin();
-                  stick.setSpaces(SPACES_INVADERS);
-                  noStickMovement = SPACES_INVADERS;
-                  initializePosition(potentiometerValue);
-                  frameTime = FRAME_TIME_INVADERS;
                 }
                 else if (index == INDEX_FLAPPY) {
                   flappyGame.endBegin();
-                  stick.setSpaces(SPACES_FLAPPY);
-                  noStickMovement = SPACES_FLAPPY;
-                  initializePosition(potentiometerValue);
-                  frameTime = FRAME_TIME_INVADERS;
                 }
                 else {
                   menu.endBegin();
-                  stick.setSpaces(SPACES_MENU);
-                  noStickMovement = SPACES_MENU;
-                  initializePosition(potentiometerValue);
-                  frameTime = FRAME_TIME_MENU;
                 }
 
-                framesAnimation = TIME_ANIMATION / frameTime;
+                initializePosition(potentiometerValue);
 
                 button.becomesUnlocked();
           
@@ -109,16 +97,15 @@ class Engine {
 
                 if (index == INDEX_INVADERS) {
                   invadersGame.endNext();
-                  initializePosition(potentiometerValue);
                 }
                 else if (index == INDEX_FLAPPY) {
                   flappyGame.endNext();
-                  initializePosition(potentiometerValue);
                 }
                 else {
                   menu.endNext();
-                  initializePosition(potentiometerValue);
                 }
+
+                initializePosition(potentiometerValue);
 
                 button.becomesUnlocked();
 
@@ -150,16 +137,34 @@ class Engine {
 
                 if (index == INDEX_INVADERS) {
                   invadersGame.endExit();
-                  index = INDEX_INVADERS;
+                  index = invadersGame.getExitIndex();
                 }
                 else if (index == INDEX_FLAPPY) {
                   flappyGame.endExit();
-                  index = INDEX_FLAPPY;
+                  index = flappyGame.getExitIndex();
                 }
                 else {
                   menu.endExit();
-                  index = INDEX_MENU;
+                  index = menu.getExitIndex();
                 }
+
+                if (index == INDEX_INVADERS) {
+                  stick.setSpaces(SPACES_INVADERS);
+                  noStickMovement = SPACES_INVADERS;
+                  frameTime = FRAME_TIME_INVADERS;
+                }
+                else if (index == INDEX_FLAPPY) {
+                  stick.setSpaces(SPACES_FLAPPY);
+                  noStickMovement = SPACES_FLAPPY;
+                  frameTime = FRAME_TIME_FLAPPY;
+                }
+                else {
+                  stick.setSpaces(SPACES_MENU);
+                  noStickMovement = SPACES_MENU;
+                  frameTime = FRAME_TIME_MENU;
+                }
+
+                framesAnimation = TIME_ANIMATION / frameTime;
 
                 button.becomesUnlocked();
 

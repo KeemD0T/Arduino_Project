@@ -36,10 +36,10 @@
   const uint8_t TIME_DEFAULT = 0;
   const uint8_t FRAME_DEFAULT = 0;
 
-  const uint8_t FRAME_TIME_DEFAULT = 40;
   const uint8_t FRAME_TIME_INVADERS = 25;
   const uint8_t FRAME_TIME_FLAPPY = 50;
   const uint8_t FRAME_TIME_MENU = 40;
+  const uint8_t FRAME_TIME_DEFAULT = FRAME_TIME_MENU;
 
   const uint16_t TIME_ANIMATION = 3000;
 
@@ -53,12 +53,11 @@
 
 // STICK
   const uint8_t STICK_POSITION_DEFAULT = 0;
-  const uint8_t SPACE_DEFAULT = 0;
 
-  const uint8_t SPACES_DEFAULT = 1;
   const uint8_t SPACES_INVADERS = SCREEN_WIDTH;
-  const uint8_t SPACES_FLAPPY = SPACES_DEFAULT;
+  const uint8_t SPACES_FLAPPY = 1;
   const uint8_t SPACES_MENU = NUM_GAMES;
+  const uint8_t SPACES_DEFAULT = SPACES_MENU; 
 
   uint16_t noStickMovement = SPACES_DEFAULT;
   const uint16_t MAX_POTENTIOMETER_VALUE = 1023;
@@ -94,7 +93,7 @@
   const uint8_t MIN_GAP = 10;
   const uint8_t MAX_GAP = SCREEN_HEIGHT - 2 * PIPE_DISTANCE; 
   const uint8_t BIRD_START_HEIGHT = (SCREEN_HEIGHT - 1) / 2;
-  const uint8_t PIPE_WIDTH = 4;
+  const uint8_t PIPE_WIDTH = 5;
   const uint8_t START_PIPE_X = (SCREEN_WIDTH - 1) + PIPE_WIDTH;
   const uint8_t NUM_COLORS_PIPE = 7;
 
