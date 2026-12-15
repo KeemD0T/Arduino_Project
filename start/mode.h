@@ -25,7 +25,6 @@ class Mode {
       }
 
     //VIRTUALS
-
       //BEGIN
         virtual bool hasTransitionEndedBegin(unsigned long frameIn) {}
 

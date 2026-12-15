@@ -4,69 +4,66 @@
 
 class CannonBall {
   public:
-    CannonBall() {
-      x = 0;
-      y = 0;
-      fired = false;
-      hit = false;
-    }
+    //CONSTRUCTOR
+      CannonBall() :
+        x(0),
+        y(0),
+        hasBeenFired(false),
+        hasHitInvader(false) {}
     
-    // resets private data members to initial values
-    void initialize() {
-      x = 0;
-      y = 0;
-      fired = false;
-      hit = false;
-    }
-    
-    // getters
-    int getX() const {
-      return x;
-    }
-    int getY() const {
-      return y;
-    }
+    //GET/SET
+      uint8_t getX() const {
+        return x;
+      }
 
-    bool hasBeenStopped() const {
-      return y <= 0 || hit;
-    }
+      uint8_t getY() const {
+        return y;
+      }
 
-    bool isInAir() const {
-      return fired;
-    }
+      void move() {  
+        y--;
+      }
 
-    void hits() {
-      hit = true;
-    }
-    
-    // sets private data members
-    void fire(int x_in) {
-      x = x_in;
-      y = PLAYER_HEIGHT - 3;
-      fired = true;
-    }
-    
-    // moves the Cannonball and detects if it goes off the screen
-    // Modifies: y, fired
-    void move() {  
-      y -= 1;
-    }
+      bool hasBeenStopped() const {
+        return y == 0 || hasHitInvader;
+      }
 
-    // draws the Cannonball, if it is fired
-    void draw() {
-      matrix.drawPixel(x, y, YELLOW.to_333());
-      matrix.drawPixel(x, y + 1, YELLOW.to_333());
-    }
-    
-    // draws black where the Cannonball used to be
-    void erase() {
-      matrix.drawPixel(x, y, BLACK.to_333());
-      matrix.drawPixel(x, y + 1, BLACK.to_333());
-    }
+      void hits() {
+        hasHitInvader = true;
+      }
+
+      bool isInAir() const {
+        return hasBeenFired;
+      }
+      
+      void fire(uint8_t xIn) {
+        x = xIn;
+        y = PLAYER_HEIGHT - 3;
+        hasBeenFired = true;
+      }
+
+    //INITIALIZE
+      void initialize() {
+        x = 0;
+        y = 0;
+        hasBeenFired = false;
+        hasHitInvader = false;
+      }
+
+    //ERASE/DRAW
+      void erase() {
+        matrix.drawPixel(x, y, BLACK.to_333());
+        matrix.drawPixel(x, y + 1, BLACK.to_333());
+      }
+
+      void draw() {
+        matrix.drawPixel(x, y, YELLOW.to_333());
+        matrix.drawPixel(x, y + 1, YELLOW.to_333());
+      }
 
   private:
-    int x;
-    int y;
-    bool fired;
-    bool hit;
+    uint8_t x;
+    uint8_t y;
+    bool hasBeenFired;
+    bool hasHitInvader;
 };
