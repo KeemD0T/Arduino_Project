@@ -1,5 +1,4 @@
 #pragma once
-#include "icon.h"
 
 class Mode {
   public:
@@ -25,7 +24,7 @@ class Mode {
         stickPosition = stickPositionIn;
       }
 
-    //VIRTUAL
+    //VIRTUALS
 
       //BEGIN
         virtual bool hasTransitionEndedBegin(unsigned long frameIn) {}

@@ -40,6 +40,4 @@ class Color {
   const Color LIME(2, 4, 0);
   const Color AQUA(0, 4, 4);
   const Color GRAY(2, 2, 2);
-  
-  const Color INVADER_PLAYER_COLOR_DEFAULT = WHITE;
 

@@ -6,10 +6,11 @@
 class Menu : public Mode {
   public:
     //CONSTRUCTOR
-    Menu() :
-      Mode(MAIN_MENU_INDEX),
-      selected(false) {}
-      
+      Menu() :
+        Mode(INDEX_DEFAULT),
+        wasSelected(false) {}
+    
+    
     void erase() override {
       if (stickPosition == INDEX_INVADERS) {
         invadersIcon.inactive();
@@ -32,23 +33,32 @@ class Menu : public Mode {
     void endBegin() override {
       invadersIcon.inactive();
       flappyIcon.inactive();
+
+      setCursor(0,0);
+      matrix.setTextColor(WHITE);
+      matrix.setTextSize(STANDARD_SIZE);
+
+      matrix.print("     ");
+      matrix.print("     ");
+      matrix.print("MAIN MENU");
+
     }
 
     bool startExit() override {
-      return selected;
+      return wasSelected;
     }
 
     void endExit() override {
-      selected = false;
+      wasSelected = false;
     }
 
     void act() override {
-      selected = true;
+      wasSelected = true;
       exitIndex = stickPosition;
     }
 
   private:
-    bool selected;
+    bool wasSelected;
 };
 
 Menu menu; 

@@ -1,10 +1,9 @@
 #pragma once
 #include "config.h"
 #include "gamebase.h"
-#include "invadersplayer.h"
+#include "shooter.h"
 #include "invader.h"
 #include "cannonball.h"
-#include "invadersicon.h"
 
 class InvadersGame : public GameBase {
   public:
@@ -22,10 +21,10 @@ class InvadersGame : public GameBase {
     }
 
     void tick(unsigned long frameIn) override {
-      int target = invaderGotHit();
+      uint8_t target = invaderGotHit();
 
       if (target != DID_NOT_HIT_INVADER) {
-        add_score(10);
+        addScore(10);
         enemies[target].hit();
         ball.hits();
       }
@@ -100,11 +99,11 @@ class InvadersGame : public GameBase {
       return hasTransitionEndedBeginAndNext(frameIn);
     }
 
-    void end_next() override {
-      end_begin_next(); 
+    void endNext() override {
+      endBeginAndNext(); 
     }
 
-    void end_exit() override {
+    void endExit() override {
       initialize();
       player.initialize();
       ball.initialize();
@@ -120,6 +119,7 @@ class InvadersGame : public GameBase {
         matrix.setCursor(0,0);
         matrix.fillScreen(BLACK.to_333());
         matrix.setTextColor(BLUE.to_333());
+        matrix.setTextSize(STANDARD_SIZE);
         matrix.print("Level");
         matrix.setTextColor(WHITE.to_333());
         matrix.print(level);

@@ -6,7 +6,7 @@ class GameBase : public Mode {
   public:
     //CONSTRUCTOR
       GameBase(uint8_t liveIn) :
-        Mode(MAIN_MENU_INDEX),
+        Mode(INDEX_MENU),
         score(SCORE_DEFAULT), 
         lives(liveIn),
         maxLives(liveIn),
@@ -22,8 +22,8 @@ class GameBase : public Mode {
       }
 
       void loseScore(unsigned long scoreIn) {
-        if (score >= score_in) {
-          score -= score_in;
+        if (score >= scoreIn) {
+          score -= scoreIn;
         }
         else {
           score = SCORE_DEFAULT;
@@ -40,7 +40,7 @@ class GameBase : public Mode {
 
       void initialize() {
         lives = maxLives;
-        level = 1;
+        level = LEVEL_DEFAULT;
         score = SCORE_DEFAULT;
       }
 
@@ -52,19 +52,18 @@ class GameBase : public Mode {
       bool hasTransitionEndedExit(unsigned long frameIn) override {
         if (frameIn == FRAME_DEFAULT + 1) {
           matrix.fillScreen(BLACK.to_333());
+
           matrix.setCursor(0,0);
           matrix.setTextColor(ORANGE.to_333());
           matrix.setTextSize(STANDARD_SIZE);
-          matrix.print("GAME ");
-          matrix.print("OVER");
+          matrix.print("GAME OVER");
         }
-        else if (frameIn <= animationFrames) {
+        else if (frameIn <= FRAME_DEFAULT + framesAnimation) {
           //WAITING
         }
-        else if (frameIn == animationFrames + 1) {
+        else if (frameIn == FRAME_DEFAULT + framesAnimation + 1) {
           matrix.fillScreen(BLACK.to_333());
-          matrix.setTextSize(STANDARD_SIZE);
-
+  
           matrix.setCursor(0,0);
           matrix.setTextColor(BLUE.to_333());
           matrix.print("S");
@@ -89,7 +88,7 @@ class GameBase : public Mode {
           matrix.print(score);
 
         }
-        else if (frameIn <= 2 * animationFrames) {
+        else if (frameIn <= FRAME_DEFAULT + 2 * framesAnimation) {
           //WAITING
         }
         else {

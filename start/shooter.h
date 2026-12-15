@@ -1,12 +1,12 @@
 #pragma once
 
-class InvadersPlayer{
+class Shooter{
    public:
     //CONSTRUCTOR
-      InvadersPlayer() :
-        color(DEFAULT_INVADER_PLAYER_COLOR),
-        isHit(false),
-        eliminatedAll(false) {}
+      Shooter() :
+        color(WHITE),
+        hasBeenHit(false),
+        hasEliminatedAll(false) {}
     
     //GET/SET
       Color getColor() const {
@@ -18,48 +18,49 @@ class InvadersPlayer{
       }
 
       bool gotHit() const {
-        return hit;
+        return hasBeenHit;
       }
 
       void becomesHit() {
-        hit = true;
+        hasBeenHit = true;
       }
 
       bool hasWon() const {
-        return eliminatedAll;
+        return hasEliminatedAll;
       }
 
       void wins() {
-        eliminatedAll = true;
+        hasEliminatedAll = true;
       }
 
+    //INITIALIZE
       void initialize() {
-        color = DEFAULT_INVADER_PLAYER_COLOR;
-        hit = false;
-        eliminated_all = false;
+        color = WHITE;
+        hasBeenHit = false;
+        hasEliminatedAll = false;
       }
 
       void next() {
-        hit = false;
-        eliminated_all = false;
+        hasBeenHit = false;
+        hasEliminatedAll = false;
       }
 
     //ERASE/DRAW
-      void erase(int x_in) {
-        drawWithRGB(BLACK, x_in);
+      void erase(uint8_t xIn) {
+        drawWithRGB(BLACK, xIn);
       }
 
-      void draw(int xIn) {
+      void draw(uint8_t xIn) {
         drawWithRGB(color, xIn);
       }
 
   private:
     Color color;
-    bool hit;
-    bool eliminated_all;
+    bool hasBeenHit;
+    bool hasEliminatedAll;
 
     //DRAWS PLAYER WITH COLORIN AT XIN
-      void drawWithRGB(Color colorIn, int xIn) {
+      void drawWithRGB(Color colorIn, uint8_t xIn) {
         matrix.drawPixel(xIn, PLAYER_HEIGHT - 1, colorIn.to_333());
         matrix.drawPixel(xIn, PLAYER_HEIGHT, colorIn.to_333());
         matrix.drawPixel(xIn + 1, PLAYER_HEIGHT, colorIn.to_333());

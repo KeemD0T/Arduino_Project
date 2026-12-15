@@ -1,8 +1,7 @@
 #pragma once
 #include "config.h"
 #include "gamebase.h"
-#include "flappyplayer.h"
-#include "flappyicon.h"
+#include "bird.h"
 #include "pipe.h"
 
 class FlappyGame : public GameBase {
@@ -89,13 +88,13 @@ class FlappyGame : public GameBase {
       pipe.draw();
     }
 
-    void end_exit() override {
+    void endExit() override {
       initialize();
       player.initialize();
     }
 
   private:
-    FlappyPlayer player;
+    Bird player;
     Pipe pipe;
 
     bool is_in_range(int x_in, int y_in) {
