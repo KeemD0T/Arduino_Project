@@ -58,22 +58,22 @@ class Engine {
 
             if (index == INDEX_INVADERS) {
               invadersGame.endBegin();
-              stick.setDividers(DIVIDERS_INVADERS);
-              stick_did_not_move = DIVIDERS_INVADERS + 1;
+              stick.setSpaces(SPACES_INVADERS);
+              noStickMovement = SPACES_INVADERS;
               initializePosition(potentiometerValue);
               frameTime = FRAME_TIME_INVADERS;
             }
             else if (index == INDEX_FLAPPY) {
               flappyGame.endBegin();
-              stick.setDividers(DIVIDERS_FLAPPY);
-              stick_did_not_move = DIVIDERS_FLAPPY + 1;
+              stick.setDividers(SPACES_FLAPPY);
+              noStickMovement = SPACES_FLAPPY;
               initializePosition(potentiometerValue);
               frameTime = FRAME_TIME_INVADERS;
             }
             else {
               menu.endBegin();
               stick.setDividers(DIVIDERS_MENU);
-              stick_did_not_move = DIVIDERS_MENU + 1;
+              noStickMovement = DIVIDERS_MENU + 1;
               initializePosition(potentiometerValue);
               frameTime = FRAME_TIME_MENU;
             }
