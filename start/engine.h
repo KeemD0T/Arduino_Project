@@ -18,7 +18,8 @@ class Engine {
         frame(FRAME_DEFAULT),
         loadingBegin(true),
         loadingNext(false),
-        loadingExit(false) {}
+        loadingExit(false),
+        wasSkipped(false) {}
 
     void update(uint16_t potentiometerValue, bool buttonPressed) {
 
@@ -34,6 +35,8 @@ class Engine {
       if (time >= lastTime + frameTime) {
         lastTime = time;
         frame++;
+
+        updateButton();
 
         if (loadingBegin) {
 
@@ -213,7 +216,6 @@ class Engine {
             return;
           }
     
-          updateButton();
           updateFrame(frame);
           updatePosition(potentiometerValue);
           updateLock();
@@ -232,6 +234,7 @@ class Engine {
     bool loadingBegin;
     bool loadingNext;
     bool loadingExit;
+    bool wasSkipped;
 
     Button button;
     Stick stick;
