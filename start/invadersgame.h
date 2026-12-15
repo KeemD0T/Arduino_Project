@@ -111,7 +111,7 @@ class InvadersGame : public GameBase {
     }
 
   private:
-    InvadersPlayer player;
+    Shooter player;
     CannonBall ball;
     Invader enemies[NUM_ENEMIES];
 
@@ -124,10 +124,10 @@ class InvadersGame : public GameBase {
         matrix.setTextColor(WHITE.to_333());
         matrix.print(level);
       }
-      else if (frameIn <= animationFrames) {
-        // waiting
+      else if (frameIn <= FRAME_DEFAULT + framesAnimation) {
+        //WAITING
       }
-      else if (frameIn == animationFrames + 1) {
+      else if (frameIn == FRAME_DEFAULT + framesAnimation + 1) {
         matrix.fillScreen(BLACK.to_333());
         matrix.setCursor(0,0);
 
@@ -136,8 +136,8 @@ class InvadersGame : public GameBase {
         matrix.setTextColor(WHITE.to_333());
         matrix.print(lives);
       }
-      else if (frameIn <= 2 * animationFrames) {
-        // waiting
+      else if (frameIn <= FRAME_DEFAULT + 2 * animationFrames) {
+        //WAITING
       }
       else {
         return true;

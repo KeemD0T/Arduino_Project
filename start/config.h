@@ -43,8 +43,8 @@
 
   const uint16_t TIME_ANIMATION = 3000;
 
-  uint8_t frame_time = FRAME_TIME_DEFAULT;
-  uint16_t frames_animation = TIME_ANIMATION / FRAME_TIME_DEFAULT;
+  uint8_t frameTime = FRAME_TIME_DEFAULT;
+  uint16_t framesAnimation = TIME_ANIMATION / FRAME_TIME_DEFAULT;
 
 // SCREEN
   const uint8_t SCREEN_HEIGHT = 32;
@@ -52,11 +52,6 @@
   const uint8_t STANDARD_SIZE = 1;
 
 // STICK
-  uint16_t noStickMovement = 0;
-  const uint16_t MAX_POTENTIOMETER_VALUE = 1023;
-  const uint16_t VALUE_DEFAULT = 0;
-  const uint8_t JITTER_DEADZONE = 5;
-
   const uint8_t STICK_POSITION_DEFAULT = 0;
   const uint8_t SPACE_DEFAULT = 0;
 
@@ -64,6 +59,11 @@
   const uint8_t SPACES_INVADERS = SCREEN_WIDTH;
   const uint8_t SPACES_FLAPPY = SPACES_DEFAULT;
   const uint8_t SPACES_MAIN_MENU = NUM_GAMES;
+
+  uint16_t noStickMovement = SPACES_DEFAULT;
+  const uint16_t MAX_POTENTIOMETER_VALUE = 1023;
+  const uint16_t VALUE_DEFAULT = 0;
+  const uint8_t JITTER_DEADZONE = 5;
 
 // GAMEBASE
   const uint8_t LEVEL_DEFAULT = 1;
