@@ -26,28 +26,28 @@ class Mode {
 
     //VIRTUALS
       //BEGIN
-        virtual bool hasTransitionEndedBegin(unsigned long frameIn) {}
+        virtual bool hasTransitionEndedBegin(unsigned long frameIn) {return true;}
 
         virtual void endBegin() {}
 
       //START
         virtual bool startNext() {return false;}
 
-        virtual bool hasTransitionEndedNext(unsigned long frameIn) {}
+        virtual bool hasTransitionEndedNext(unsigned long frameIn) {return true;}
 
         virtual void endNext() {}
 
       //EXIT
-        virtual bool startExit() {}
+        virtual bool startExit() {return true;}
 
-        virtual bool hasTransitionEndedExit(unsigned long frameIn) {}
+        virtual bool hasTransitionEndedExit(unsigned long frameIn) {return true;}
 
         virtual void endExit() {}
 
       //UPDATE MODE
         virtual void act() {}
 
-        virtual bool unlock() {}
+        virtual bool unlock() {return true;}
 
         virtual void tick(unsigned long frameIn) {}
 

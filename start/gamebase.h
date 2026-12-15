@@ -72,6 +72,9 @@ class GameBase : public Mode {
           matrix.setTextColor(YELLOW.to_333());
           matrix.print(" C R ");
 
+          matrix.setTextColor(WHITE.to_333());
+          matrix.print(score);
+
         }
         else if (frameIn <= FRAME_DEFAULT + 2 * framesAnimation) {
           //WAITING
