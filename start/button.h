@@ -3,53 +3,51 @@
 class Button {
 
   public:
-    Button() {
-      active = true;
-      pressed = false;
-      unlocked = true;
-    }
+    //CONSTRUCTOR
+      Button() :
+        hasBeenPressed(false),
+        hasBeenActivated(true),
+        hasBeenUnlocked(true)  {}
 
-    bool isActive() const {
-      return active;
-    }
+    //GET/SET
+      bool isActive() const {
+        return hasbeenActivated;
+      }
 
-    bool isPressed() const {
-      return pressed;
-    }
+      bool isPressed() const {
+        return hasBeenPressed;
+      }
 
-    bool isUnlocked() const {
-      return unlocked;
-    }
+      bool isUnlocked() const {
+        return hasBeenUnlocked;
+      }
 
-    void becomesActive() {
-      active = true;
-    }
+      void becomesActive() {
+        hasbeenActivated = true;
+      }
 
-    void becomesInactive() {
-      active = false;
-    }
+      void becomesInactive() {
+        hasbeenActivated = false;
+      }
 
-    void becomesPressed() {
-      pressed = true;
-    }
+      void becomesPressed() {
+        hasBeenPressed = true;
+      }
 
-   void becomesUnpressed() {
-    pressed = false;
-   }
+      void becomesUnpressed() {
+        hasBeenPressed = false;
+      }
 
-   void becomesUnlocked() {
-      unlocked = true;
-   }
+      void becomesUnlocked() {
+        hasBeenUnlocked = true;
+      }
 
-   void becomesLocked() {
-    unlocked = false;
-   }
+      void becomesLocked() {
+        hasBeenUnlocked = false;
+      }
 
   private:
-    //0 -> false/inactive, 1 -> true/active
-      bool active;
-    //0 -> false/was not pressed, 1 -> true/pressed
-      bool pressed;
-    //0 -> false/locked, 1 -> true/unlocked
-      bool unlocked;
+      bool hasBeenPressed;
+      bool hasbeenActivated;
+      bool hasBeenUnlocked;
 };

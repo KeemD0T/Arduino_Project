@@ -23,15 +23,15 @@ class Engine {
 
     void update(uint16_t potentiometerValue, bool buttonPressed) {
 
-      // get current time after mode changed
+      //UPDATING TIME
       time = millis();
 
-      // updating if button pressed during time in between frames
+      //UPDATING BUTTON FOR FRAME IF PRESSED DURING
       if (buttonPressed) {
         button.becomesPressed();
       }
 
-      // updating the frame
+      //UPDATING FRAME
       if (time >= lastTime + frameTime) {
         lastTime = time;
         frame++;
@@ -65,24 +65,25 @@ class Engine {
             }
             else if (index == INDEX_FLAPPY) {
               flappyGame.endBegin();
-              stick.setDividers(SPACES_FLAPPY);
+              stick.setSpaces(SPACES_FLAPPY);
               noStickMovement = SPACES_FLAPPY;
               initializePosition(potentiometerValue);
               frameTime = FRAME_TIME_INVADERS;
             }
             else {
               menu.endBegin();
-              stick.setDividers(DIVIDERS_MENU);
-              noStickMovement = DIVIDERS_MENU + 1;
+              stick.setSpaces(SPACES_MENU);
+              noStickMovement = SPACES_MENU;
               initializePosition(potentiometerValue);
               frameTime = FRAME_TIME_MENU;
             }
 
-            animation_frames = ANIMATION_TIME / frame_time;
+            framesAnimation = TIME_ANIMATION / frameTime;
 
             button.becomesUnlocked();
-            button.becomesUnpressed();
+      
             frame = FRAME_DEFAULT;
+            
             loadingBegin = false;
 
           }
@@ -120,8 +121,9 @@ class Engine {
             }
 
             button.becomesUnlocked();
-            button.becomesUnpressed();
+
             frame = FRAME_DEFAULT;
+
             loadingNext = false;
 
           }
@@ -157,6 +159,8 @@ class Engine {
               menu.endExit();
               index = INDEX_MENU;
             }
+
+            button.becomesUnlocked();
 
             frame = FRAME_DEFAULT;
 
@@ -219,8 +223,6 @@ class Engine {
           updateFrame(frame);
           updatePosition(potentiometerValue);
           updateLock();
-
-          button.becomesUnpressed();
       
         }
       }
