@@ -63,7 +63,7 @@ Screen matrix(wideScreen);
 //declare buzzer stuff
 // const uint8_t INVADERS_BUZZER_PIN = 52;
 // const uint8_t FLAPPY_BUZZER_PIN = 53;
-Buzzer buzzer(33);
+Buzzer buzzer(13);
 
 // Constants: Flappy
   const int BIRD_HEIGHT = 1;
