@@ -3,6 +3,13 @@
 #include <RGBmatrixPanel.h>
 #include <Adafruit_GFX.h>
 #include "screen.h"
+#include "buzzer.h"
+// #include "engine.h"
+// #include "menu.h"
+// #include "invadersgame.h"
+// #include "flappygame.h"
+// #include "dinosaurgame.h"
+// #include "icon.h"
 
 //DEFINE THE WIRING OF THE LED SCREEN
   #define CLK 11 // USE THIS ON ARDUINO MEGA
@@ -45,6 +52,11 @@
 
   uint8_t frameTime = FRAME_TIME_DEFAULT;
   uint16_t framesAnimation = TIME_ANIMATION / FRAME_TIME_DEFAULT;
+  
+//declare buzzer stuff
+// const uint8_t INVADERS_BUZZER_PIN = 52;
+// const uint8_t FLAPPY_BUZZER_PIN = 53;
+Buzzer buzzer(13);
 
 // SCREEN
   const uint8_t SCREEN_HEIGHT = 32;

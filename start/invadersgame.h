@@ -64,6 +64,8 @@ class InvadersGame : public GameBase {
     //UPDATES MODE
       void act() override {
         ball.fire(stickPosition);
+        //buzzer
+        buzzer.descending_pew(5000, 12);
       }
 
       bool unlock() override {
