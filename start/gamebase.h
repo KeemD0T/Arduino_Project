@@ -87,7 +87,7 @@ class GameBase : public Mode {
   protected:
     unsigned long score;
     uint8_t lives;
-    uint8_t max_lives;
+    uint8_t maxLives;
     uint8_t level;
     
 };

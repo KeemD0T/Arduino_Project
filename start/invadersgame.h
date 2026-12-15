@@ -73,7 +73,7 @@ class InvadersGame : public GameBase {
       void tick(unsigned long frameIn) override {
         updateBall();
         invaderBallCollision();
-        updateInvaders(frameIn)
+        updateInvaders(frameIn);
         playerInvaderCollision();
       }
 
@@ -150,7 +150,7 @@ class InvadersGame : public GameBase {
         matrix.setTextColor(WHITE.to_333());
         matrix.print(lives);
       }
-      else if (frameIn <= FRAME_DEFAULT + 2 * animationFrames) {
+      else if (frameIn <= FRAME_DEFAULT + 2 * framesAnimation) {
         //WAITING
       }
       else {

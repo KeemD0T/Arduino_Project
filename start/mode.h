@@ -5,7 +5,7 @@ class Mode {
     //CONSTRUCTOR
       Mode(uint8_t exitIndexIn) :
         exitIndex(exitIndexIn),
-        stickPosition(DEFAULT_STICK_POSITION) {}
+        stickPosition(STICK_POSITION_DEFAULT) {}
 
     //GET/SET
       uint8_t getExitIndex() const {

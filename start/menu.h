@@ -16,8 +16,8 @@ class Menu : public Mode {
         invadersIcon.inactive();
         flappyIcon.inactive();
 
-        setCursor(0,0);
-        matrix.setTextColor(WHITE);
+        matrix.setCursor(0,0);
+        matrix.setTextColor(WHITE.to_333());
         matrix.setTextSize(STANDARD_SIZE);
 
         matrix.print("     ");

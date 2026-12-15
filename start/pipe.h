@@ -59,7 +59,7 @@ class Pipe {
 
     //UPDATES COLOR OF PIPE
       void randomizeColor() {
-        uint8_t i = random(0, NUM_PIPE_COLORS);
+        uint8_t i = random(0, NUM_COLORS_PIPE);
 
         if (i == 0) {
           color = GREEN;
@@ -88,22 +88,22 @@ class Pipe {
     //DRAWS PIPE
       void drawWithRGB(Color colorIn) {
         for (int col = x; col > x - PIPE_WIDTH; col--) {
-          matrix.drawPixel(col, y, color_in.to_333());
+          matrix.drawPixel(col, y, colorIn.to_333());
         }
         
         for (uint8_t row = 0; row < y; row++) {
           for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
-            matrix.drawPixel(col, row, color_in.to_333());
+            matrix.drawPixel(col, row, colorIn.to_333());
           }
         }
 
         for (int col = x; col > x - PIPE_WIDTH; col--) {
-          matrix.drawPixel(col, y + gap + 1, color_in.to_333());
+          matrix.drawPixel(col, y + gap + 1, colorIn.to_333());
         }
 
         for (uint8_t row = y + gap + 1; row < SCREEN_HEIGHT; row++) {
           for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
-            matrix.drawPixel(col, row, color_in.to_333());
+            matrix.drawPixel(col, row, colorIn.to_333());
           }
         }
 
@@ -111,7 +111,7 @@ class Pipe {
 
     //ENSURES GAP IS SMALL ENOUGH
       uint8_t inRange(uint8_t gapIn) {
-        if (y + gap_in > SCREEN_HEIGHT - PIPE_DISTANCE - 1) {
+        if (y + gapIn > SCREEN_HEIGHT - PIPE_DISTANCE - 1) {
           return SCREEN_HEIGHT - PIPE_DISTANCE - y - 1;
         }
         else {

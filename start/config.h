@@ -58,7 +58,7 @@
   const uint8_t SPACES_DEFAULT = 1;
   const uint8_t SPACES_INVADERS = SCREEN_WIDTH;
   const uint8_t SPACES_FLAPPY = SPACES_DEFAULT;
-  const uint8_t SPACES_MAIN_MENU = NUM_GAMES;
+  const uint8_t SPACES_MENU = NUM_GAMES;
 
   uint16_t noStickMovement = SPACES_DEFAULT;
   const uint16_t MAX_POTENTIOMETER_VALUE = 1023;

@@ -41,13 +41,13 @@ class Engine {
               bool hasTransitionEndedBegin;
 
               if (index == INDEX_INVADERS) {
-                hasTransitionEndedBegin = invaders_game.hasTransitionEndedBegin(frame);
+                hasTransitionEndedBegin = invadersGame.hasTransitionEndedBegin(frame);
               }
               else if (index == INDEX_FLAPPY) {
-                hasTransitionEndedBegin = flappy_game.hasTransitionEndedBegin(frame);
+                hasTransitionEndedBegin = flappyGame.hasTransitionEndedBegin(frame);
               }
               else {
-                hasTransitionEndedBegin = main_menu.hasTransitionEndedBegin(frame);
+                hasTransitionEndedBegin = menu.hasTransitionEndedBegin(frame);
               }
 
               if (hasTransitionEndedBegin) {

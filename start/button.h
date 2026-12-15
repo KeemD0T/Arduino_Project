@@ -10,7 +10,7 @@ class Button {
 
     //GET/SET
       bool isActive() const {
-        return hasbeenActivated;
+        return hasBeenActivated;
       }
 
       bool isPressed() const {
@@ -22,11 +22,11 @@ class Button {
       }
 
       void becomesActive() {
-        hasbeenActivated = true;
+        hasBeenActivated = true;
       }
 
       void becomesInactive() {
-        hasbeenActivated = false;
+        hasBeenActivated = false;
       }
 
       void becomesPressed() {
@@ -47,6 +47,6 @@ class Button {
 
   private:
       bool hasBeenPressed;
-      bool hasbeenActivated;
+      bool hasBeenActivated;
       bool hasBeenUnlocked;
 };
