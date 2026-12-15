@@ -51,7 +51,6 @@ class Engine {
               }
 
               if (hasTransitionEndedBegin || wasSkipped) {
-                wasSkipped = false;
 
                 matrix.fillScreen(BLACK.to_333());
 
@@ -64,6 +63,8 @@ class Engine {
                 else {
                   menu.endBegin();
                 }
+                
+                wasSkipped = false;
 
                 initializePosition(potentiometerValue);
 
@@ -91,7 +92,6 @@ class Engine {
               }
 
               if (hasTransitionEndedNext || wasSkipped) {
-                wasSkipped = false;
 
                 matrix.fillScreen(BLACK.to_333());
 
@@ -104,6 +104,8 @@ class Engine {
                 else {
                   menu.endNext();
                 }
+
+                wasSkipped = false;
 
                 initializePosition(potentiometerValue);
 
@@ -165,6 +167,8 @@ class Engine {
                 }
 
                 framesAnimation = TIME_ANIMATION / frameTime;
+
+                wasSkipped = false;
 
                 button.becomesUnlocked();
 
