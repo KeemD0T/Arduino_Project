@@ -7,7 +7,12 @@
 //       digitalWrite(FLAPPY_BUZZER_PIN, HIGH);
 //     }
 
+//     void buzzer_update() {
+//       if 
+//     }
+
 //     void buzz_invaders() {
+//       digital_write(INVADERS_BUZZER_PIN, LOW);
 //       while (millis() < start_time + 10) {
 //         if (millis() > last_time + step_delay) {
 //           tone(pin, start_freq - (i * (.18 * start_freq)), step_delay);
@@ -18,5 +23,5 @@
 //     }
 
 //   private:
-//     unsigned long start_time;
+//     unsigned long fire_time;
 // };
