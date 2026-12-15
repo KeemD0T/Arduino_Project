@@ -10,52 +10,55 @@ class Menu : public Mode {
       Menu() :
         Mode(INDEX_DEFAULT),
         wasSelected(false) {}
-    
-    void erase() override {
-      if (stickPosition == INDEX_INVADERS) {
+
+    //BEGIN
+      void endBegin() override {
         invadersIcon.inactive();
-      }
-      else {
         flappyIcon.inactive();
+
+        setCursor(0,0);
+        matrix.setTextColor(WHITE);
+        matrix.setTextSize(STANDARD_SIZE);
+
+        matrix.print("     ");
+        matrix.print("     ");
+        matrix.print("MAIN MENU");
       }
-    
-    }
 
-    void draw() override {
-      if (stickPosition == INDEX_INVADERS) {
-        invadersIcon.active();
+    //EXIT
+      bool startExit() override {
+        return wasSelected;
       }
-      else {
-        flappyIcon.active();
+
+      void endExit() override {
+        wasSelected = false;
       }
-    }
 
-    void endBegin() override {
-      invadersIcon.inactive();
-      flappyIcon.inactive();
+    //UPDATE MODE
+      void act() override {
+        wasSelected = true;
+        exitIndex = stickPosition;
+      }
 
-      setCursor(0,0);
-      matrix.setTextColor(WHITE);
-      matrix.setTextSize(STANDARD_SIZE);
+    //UPDATE DRAWING FOR STICK OBJECT
+      void erase() override {
+        if (stickPosition == INDEX_INVADERS) {
+          invadersIcon.inactive();
+        }
+        else {
+          flappyIcon.inactive();
+        }
+      
+      }
 
-      matrix.print("     ");
-      matrix.print("     ");
-      matrix.print("MAIN MENU");
-
-    }
-
-    bool startExit() override {
-      return wasSelected;
-    }
-
-    void endExit() override {
-      wasSelected = false;
-    }
-
-    void act() override {
-      wasSelected = true;
-      exitIndex = stickPosition;
-    }
+      void draw() override {
+        if (stickPosition == INDEX_INVADERS) {
+          invadersIcon.active();
+        }
+        else {
+          flappyIcon.active();
+        }
+      }
 
   private:
     bool wasSelected;

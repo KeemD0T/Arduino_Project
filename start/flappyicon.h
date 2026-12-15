@@ -63,3 +63,5 @@ class FlappyIcon : public Icon {
       }
   
 };
+
+FlappyIcon flappyIcon;

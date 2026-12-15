@@ -57,4 +57,4 @@ class InvadersIcon : public Icon {
 
 };
 
-InvadersIcon
+InvadersIcon invadersIcon;

@@ -44,7 +44,7 @@ class GameBase : public Mode {
         score = SCORE_DEFAULT;
       }
 
-    //VIRTUAL
+    //VIRTUALS
       bool startExit() override {
         return lives == 0;
       }

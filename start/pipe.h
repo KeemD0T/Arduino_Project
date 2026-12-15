@@ -15,6 +15,10 @@ class Pipe {
         return x;
       }
 
+      bool isOffScreen() const {
+        return x == 0;
+      }
+
       void move() {
         x--;
       }
@@ -31,50 +35,21 @@ class Pipe {
         gap = inRange(gapIn);
       }
 
-    void initialize(uint8_t yIn) {
-      x = START_PIPE_X;
-      y = yIn;
-      randomizeColor();
-    }   
+    //INITIALIZE
+      void initialize(uint8_t yIn) {
+        x = START_PIPE_X;
+        y = yIn;
+        randomizeColor();
+      }   
 
-    void randomizeColor() {
-      uint8_t i = random(0, NUM_PIPE_COLORS);
-
-      if (i == 0) {
-        color = GREEN;
-      }
-      else if (i == 1) {
-        color = ORANGE;
-      }
-      else if (i == 2) {
-        color = WHITE;
-      }
-      else if (i == 3) {
-        color = PURPLE;
-      }
-      else if (i == 4) {
-        color = AQUA;
-      }
-      else if (i == 5) {
-        color = RED;
-      }
-      else {
-        color = ROSE;
+    //ERASE/DRAW
+      void erase() {
+        drawWithRGB(BLACK);
       }
 
-    }
-
-    void erase() {
-      drawWithRGB(BLACK);
-    }
-
-    void draw() {
-      drawWithRGB(color);
-    }
-
-    bool isOffScreen() const {
-      return x == 0;
-    }
+      void draw() {
+        drawWithRGB(color);
+      }
 
   private:
     uint8_t y;
@@ -82,13 +57,41 @@ class Pipe {
     uint8_t gap;
     Color color;
 
+    //UPDATES COLOR OF PIPE
+      void randomizeColor() {
+        uint8_t i = random(0, NUM_PIPE_COLORS);
+
+        if (i == 0) {
+          color = GREEN;
+        }
+        else if (i == 1) {
+          color = ORANGE;
+        }
+        else if (i == 2) {
+          color = WHITE;
+        }
+        else if (i == 3) {
+          color = PURPLE;
+        }
+        else if (i == 4) {
+          color = AQUA;
+        }
+        else if (i == 5) {
+          color = RED;
+        }
+        else {
+          color = ROSE;
+        }
+
+      }
+
     //DRAWS PIPE
       void drawWithRGB(Color colorIn) {
         for (int col = x; col > x - PIPE_WIDTH; col--) {
           matrix.drawPixel(col, y, color_in.to_333());
         }
         
-        for (int row = 0; row < y; row++) {
+        for (uint8_t row = 0; row < y; row++) {
           for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
             matrix.drawPixel(col, row, color_in.to_333());
           }
@@ -98,7 +101,7 @@ class Pipe {
           matrix.drawPixel(col, y + gap + 1, color_in.to_333());
         }
 
-        for (int row = y + gap + 1; row < SCREEN_HEIGHT; row++) {
+        for (uint8_t row = y + gap + 1; row < SCREEN_HEIGHT; row++) {
           for (int col = x - 1; col > x - PIPE_WIDTH + 1; col--) {
             matrix.drawPixel(col, row, color_in.to_333());
           }

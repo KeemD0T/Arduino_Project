@@ -12,23 +12,86 @@ class InvadersGame : public GameBase {
     player(),
     ball() {}
 
-    bool unlock() override {
-      return !ball.isInAir();
-    }
-
-    void act() override {
-      ball.fire(stickPosition);
-    }
-
-    void tick(unsigned long frameIn) override {
-      uint8_t target = invaderGotHit();
-
-      if (target != DID_NOT_HIT_INVADER) {
-        addScore(10);
-        enemies[target].hit();
-        ball.hits();
+    //BEGIN
+      bool hasTransitionEndedBegin(unsigned long frameIn) override {
+        return hasTransitionEndedBeginAndNext(frameIn);
       }
 
+      void endBegin() override {
+        endBeginAndNext(); 
+      }
+
+    //NEXT
+      bool startNext() override {
+        if (player.gotHit()) {
+          loseLife();
+          loseScore(100);
+          if (lives == 0) {
+            return false;
+          }
+          else {
+            return true;
+          }
+        }
+
+        for (uint8_t i = 0; i < NUM_ENEMIES; i++) {
+          if (enemies[i].getStrength() != 0 ) {
+            return false;
+          }
+        }
+
+        player.wins();
+        levelUp();
+        addScore(100);
+        return true;
+      }
+
+      bool hasTransitionEndedNext(unsigned long frameIn) override {
+        return hasTransitionEndedBeginAndNext(frameIn);
+      }
+
+      void endNext() override {
+        endBeginAndNext(); 
+      }
+
+    //EXIT
+      void endExit() override {
+        initialize();
+        player.initialize();
+        ball.initialize();
+      }
+
+    //UPDATES MODE
+      void act() override {
+        ball.fire(stickPosition);
+      }
+
+      bool unlock() override {
+        return !ball.isInAir();
+      }
+
+      void tick(unsigned long frameIn) override {
+        updateBall();
+        invaderBallCollision();
+        updateInvaders(frameIn)
+        playerInvaderCollision();
+      }
+
+    //UPDATE DRAWING FOR STICK OBJECT
+      void erase() override {
+        player.erase(stickPosition);
+      }
+
+      void draw() override {
+        player.draw(stickPosition);
+      }
+
+  private:
+    Shooter player;
+    CannonBall ball;
+    Invader enemies[NUM_ENEMIES];
+
+    void updateBall() {
       if (ball.isInAir()) {
         ball.erase();
         if (ball.hasBeenStopped()){
@@ -39,80 +102,31 @@ class InvadersGame : public GameBase {
           ball.draw();
         }
       }
+    }
+
+    void invaderBallCollision() {
+      uint8_t target = didInvaderGetHit();
 
       if (target != DID_NOT_HIT_INVADER) {
+        addScore(10);
+        enemies[target].hit();
+        ball.hits();
         enemies[target].draw();
       }
+    }
 
-      // invaders move
-      if (frame_in % INVADER_MOVE == 0) {
+    void updateInvaders(unsigned long frameIn) {
+      if (frameIn % INVADER_MOVE == 0) {
         moveInvaders();
       }
+    }
 
-      if (playerGotHit()) {
-         player.becomesHit();
+    void playerInvaderCollision() {
+      if (didPlayerGetHit()) {
+        player.becomesHit();
       }
-     
     }
 
-    void erase() override {
-      player.erase(stickPosition);
-    }
-
-    void draw() override {
-      player.draw(stickPosition);
-    }
-
-    bool hasTransitionEndedBegin(unsigned long frameIn) override {
-      return hasTransitionEndedBeginAndNext(frameIn);
-    }
-
-    void endBegin() override {
-      endBeginAndNext(); 
-    }
-
-    bool startNext() override {
-      if (player.gotHit()) {
-        loseLife();
-        loseScore(100);
-        if (lives == 0) {
-          return false;
-        }
-        else {
-          return true;
-        }
-      }
-
-      for (int i = 0; i < NUM_ENEMIES; i++) {
-        if (enemies[i].getStrength() != 0 ) {
-          return false;
-        }
-      }
-
-      player.wins();
-      levelUp();
-      addScore(100);
-      return true;
-    }
-
-    bool hasTransitionEndedNext(unsigned long frameIn) override {
-      return hasTransitionEndedBeginAndNext(frameIn);
-    }
-
-    void endNext() override {
-      endBeginAndNext(); 
-    }
-
-    void endExit() override {
-      initialize();
-      player.initialize();
-      ball.initialize();
-    }
-
-  private:
-    Shooter player;
-    CannonBall ball;
-    Invader enemies[NUM_ENEMIES];
 
     bool hasTransitionEndedBeginAndNext(unsigned long frameIn) {
       if (frameIn == FRAME_DEFAULT + 1) {  
@@ -298,47 +312,47 @@ class InvadersGame : public GameBase {
     }
 
     //CHECKING IF BALL HIT ANY INVADER AND WHICH
-    uint8_t didInvaderGetHit() {
-      for (uint8_t i = 0; i < NUM_ENEMIES; i++) {
-        if (didBallHitInvader(i)) {
-          return i;
+      uint8_t didInvaderGetHit() {
+        for (uint8_t i = 0; i < NUM_ENEMIES; i++) {
+          if (didBallHitInvader(i)) {
+            return i;
+          }
         }
+        return DID_NOT_HIT_INVADER;
       }
-      return DID_NOT_HIT_INVADER;
-    }
 
     //CHECKING IF BALL HIT THAT SPECIFIC INVADER
-    bool didBallHitInvader(uint8_t indexIn) {
-      if (enemies[indexIn].getStrength() == 0) {
-        return false;
+      bool didBallHitInvader(uint8_t indexIn) {
+        if (enemies[indexIn].getStrength() == 0) {
+          return false;
+        }
+        else {
+          uint8_t invaderX = enemies[indexIn].getX();
+          uint8_t invaderY = enemies[indexIn].getY();
+
+          uint8_t ballX = ball.getX();
+          uint8_t ballY = ball.getY();
+
+          if ((invaderX == ballX) && (invaderY + 3 == ballY || invaderY + 2 == ballY || invaderY + 1 == ballY)) {
+            return true;
+          }
+
+          if ((invaderX + 1 == ballX) && (invaderY + 2 == ballY || invaderY + 1 == ballY || invaderY + 0 == ballY)) {
+            return true;
+          }
+
+          if ((invaderX + 2 == ballX) && (invaderY + 2 == ballY ||  invaderY + 1 == ballY || invaderY + 0 == ballY)) {
+            return true;
+          }
+
+          if ((invaderX + 3 == ballX) && (invaderY + 3 == ballY ||  invaderY + 2 == ballY || invaderY + 1 == ballY)) {
+            return true;
+          }
+
+          return false;
+
+        }
       }
-      else {
-        uint8_t invaderX = enemies[indexIn].getX();
-        uint8_t invaderY = enemies[indexIn].getY();
-
-        uint8_t ballX = ball.getX();
-        uint8_t ballY = ball.getY();
-
-        if ((invaderX == ballX) && (invaderY + 3 == ballY || invaderY + 2 == ballY)) {
-          return true;
-        }
-
-        if ((invaderX + 1 == ballX) && (invaderY + 2 == ballY || invaderY + 1 == ballY)) {
-          return true;
-        }
-
-        if ((invaderX + 2 == ballX) && (invaderY + 2 == ballY ||  invaderY + 1 == ballY)) {
-          return true;
-        }
-
-        if ((invaderX + 3 == ballX) && (invaderY + 3 == ballY ||  invaderY + 2 == ballY)) {
-          return true;
-        }
-
-        return false;
-
-      }
-    }
 
 };
 
