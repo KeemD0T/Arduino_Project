@@ -60,7 +60,9 @@
 RGBmatrixPanel wideScreen(A, B, C, D, CLK, LAT, OE, false, 64);
 Screen matrix(wideScreen);
 
-//declare buzzer
+//declare buzzer stuff
+// const uint8_t INVADERS_BUZZER_PIN = 52;
+// const uint8_t FLAPPY_BUZZER_PIN = 53;
 Buzzer buzzer(33);
 
 // Constants: Flappy
