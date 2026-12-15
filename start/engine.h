@@ -8,7 +8,6 @@
 
 class Engine {
   public:
-<<<<<<< HEAD
     //CONSTRUCTOR
     Engine() :
       index(INDEX_DEFAULT),
@@ -19,17 +18,6 @@ class Engine {
       loadingNext(false),
       loadingExit(false),
       wasSkipped(false) {}
-=======
-    Engine() 
-      : index(MAIN_MENU_INDEX),
-        time(0),
-        last_time(0),
-        frame(DEFAULT_START_FRAME),
-        start_frame(DEFAULT_START_FRAME),
-        loading_begin(true),
-        loading_next(false),
-        loading_exit(false) {}
->>>>>>> alden_sound_2
 
     //UPDATING ENTIRE SYSTEM
       void update(uint16_t potentiometerValue, bool buttonPressed) {
@@ -250,7 +238,6 @@ class Engine {
       }
 
   private:
-<<<<<<< HEAD
     unsigned long index;
     unsigned long time;
     unsigned long lastTime;
@@ -259,16 +246,6 @@ class Engine {
     bool loadingNext;
     bool loadingExit;
     bool wasSkipped;
-=======
-    int index;
-    int time;
-    int last_time;
-    int frame;
-    int start_frame;
-    bool loading_begin;
-    bool loading_next;
-    bool loading_exit;
->>>>>>> alden_sound_2
 
     Button button;
     Stick stick;
