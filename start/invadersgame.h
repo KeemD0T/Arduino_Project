@@ -35,7 +35,7 @@ class InvadersGame : public GameBase {
         }
 
         for (uint8_t i = 0; i < NUM_ENEMIES; i++) {
-          if (enemies[i].getStrength() != 0 ) {
+          if (enemies[i].getStrength() != HAS_NO_STRENGTH ) {
             return false;
           }
         }
@@ -71,7 +71,6 @@ class InvadersGame : public GameBase {
       }
 
       void tick(unsigned long frameIn) override {
-        updateBall();
         invaderBallCollision();
         updateInvaders(frameIn);
         playerInvaderCollision();
@@ -111,8 +110,14 @@ class InvadersGame : public GameBase {
         addScore(10);
         enemies[target].hit();
         ball.hits();
+      }
+
+      updateBall();
+
+      if (target != DID_NOT_HIT_INVADER) {
         enemies[target].draw();
       }
+
     }
 
     void updateInvaders(unsigned long frameIn) {

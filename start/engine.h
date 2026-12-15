@@ -184,7 +184,7 @@ class Engine {
               bool hasNextStarted;
 
               if (index == INDEX_INVADERS) {
-                hasNextStarted = flappyGame.startNext();
+                hasNextStarted = invadersGame.startNext();
               }
               else if (index == INDEX_FLAPPY) {
                 hasNextStarted = flappyGame.startNext();
