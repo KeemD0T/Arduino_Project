@@ -50,7 +50,8 @@ class Engine {
                 hasTransitionEndedBegin = menu.hasTransitionEndedBegin(frame);
               }
 
-              if (hasTransitionEndedBegin) {
+              if (hasTransitionEndedBegin || wasSkipped) {
+                wasSkipped = false;
 
                 matrix.fillScreen(BLACK.to_333());
 
@@ -101,7 +102,8 @@ class Engine {
                 hasTransitionEndedNext = menu.hasTransitionEndedNext(frame);
               }
 
-              if (hasTransitionEndedNext) {
+              if (hasTransitionEndedNext || wasSkipped) {
+                wasSkipped = false;
 
                 matrix.fillScreen(BLACK.to_333());
 
@@ -141,7 +143,8 @@ class Engine {
                 hasTransitionEndedExit = menu.hasTransitionEndedExit(frame);
               }
 
-              if (hasTransitionEndedExit) {
+              if (hasTransitionEndedExit || wasSkipped) {
+                wasSkipped = false;
 
                 matrix.fillScreen(BLACK.to_333());
 
